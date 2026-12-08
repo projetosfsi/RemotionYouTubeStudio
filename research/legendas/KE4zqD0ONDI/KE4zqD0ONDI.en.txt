@@ -1,0 +1,560 @@
+[00:00:00] Over the past 5 years, I
+[00:00:02] have reviewed thousands of
+[00:00:04] thumbnails from hundreds of
+[00:00:05] authors: from those
+[00:00:06] just starting out to
+[00:00:07] those who have been doing
+[00:00:09] this for years. And
+[00:00:11] recently I realized
+[00:00:12] that 90% of the time I give the same
+[00:00:14] advice.
+[00:00:15] So for the
+[00:00:15] next 10 minutes, I
+[00:00:16] want to talk to you
+[00:00:17] about the most common
+[00:00:18] comments I
+[00:00:19] hear all the time.
+[00:00:20] Since the authors
+[00:00:21] I work with
+[00:00:21] constantly
+[00:00:23] need them,
+[00:00:24] they will likely be
+[00:00:24] useful to you as well.
+[00:00:26] Let's start with the advice
+[00:00:27] I've been giving
+[00:00:28] more and more often lately: make
+[00:00:29] your thumbnail
+[00:00:30] TV-friendly.
+[00:00:32] You see, in recent
+[00:00:33] years, the popularity of
+[00:00:34] watching YouTube on
+[00:00:35] TVs
+[00:00:36] has grown rapidly. In the US,
+[00:00:37] TVs
+[00:00:38] have actually overtaken mobile
+[00:00:39] devices as the primary
+[00:00:40] device for
+[00:00:41] watching YouTube. To
+[00:00:42] see your
+[00:00:43] TV viewership metrics, go to
+[00:00:45] Analytics, click
+[00:00:46] "Audience," and
+[00:00:46] scroll to the
+[00:00:47] "Device Type " section. If at least 10% of
+[00:00:48] " section. If at least 10% of your viewing is
+[00:00:50] your viewing is
+[00:00:51] on TV, this
+[00:00:52] advice applies to
+[00:00:53] you. Because the
+[00:00:54] modern
+[00:00:55] TV interface does something strange
+[00:00:57] with thumbnails. Both on the
+[00:00:58] home page and
+[00:00:58] in
+[00:00:59] recommended videos , only the top
+[00:01:00] , only the top
+[00:01:02] part of the thumbnails is visible. To
+[00:01:03] see the full title
+[00:01:03] and thumbnail,
+[00:01:04] the viewer needs to
+[00:01:05] press the down button on the remote. But
+[00:01:06] down button on the remote. But
+[00:01:07] if the most important
+[00:01:08] elements of your
+[00:01:09] thumbnail are hidden
+[00:01:10] in the bottom half,
+[00:01:11] for a huge
+[00:01:12] portion of potential
+[00:01:13] viewers, your
+[00:01:14] thumbnail
+[00:01:15] shows nothing at all.
+[00:01:16] They have no
+[00:01:17] reason to scroll down
+[00:01:18] to see the full
+[00:01:19] picture. So to make sure your
+[00:01:20] TV viewers actually
+[00:01:21] see the title and
+[00:01:23] thumbnail
+[00:01:24] you've worked so hard to create
+[00:01:25] , run a
+[00:01:26] "50% test." If you cover up
+[00:01:27] the bottom half of your
+[00:01:28] thumbnail, will there be
+[00:01:29] enough
+[00:01:30] information left to
+[00:01:30] entice someone to
+[00:01:31] press a button on the
+[00:01:32] remote? Is there enough
+[00:01:34] detail there to give a
+[00:01:35] general idea
+[00:01:36] of ​​what your video is about?
+[00:01:37] If the answer is "no,"
+[00:01:38] this can usually be
+[00:01:38] fixed
+[00:01:39] by moving the
+[00:01:40] most important
+[00:01:41] elements up or
+[00:01:42] simply adding text
+[00:01:43] to the top third of the
+[00:01:44] thumbnail. But simply
+[00:01:45] making the topic of the video
+[00:01:46] obvious isn't
+[00:01:48] enough. Because if
+[00:01:49] you compare the appearance on
+[00:01:50] TV with other
+[00:01:51] YouTube interfaces,
+[00:01:53] one pattern
+[00:01:53] becomes quite
+[00:01:55] obvious. Everywhere,
+[00:01:56] video titles are getting
+[00:01:58] smaller relative to
+[00:01:59] thumbnails. Just
+[00:02:00] take a look at the old
+[00:02:00] version of the recommendations panel
+[00:02:01] compared to the new one. In the
+[00:02:03] old version, although
+[00:02:04] we looked at
+[00:02:06] the thumbnails first, the titles were
+[00:02:07] large enough to be
+[00:02:08] read at once.
+[00:02:10] Compare this to the new
+[00:02:12] version. The thumbnails
+[00:02:13] have become huge, and the
+[00:02:14] font size of the title,
+[00:02:16] on the contrary, has decreased. As
+[00:02:17] a result, our eyes
+[00:02:18] become accustomed to
+[00:02:19] only looking at thumbnails,
+[00:02:21] reading the title only as a
+[00:02:22] conscious choice, which
+[00:02:23] brings me to the
+[00:02:24] second piece of advice I
+[00:02:25] keep repeating.
+[00:02:26] Stop
+[00:02:27] relying on the title
+[00:02:28] to generate
+[00:02:29] interest. In the past,
+[00:02:30] if your title was
+[00:02:31] interesting enough,
+[00:02:32] all you had to
+[00:02:33] do was make
+[00:02:34] the thumbnail relevant and you'd be
+[00:02:35] good to go. But
+[00:02:36] now that miniatures
+[00:02:37] are getting a
+[00:02:38] disproportionate amount of
+[00:02:39] attention, they need to
+[00:02:40] be able to
+[00:02:41] generate interest on their
+[00:02:42] own. And the
+[00:02:43] best way to
+[00:02:44] do that is to evoke questions,
+[00:02:45] to evoke questions,
+[00:02:46] emotions, or, ideally,
+[00:02:48] both. Take
+[00:02:49] this video from
+[00:02:50] male content creator
+[00:02:51] Speed. Most people would
+[00:02:52] make a thumbnail,
+[00:02:53] select some
+[00:02:54] relevant
+[00:02:55] images of clothing and
+[00:02:56] accessories, and
+[00:02:57] stop there.
+[00:02:58] But look what
+[00:02:59] Speed ​​did instead.
+[00:03:00] If we remove the names,
+[00:03:01] which miniature
+[00:03:02] is more
+[00:03:04] interesting? Second. Why?
+[00:03:06] Well, it makes us
+[00:03:07] wonder: what are these
+[00:03:08] five timeless
+[00:03:09] rules and what
+[00:03:09] will the
+[00:03:10] final look look like?
+[00:03:12] At the same time, the magazine
+[00:03:13] font and lighting
+[00:03:14] create a sense
+[00:03:15] of reliability and taste.
+[00:03:16] And the sight of a grown
+[00:03:17] man in his
+[00:03:18] underwear evokes a subtle
+[00:03:19] sense of vulnerability
+[00:03:21] . And while a different
+[00:03:22] thumbnail shows
+[00:03:23] what the video is about, when it
+[00:03:24] comes to
+[00:03:26] clicks, questions and
+[00:03:27] emotions always
+[00:03:27] trump
+[00:03:28] relevance. So
+[00:03:29] instead of
+[00:03:30] starting your
+[00:03:32] thumbnail with the question " what should I show you,"
+[00:03:33] what should I show you,"
+[00:03:34] think first about
+[00:03:35] what the viewer should
+[00:03:36] ask and feel . These questions and
+[00:03:38] . These questions and
+[00:03:39] emotions will become a
+[00:03:40] much stronger
+[00:03:41] starting point,
+[00:03:42] ensuring that each
+[00:03:43] element serves a
+[00:03:44] specific
+[00:03:46] psychological purpose. And
+[00:03:46] if this
+[00:03:47] psychological approach
+[00:03:48] to brainstorming
+[00:03:50] is difficult for you,
+[00:03:51] that's okay.
+[00:03:52] This is not expected of you.
+[00:03:53] Actually, that's why the
+[00:03:54] third piece of advice I
+[00:03:56] keep repeating is:
+[00:03:56] stop starting from scratch
+[00:03:59] . It
+[00:04:00] still amazes me how often
+[00:04:02] people show me
+[00:04:03] their thumbnail and have no answer to the
+[00:04:04] question about
+[00:04:05] inspiration
+[00:04:07] . And
+[00:04:08] even if they have
+[00:04:09] examples,
+[00:04:10] they rarely use
+[00:04:12] them correctly. But
+[00:04:13] if there's one skill
+[00:04:13] that will have the
+[00:04:15] biggest impact on the
+[00:04:16] clickability of your
+[00:04:17] thumbnails, it's
+[00:04:18] the ability to find and
+[00:04:18] properly
+[00:04:19] use
+[00:04:20] inspiration. So
+[00:04:22] listen carefully. When it
+[00:04:23] comes to
+[00:04:24] references for
+[00:04:25] miniatures, the main thing is
+[00:04:26] their quantity and
+[00:04:27] variety. You
+[00:04:28] should find 10 to
+[00:04:30] 15 different examples from
+[00:04:31] different sources. And there are
+[00:04:33] five sources that
+[00:04:34] I think give the
+[00:04:35] best results.
+[00:04:36] First, these are your
+[00:04:37] internal success
+[00:04:37] stories, that is, your
+[00:04:38] own past videos
+[00:04:39] that have outperformed
+[00:04:40] your channel's averages. Would
+[00:04:42] any of these
+[00:04:43] preview formats be suitable for
+[00:04:44] your new
+[00:04:45] video idea? Secondly, there are
+[00:04:46] external anomalies
+[00:04:47] or videos by other
+[00:04:48] creators that have significantly
+[00:04:50] exceeded
+[00:04:51] their
+[00:04:52] channel's averages. You can
+[00:04:53] search for them manually on
+[00:04:54] YouTube, but I prefer
+[] 00:04:54.730 --> 00:04:54.761 align:start position:0%
+[00:04:54] tools
+[00:04:56] like One of Ten,
+[00:04:57] which
+[00:04:59] will be linked in the description. Thirdly , there are model channels—
+[00:05:00] , there are model channels— those that make a similar
+[00:05:01] those that make a similar
+[00:05:03] video format, but on a
+[00:05:04] different topic.
+[00:05:05] Check out their
+[00:05:06] most popular videos to see if there are any
+[00:05:06] if there are any
+[00:05:07] preview formats that
+[00:05:09] you can adapt to
+[00:05:09] your video. Fourth, these are bookmarks
+[00:05:10] Fourth, these are bookmarks
+[00:05:11] or previews that
+[00:05:12] caught your
+[00:05:13] attention while
+[00:05:14] watching YouTube. If
+[00:05:15] you don't already have a system
+[00:05:16] for saving them, a
+[00:05:17] private playlist
+[00:05:19] of inspiration would be great. And
+[00:05:20] finally, inspiration outside the
+[00:05:21] platform.
+[00:05:22] Pay attention to
+[00:05:23] billboards, movies,
+[00:05:24] TV shows,
+[00:05:24] album covers, and even
+[00:05:25] advertisements you've
+[00:05:26] seen
+[00:05:27] recently. Frame Set is a great
+[00:05:28] free resource
+[00:05:29] for this, linked
+[00:05:30] below. When
+[00:05:32] collecting examples, don't
+[00:05:33] worry about
+[00:05:34] them exactly
+[00:05:35] matching the topic of
+[00:05:36] your video. You're just
+[00:05:37] collecting different
+[00:05:38] approaches to creating a
+[00:05:39] preview. Once you
+[00:05:40] have collected them, you can
+[00:05:41] move on to
+[00:05:42] analyzing their
+[00:05:43] underlying mechanisms . For each
+[00:05:44] . For each
+[00:05:45] example, ask
+[00:05:47] yourself: “What questions,
+[00:05:48] if any, does
+[00:05:49] this raise in me?” “ What emotions, if
+[00:05:50] What emotions, if
+[00:05:51] any, does this evoke in me
+[00:05:52] ?” And
+[00:05:53] most importantly: “How
+[00:05:54] exactly does this example
+[00:05:55] make me ask
+[00:05:56] these questions or
+[00:05:57] feel these emotions?”
+[00:05:59] For example, when I was
+[00:06:00] looking for inspiration for the
+[00:06:02] preview for this video, I
+[00:06:03] came across a frame from the
+[00:06:04] opening credits of a series I
+[00:06:06] watch. It didn't
+[00:06:07] raise any
+[00:06:09] specific questions in me,
+[00:06:10] but it evoked strong
+[00:06:11] emotions. There was
+[00:06:13] something new about it, something I had
+[00:06:14] n't seen before.
+[00:06:15] After looking closer
+[00:06:17] and with the help of Claude,
+[00:06:18] who is very helpful in
+[00:06:19] such matters, I
+[00:06:20] realized that this
+[00:06:22] feeling of novelty gives the
+[00:06:23] destruction of expectations . This is achieved
+[00:06:25] . This is achieved
+[00:06:26] by converting
+[00:06:26] traditionally 2D elements into 3D.
+[00:06:27] elements into 3D.
+[00:06:29] After applying this
+[00:06:30] mechanism to my own
+[00:06:31] video, I remembered that
+[00:06:32] YouTube previews are
+[00:06:33] usually two-dimensional.
+[00:06:35] So why not
+[00:06:37] preview in 3D? This
+[00:06:38] adaptation stage can be
+[00:06:39] challenging, especially
+[00:06:40] when you are taking ideas from outside the platform
+[00:06:42] platform
+[00:06:43] or your niche. Therefore,
+[00:06:44] to better
+[00:06:44] visualize
+[00:06:45] the result, I
+[00:06:46] used the
+[00:06:47] One of Ten service, which also
+[00:06:49] kindly sponsors this
+[00:06:50] video. I provided One of Ten with
+[00:06:51] my example and
+[00:06:52] shared my thoughts
+[00:06:53] on how it could be
+[00:06:54] applied to my
+[00:06:55] preview. And because One of
+[00:06:56] Ten can connect
+[00:06:57] directly to
+[00:06:58] your YouTube channel,
+[00:06:59] using your
+[00:06:59] past videos as a
+[00:07:00] style guide, it
+[00:07:01] was able to show me a
+[00:07:02] clear picture of what
+[00:07:03] it could look like.
+[00:07:04] This image gave
+[00:07:05] me the confidence
+[00:07:06] to move further in this
+[00:07:07] direction of
+[00:07:08] thumbnail creation, and it
+[00:07:09] became the basis for
+[00:07:10] one of the thumbnails
+[00:07:11] we are currently testing
+[00:07:12] in this video. The entire
+[00:07:13] One of Ten toolkit is
+[00:07:14] incredibly useful,
+[00:07:15] from finding unusual
+[00:07:16] options like you've
+[00:07:17] seen before to
+[00:07:18] helping you generate
+[00:07:19] ideas, but their
+[00:07:20] title and
+[00:07:20] thumbnail generators are truly the
+[00:07:21] best I've ever
+[00:07:22] seen.
+[00:07:23] If you want to
+[00:07:24] try them out, I have a
+[00:07:25] special link for you
+[00:07:26] that
+[00:07:26] will let you
+[00:07:27] use them for a
+[00:07:28] whole month for just
+[00:07:30] $1; I'll leave it in the
+[00:07:30] video description below.
+[00:07:32] Thank you, One of Ten. I know
+[00:07:33] that finding and
+[00:07:34] using such
+[00:07:34] inspiration may
+[00:07:35] require a significant
+[00:07:36] change in
+[00:07:37] workflow. The more often
+[00:07:38] you do this, the
+[00:07:39] faster you will get the hang of it
+[00:07:40] . But if
+[00:07:41] you're looking for a way
+[00:07:41] to improve your
+[00:07:42] thumbnails right
+[00:07:43] now, I'll help you out.
+[00:07:45] Because the vast
+[00:07:46] majority of thumbnails
+[00:07:47] I see can be
+[00:07:48] significantly improved with
+[00:07:48] just three
+[00:07:50] small changes.
+[00:07:51] First, remove the
+[00:07:52] excess. It doesn't
+[00:07:53] matter what something
+[00:07:54] looks like in real
+[00:07:55] life. Any
+[00:07:56] element on your
+[00:07:57] thumbnail that doesn't
+[00:07:58] work for you is working
+[00:08:00] against you. Take
+[00:08:01] this thumbnail,
+[00:08:02] kindly sent in by a
+[00:08:03] viewer. Maybe
+[00:08:04] the pool actually
+[00:08:05] looks like this,
+[00:08:06] but all those grates
+[00:08:07] distract from the
+[00:08:08] most important parts of
+[00:08:09] the miniature. Remove
+[00:08:10] them and our eyes
+[00:08:11] will focus much more easily on what they need to be focused on
+[00:08:14] . Second, make the
+[00:08:14] Second, make the
+[00:08:15] main object
+[00:08:17] obvious. The main
+[00:08:17] subject of your
+[00:08:18] thumbnail should be the
+[00:08:19] first thing
+[00:08:20] viewers notice when they see
+[00:08:22] your video. So to make it
+[00:08:23] easier
+[00:08:24] to notice, highlight the
+[00:08:25] main object against the
+[00:08:27] background of everything else. In
+[00:08:27] this case, the
+[00:08:28] Olympic
+[00:08:29] diver is
+[00:08:30] almost invisible.
+[00:08:31] Let's change
+[00:08:32] the color of her swimsuit and
+[00:08:33] add some
+[00:08:34] text. Now we
+[00:08:35] notice her instantly.
+[00:08:36] And third,
+[00:08:38] AB test the text
+[00:08:39] on the thumbnails. This is
+[00:08:40] truly the easiest
+[00:08:41] way to improve
+[00:08:42] the performance of your
+[00:08:43] thumbnails.
+[00:08:44] Whenever you add any text to a
+[00:08:45] any text to a
+[00:08:45] thumbnail, just
+[00:08:46] take an extra
+[00:08:47] five minutes to
+[00:08:48] think of other words
+[00:08:49] or phrases that you can
+[00:08:50] use
+[00:08:51] instead. I know
+[00:08:52] these changes may
+[00:08:53] seem small, but
+[00:08:54] they are worth it.
+[00:08:54] Because when
+[00:08:55] it comes to
+[00:08:56] thumbnails, even
+[00:08:56] tiny
+[00:08:57] adjustments can
+[00:08:58] make a big difference
+[00:08:59] . So, if
+[00:09:00] you're currently working on a
+[00:09:01] thumbnail and don't have
+[00:09:01] anyone to
+[00:09:02] show it to, just
+[00:09:03] use my
+[00:09:04] tips. Make it
+[00:09:05] TV-friendly,
+[00:09:06] raise more
+[00:09:07] questions or emotions,
+[00:09:08] use
+[00:09:09] more references,
+[00:09:10] reduce unnecessary details,
+[00:09:11] make the main
+[00:09:12] character obvious, and
+[00:09:13] offer more
+[00:09:14] text options. And
+[00:09:15] if you want
+[00:09:16] more
+[00:09:16] personalized
+[00:09:17] feedback on your
+[00:09:18] thumbnails, you can
+[00:09:19] apply for the 90-Day Breakthrough
+[00:09:20] now. 90-Day
+[00:09:21] Breakthrough is my 12- week hands-on
+[00:09:22] week hands-on
+[] 00:09:23.278 --> 00:09:23.304 align:start position:0%
+[00:09:23] YouTube acceleration program where
+[00:09:25] you'll
+[00:09:25] work closely with
+[00:09:26] me and my team to improve your
+[00:09:27] to improve your
+[00:09:28] channel through
+[00:09:29] weekly challenges,
+[00:09:30] personalized
+[00:09:31] feedback on your
+[00:09:31] videos, live sessions with
+[00:09:32] content strategists,
+[00:09:33] and more.
+[00:09:34] The link to
+[00:09:35] learn more and
+[00:09:36] apply
+[00:09:37] is in the
+[00:09:38] video description below. In the description
+[00:09:38] you will also find a
+[00:09:40] special link to try one of 10
+[00:09:41] to try one of 10
+[00:09:42] for just $1,
+[00:09:43] as well as a cheat sheet
+[00:09:44] I prepared for you
+[00:09:45] to remember all
+[00:09:46] the notes from this video . So, check them out
+[00:09:47] . So, check them out
+[00:09:48] below, and thank you very much for
+[00:09:49] thank you very much for
+[00:09:50] watching.
+[00:09:50] Like and
+[00:09:51] subscribe if
+[00:09:52] you can. Keep
+[00:09:53] creating, and
+[00:09:54] I'll see you in the

@@ -3,5 +3,36 @@ dist
 .DS_Store
 .env
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Vídeos e capas renderizados (nunca versionar mídia gerada)
+out/
+
+# Áudios e vídeos brutos/narrados em public/ (mídia pesada local)
+public/*.mp3
+public/*.wav
+public/*.m4a
+public/*.mp4
+public/*.mov
+public/*.mkv
+public/*.webm
+
+# Fotos pessoais de capas, recortes e índice local (cada pessoa indexa as suas)
+public/thumbnails/fotos/
+public/thumbnails/recortes/
+public/thumbnails/INDEX.md
+
+# Capas baixadas da concorrência (mantém apenas referencias.md e refs.json)
+videos/*/06-capas/refs/*.jpg
+videos/*/06-capas/refs/*.jpeg
+videos/*/06-capas/refs/*.png
+videos/*/06-capas/refs/*.webp
+
+# Pesquisa de YouTube / ambientes Python locais / bancos SQLite
+.venv-tools/
+.venv-matte/
+research/*.db
+research/*.db-wal
+research/*.db-shm
+.playwright-mcp/
+
+# Junction/symlink local do Claude Code (recriado por máquina; fonte única em .agents/skills/)
+.claude/skills

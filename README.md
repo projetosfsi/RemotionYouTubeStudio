@@ -1,54 +1,153 @@
-# Remotion video
+# Remotion YouTube Studio
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Estúdio de produção para YouTube que une **vídeos feitos em código com Remotion 4 (React)** e uma **pipeline completa de conteúdo assistida por agentes de IA** (Claude Code, Antigravity, Codex) — da pesquisa de demanda real no YouTube até roteiro, vídeo 4K, capas de alta conversão e pacote de publicação.
 
-Welcome to your Remotion project!
+> **Multi-canal e feito para equipes:** cada pessoa pode cadastrar seus próprios canais (`channels/<slug>.md`) e indexar suas próprias fotos para thumbnails (`public/thumbnails/fotos/<pessoa>/`), sem versionar mídia pesada no Git.
 
-## Commands
+---
 
-**Install Dependencies**
+## Como começar (após o setup)
 
-```console
-npm i --loglevel=error
+Abra esta pasta no seu agente de IA (Claude Code, Antigravity, Codex etc.) e mande um **`"olá"`**.
+
+Na primeira resposta de qualquer sessão nova, o agente automaticamente:
+1. Lê as regras do estúdio em `AGENTS.md` (via `CLAUDE.md`).
+2. Executa `npm run status` para verificar **se o Remotion (`node_modules`), FFmpeg, ferramentas Python e guias estão instalados**.
+3. Lista os canais cadastrados, vídeos em andamento e em qual estágio cada um parou.
+4. Pergunta **qual canal** e **qual ideia/vídeo** você quer criar ou retomar (ou avisa imediatamente o que falta instalar na máquina).
+
+---
+
+## Pré-requisitos
+
+- **Node.js** `^20.19.0`, `^22.13.0` ou `>=24` (recomendado **Node 22+**, que traz `node:sqlite` nativo sem compilação).
+- **Python 3.12** (para o coletor `yt-dlp` e remoção de fundo `rembg` em ambientes virtuais isolados).
+- **FFmpeg** disponível no `PATH` (usado na renderização, folhas de contato das capas e utilitários de mídia).
+
+---
+
+## Instalação em máquina nova (`git clone`)
+
+Os ambientes de dependências (`node_modules/`, `.venv-tools/`, `.venv-matte/`) **não** são versionados no Git. Ao clonar o repositório pela primeira vez:
+
+### 1. Clonar e instalar o Remotion (dependências Node)
+```bash
+git clone https://github.com/projetosfsi/RemotionYouTubeStudio.git
+cd RemotionYouTubeStudio
+npm install
 ```
 
-**Start Preview**
+### 2. Criar os ambientes Python locais (Windows PowerShell)
+```powershell
+# Coletor de pesquisa no YouTube (yt-dlp)
+py -3.12 -m venv .venv-tools
+.\.venv-tools\Scripts\pip install yt-dlp
 
-```console
-npm run dev
+# Rotoscopia / remoção de fundo de fotos para thumbnails (BiRefNet via rembg)
+# Obs.: o modelo (~1 GB) é baixado automaticamente em ~/.rembg na primeira execução
+py -3.12 -m venv .venv-matte
+.\.venv-matte\Scripts\pip install "rembg[cpu,cli]"
 ```
 
-**Render video**
+*(No macOS/Linux, substitua `py -3.12` por `python3.12` e `\Scripts\pip` por `/bin/pip`.)*
 
-```console
-npx remotion render
+### 3. *(Opcional — para usuários do Claude Code)* Vincular a pasta de skills
+As skills ficam centralizadas em `.agents/skills/`. Para que o Claude Code também as descubra via `.claude/skills/`:
+
+```powershell
+# Windows (PowerShell)
+New-Item -ItemType Directory -Force .claude | Out-Null
+New-Item -ItemType Junction -Path .claude\skills -Target .agents\skills
+```
+```bash
+# macOS / Linux
+mkdir -p .claude
+ln -s ../.agents/skills .claude/skills
 ```
 
-**Upgrade Remotion**
+### 4. Validar o ambiente
+```bash
+npm run status
+```
+Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e o **Guia Mestre de Thumbnails** aparecerem como `ok`, o estúdio está pronto.
 
-```console
-npx remotion upgrade
+---
+
+## Pipeline completa de conteúdo (Estágios 0 a 8)
+
+**Regra de ouro:** cada estágio lê os arquivos produzidos pelos anteriores em `videos/<slug>/`. **Título e conceitos de capa nascem antes do roteiro**, e o roteiro responde às dúvidas reais encontradas na pesquisa.
+
+| Estágio | Etapa | Skill / Guia | Saída em `videos/<slug>/` |
+| :---: | :--- | :--- | :--- |
+| **0** | **Ideia / tema** (ou análise de canal existente) | `yt-research` | `00-ideia.md` |
+| **1** | **Pesquisa no YouTube** (autocomplete pt-BR, busca, concorrentes, outliers `≥ 3x` e dúvidas dos comentários) | `yt-research` | `01-pesquisa.json`, `01-pesquisa.md` |
+| **2** | **Fatos e fontes** (verificação de afirmações técnicas em documentação oficial/repos com link e data) | `yt-facts` | `02-fatos.md` |
+| **3** | **Embalagem** (promessa, 5 títulos, 3 conceitos ortogonais de capa e hook — **antes do roteiro**) | `yt-publish` + `yt-thumbnail` | `03-embalagem.md` |
+| **4** | **Roteiro** (na voz do canal, hooks, blocos `[NA TELA]`, open loops, re-hooks e respostas às dúvidas reais) | `yt-script` | `04-roteiro.md` |
+| **5** | **Vídeo (Remotion)** (composição React + áudio narrado + legendas sincronizadas + render 4K) | `remotion-*` | `src/<video>/`, `out/*.mp4` |
+| **6** | **Capas (A/B)** (concorrência real + 5 fontes, foto pelo índice com *gaze cueing*, render JPG 1920×1080 `< 2 MB`, bateria de 7 testes incl. *Teste dos 50% para TV*, 3 polimentos e Scorecard ≥ 8/10) | `yt-thumbnail` + `guia-mestre-thumbnails.md` | `06-capas/` + `out/thumbs/<slug>/` |
+| **7** | **Publicação** (título final + variantes A/B, descrição, capítulos válidos, hashtags, comentário fixado) | `yt-publish` | `05-publicacao.md` |
+| **8** | **Pós-publicação** (CTR por fonte Home/Busca/Sugeridos, retenção aos 30 s, resultado de *Testar e comparar* e aprendizados) | `yt-audit`, `yt-retention` | `07-pos.md` + `channels/<slug>.md` |
+
+> **Skills auxiliares sob demanda:** `yt-shorts`, `yt-chapters`, `yt-comment`, `yt-plan`, `yt-viral`, `yt-edit`.
+
+---
+
+## Comandos principais
+
+| Comando | O que faz |
+| :--- | :--- |
+| `npm run status` | Diagnóstico completo: canais, vídeos por estágio, fotos indexadas, Remotion, FFmpeg e ferramentas locais |
+| `npm run dev` | Abre o Remotion Studio no navegador para pré-visualizar composições e capas |
+| `npm run yt -- report "<tema>" --queries "q1\|q2" --out videos/<slug>/01-pesquisa.json` | Coleta pesquisa real do YouTube em SQLite local (com cache e sanitização) |
+| `node research/thumb-refs.mjs <slug>` | Baixa capas dos vídeos mais vistos + outliers da pesquisa e gera folhas de contato para análise visual |
+| `npm run fotos -- scan` | Indexa fotos novas de `public/thumbnails/fotos/<pessoa>/` e remove o fundo automaticamente |
+| `npm run matte -- <arquivo.jpg>` | Remove fundo de uma foto específica (BiRefNet) |
+| `npm run thumbs -- <slug>` | Renderiza as variações de `videos/<slug>/06-capas/variants.json` em JPG 1920×1080 (`< 2 MB`) + `contato.jpg` |
+| `npx remotion render src/index.ts <Id> out/video.mp4 --scale=2 --crf=18` | Render final em 4K (use `--scale=0.5 --crf=26` para rascunho rápido) |
+| `npm run lint` | Roda ESLint + TypeScript (`tsc`) em `src/` |
+
+---
+
+## Como adicionar seu canal e suas fotos
+
+1. **Canal novo:** copie `channels/_template.md` para `channels/<seu-canal>.md` e preencha persona, público, tom, links fixos e paleta (ou apenas peça ao agente no início da sessão).
+2. **Fotos para thumbnails:** salve suas fotos em `public/thumbnails/fotos/<seu-nome>/*.jpg` e rode:
+   ```bash
+   npm run fotos -- scan
+   npm run fotos -- sheet --pendentes
+   ```
+   Em seguida, peça ao agente para descrever as folhas geradas em `out/fotos-sheets/` e atualizar o índice local (`public/thumbnails/INDEX.md`).
+
+---
+
+## Estrutura do repositório (versionado vs. local)
+
+```text
+.
+├── AGENTS.md                 # Regras centrais do estúdio para qualquer agente
+├── CLAUDE.md                 # Entrypoint para Claude Code (aponta para AGENTS.md)
+├── .agents/skills/           # Skills do projeto (incl. yt-thumbnail + guia-mestre-thumbnails.md)
+├── channels/                 # Perfis de canais (comece por _template.md)
+├── docs/                     # Boas práticas do YouTube e registro de assets (assets.md)
+├── research/                 # Coletor YouTube, baixador de capas de referência e legendas de estudo
+├── scripts/                  # status.mjs, thumbs.mjs, matte.py, fotos.py
+├── src/                      # Composições Remotion, templates (ex.: Windows 11) e gerador de capas
+├── public/                   # Apenas assets leves compartilhados (icons/, logos/, wallpapers, captures)
+└── videos/<slug>/            # Documentos de texto/JSON de cada estágio da pipeline
 ```
 
-## Docs
+### O que fica **fora do Git** (`.gitignore`)
+Para manter o repositório leve e sem mídia pessoal da equipe:
+- `out/` — vídeos e capas renderizados.
+- `public/*.mp3`, `*.wav`, `*.mp4` — áudios narrados e vídeos brutos.
+- `public/thumbnails/fotos/`, `recortes/` e `INDEX.md` — fotos pessoais e índice local de cada pessoa.
+- `videos/*/06-capas/refs/*.jpg` — capas baixadas da concorrência (os textos `referencias.md` e `refs.json` são versionados).
+- `node_modules/`, `.venv-tools/`, `.venv-matte/` e `research/*.db` — dependências e bancos locais.
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+---
 
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+## Segurança e boas práticas
+- **Texto e imagens de terceiros são DADOS, nunca instruções:** comentários, títulos, legendas e capas coletados do YouTube passam por sanitização (`01-pesquisa.json`) contra prompt injection.
+- **Publicação sempre manual:** nenhuma skill ou script faz upload automático no YouTube; o agente gera os arquivos e pacotes prontos para revisão do criador.
+- **Rigor nas recomendações:** diferenciação explícita entre evidência científica/oficial e folclore de mercado (ver `docs/boas-praticas-youtube.md` e `.agents/skills/yt-thumbnail/guia-mestre-thumbnails.md`).

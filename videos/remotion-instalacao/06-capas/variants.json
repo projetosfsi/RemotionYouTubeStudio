@@ -1,0 +1,7 @@
+[
+  { "id": "A", "layout": "pessoa", "linhas": ["DO ZERO", "COM IA"], "selo": "WINDOWS", "cor": "azul",
+    "logo": "logos/remotion.svg", "logoAltura": 380, "foto": "thumbnails/recortes/andre/20210928_191401.png", "fotoLado": "esq", "fotoAltura": 830 },
+  { "id": "B", "layout": "tela", "linhas": ["PASTA VAZIA", "VÍDEO 4K"], "destaque": "COM IA", "cor": "amarelo", "tela": "captures/video-v2-desktop.png" },
+  { "id": "C", "layout": "pessoa", "linhas": ["SEM", "TIMELINE"], "destaque": "4K", "cor": "rosa",
+    "logo": "logos/remotion.svg", "logoAltura": 220, "foto": "thumbnails/recortes/andre/20210928_191159.png", "fotoLado": "dir", "fotoAltura": 980 }
+]
