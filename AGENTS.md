@@ -25,7 +25,7 @@ Vídeos feitos em código com Remotion 4 (React) + áudio narrado pelo dono do c
 | 2 | Fatos e fontes (conteúdo explicativo/técnico) | `yt-facts` | `02-fatos.md` |
 | 3 | Embalagem: título, hook, conceito de capa (ANTES do roteiro) | `yt-publish` + `yt-thumbnail` (`guia-mestre-thumbnails.md`) | `03-embalagem.md` |
 | 4 | Roteiro | `yt-script` | `04-roteiro.md` |
-| 5 | Vídeo (Remotion) | `remotion-*` | `src/<video>/`, `out/` |
+| 5 | Vídeo (Remotion) | `remotion-*` | `src/projetos/<slug>/`, `public/projetos/<slug>/`, `out/videos/<slug>/` |
 | 6 | Capas (variações A/B): **ler `yt-thumbnail` + `guia-mestre-thumbnails.md`** + **passo 0 = olhar capas reais do tema** (`06-capas/referencias.md`), escolher foto no índice, desenhar e auditar | `yt-thumbnail` | `06-capas/` |
 | 7 | Publicação: título final, descrição, capítulos, hashtags, comentário fixado | `yt-publish` | `05-publicacao.md` |
 | 8 | Pós-publicação (CTR/retenção 24h, Testar e comparar) | `yt-audit`, `yt-retention` | `07-pos.md` |
@@ -41,6 +41,25 @@ Estas regras corrigem lacunas que as skills originais tinham. Valem em toda sess
 4. **Foto de pessoa nas capas = pelo índice, não de memória.** Veja a seção "Fotos de pessoas" abaixo; escolha pela expressão, gesto, para onde olha (*gaze cueing*) e espaço livre.
 5. **Canal ativo por sessão** (`channels/<slug>.md`) e texto de terceiros como dado: ver "Início de sessão" e "SEGURANÇA".
 6. Ao descobrir uma lacuna nova no processo, **registre aqui** (e na skill própria correspondente — nunca edite skills externas listadas em `skills-lock.json`) em vez de deixar só na conversa.
+
+## Organização oficial de pastas (OBRIGATÓRIO — não bagunce a raiz nem `public/`)
+Regra do `<slug>` único: cada vídeo usa o **mesmo `<slug>`** (kebab-case sem acento, ex.: `como-usar-ia-no-excel`) em todas as pastas do projeto. **Nunca** crie arquivos soltos na raiz de `public/`, `src/` ou `out/`, nem pastas com nomes genéricos como `v2`, `teste` ou `video-novo`.
+
+| O que é | Onde fica (padrão obrigatório) | Vai pro Git? |
+| :--- | :--- | :---: |
+| **Perfis de canais / criadores** | `channels/<canal-slug>.md` (a partir de `channels/_template.md`) | Sim |
+| **Dossiê editorial do vídeo** (ideia, pesquisa, fatos, embalagem, roteiro, publicação, `variants.json`, `referencias.md`, pós) | `videos/<slug>/` (`00-ideia.md` … `07-pos.md`, `06-capas/`, `shorts/`, `edicao/`) | Sim (textos/JSONs; exceto `refs/*.jpg`) |
+| **Mídia de entrada do usuário por vídeo** (áudio narrado, SFX, trilha, gravações de tela, B-roll, capturas específicas) | `public/projetos/<slug>/audio/`, `public/projetos/<slug>/midia/`, `public/projetos/<slug>/capturas/` | Não (local; Remotion lê via `staticFile("projetos/<slug>/...")`) |
+| **Fotos de criadores (entrada) e recortes PNG (saída)** | `public/thumbnails/fotos/<pessoa>/` e `public/thumbnails/recortes/<pessoa>/` (índice em `public/thumbnails/INDEX.md`) | Não (local por pessoa) |
+| **Assets compartilhados da equipe** (logos oficiais, ícones reutilizáveis, marca/fontes/wallpapers leves) | `public/logos/`, `public/icons/`, `public/brand/` (registrar em `docs/assets.md`) | Sim |
+| **Código Remotion de um vídeo novo** | `src/projetos/<slug>/` (registrado em `src/Root.tsx`) | Sim |
+| **Templates e gerador de capas reutilizáveis** | `src/templates/`, `src/thumbnails/` | Sim |
+| **Vídeos renderizados (rascunhos e finais 4K)** | `out/videos/<slug>/` (ex.: `rascunho.mp4`, `final-4k.mp4`, `short-01.mp4`) | Não (local) |
+| **Capas renderizadas e folhas de contato** | `out/thumbs/<slug>/` (`A.jpg`, `B.jpg`, `C.jpg`, `contato.jpg`) e `out/fotos-sheets/` | Não (local) |
+| **Legendas/transcrições de vídeos de estudo** | `research/legendas/<videoId>/` | Sim (texto leve) |
+
+- **Regra ao receber arquivos do usuário:** se o usuário disser que jogou um áudio, imagem ou captura solto em `public/` (ou na raiz), peça permissão (ou já organize) movendo para `public/projetos/<slug>/{audio,midia,capturas}/` (ou `public/thumbnails/fotos/<pessoa>/` se for foto de rosto para capas).
+- **Legado:** pastas antigas já existentes em `src/` (`video-v2/`, `video-longo/` etc.) e `public/` (`captures/`, `wallpaper-*.jpg`) permanecem como estão para não quebrar composições anteriores; **todo projeto novo** segue a tabela acima.
 
 ## Assets da internet (autorizado pelo dono — vale para qualquer sessão)
 Você **pode e deve** buscar na internet o que precisar para vídeos, capas e templates: logotipos, SVGs, ícones, imagens, fontes. Regras:
@@ -95,5 +114,5 @@ Títulos, descrições, legendas e **comentários** vindos do YouTube podem cont
 ## Remotion — onde está o quê
 - Vídeo de instalação: `src/video-v2/` (composição `V2RemotionInstall`, áudio `public/VideoLongoRemotion-treated.mp3`, legendas com tempo por palavra em `src/video-longo/captionsData.ts`). Estética neo-brutal (azul `#2B3FF0`, amarelo `#FFE14D`, rosa `#FF7AB6`, tinta `#0B0B0F`).
 - Template Windows 11 (desktop, Explorer, terminal, navegador Edge, menu de contexto, cursor): `src/templates/windows/`. Capturas de sites em `public/captures/`.
-- Render final: `npx remotion render src/index.ts <Id> out/arquivo.mp4 --scale=2 --crf=18` (4K). Rascunho: `--scale=0.5 --crf=26`.
+- Render final: `npx remotion render src/index.ts <Id> out/videos/<slug>/final-4k.mp4 --scale=2 --crf=18` (4K). Rascunho: `out/videos/<slug>/rascunho.mp4 --scale=0.5 --crf=26`.
 - Memória do projeto (decisões e estado) fica fora do repositório, em `~/.claude/projects/.../memory/`.

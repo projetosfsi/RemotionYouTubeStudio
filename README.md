@@ -84,7 +84,7 @@ Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e o **Guia Mestre
 | **2** | **Fatos e fontes** (verificação de afirmações técnicas em documentação oficial/repos com link e data) | `yt-facts` | `02-fatos.md` |
 | **3** | **Embalagem** (promessa, 5 títulos, 3 conceitos ortogonais de capa e hook — **antes do roteiro**) | `yt-publish` + `yt-thumbnail` | `03-embalagem.md` |
 | **4** | **Roteiro** (na voz do canal, hooks, blocos `[NA TELA]`, open loops, re-hooks e respostas às dúvidas reais) | `yt-script` | `04-roteiro.md` |
-| **5** | **Vídeo (Remotion)** (composição React + áudio narrado + legendas sincronizadas + render 4K) | `remotion-*` | `src/<video>/`, `out/*.mp4` |
+| **5** | **Vídeo (Remotion)** (composição React + áudio narrado + legendas sincronizadas + render 4K) | `remotion-*` | `src/projetos/<slug>/`, `public/projetos/<slug>/`, `out/videos/<slug>/` |
 | **6** | **Capas (A/B)** (concorrência real + 5 fontes, foto pelo índice com *gaze cueing*, render JPG 1920×1080 `< 2 MB`, bateria de 7 testes incl. *Teste dos 50% para TV*, 3 polimentos e Scorecard ≥ 8/10) | `yt-thumbnail` + `guia-mestre-thumbnails.md` | `06-capas/` + `out/thumbs/<slug>/` |
 | **7** | **Publicação** (título final + variantes A/B, descrição, capítulos válidos, hashtags, comentário fixado) | `yt-publish` | `05-publicacao.md` |
 | **8** | **Pós-publicação** (CTR por fonte Home/Busca/Sugeridos, retenção aos 30 s, resultado de *Testar e comparar* e aprendizados) | `yt-audit`, `yt-retention` | `07-pos.md` + `channels/<slug>.md` |
@@ -104,7 +104,7 @@ Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e o **Guia Mestre
 | `npm run fotos -- scan` | Indexa fotos novas de `public/thumbnails/fotos/<pessoa>/` e remove o fundo automaticamente |
 | `npm run matte -- <arquivo.jpg>` | Remove fundo de uma foto específica (BiRefNet) |
 | `npm run thumbs -- <slug>` | Renderiza as variações de `videos/<slug>/06-capas/variants.json` em JPG 1920×1080 (`< 2 MB`) + `contato.jpg` |
-| `npx remotion render src/index.ts <Id> out/video.mp4 --scale=2 --crf=18` | Render final em 4K (use `--scale=0.5 --crf=26` para rascunho rápido) |
+| `npx remotion render src/index.ts <Id> out/videos/<slug>/final-4k.mp4 --scale=2 --crf=18` | Render final em 4K (use `--scale=0.5 --crf=26` para rascunho rápido) |
 | `npm run lint` | Roda ESLint + TypeScript (`tsc`) em `src/` |
 
 ---
@@ -121,27 +121,47 @@ Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e o **Guia Mestre
 
 ---
 
-## Estrutura do repositório (versionado vs. local)
+## Estrutura oficial de pastas (versionado vs. local)
+
+Cada vídeo usa o **mesmo `<slug>`** (ex.: `meu-video-novo`) em `videos/`, `src/projetos/`, `public/projetos/` e `out/`. As pastas-mãe já vêm criadas no repositório via `.gitkeep` — **nunca jogue arquivos soltos na raiz de `public/`, `src/` ou `out/`**.
 
 ```text
 .
-├── AGENTS.md                 # Regras centrais do estúdio para qualquer agente
-├── CLAUDE.md                 # Entrypoint para Claude Code (aponta para AGENTS.md)
-├── .agents/skills/           # Skills do projeto (incl. yt-thumbnail + guia-mestre-thumbnails.md)
-├── channels/                 # Perfis de canais (comece por _template.md)
-├── docs/                     # Boas práticas do YouTube e registro de assets (assets.md)
-├── research/                 # Coletor YouTube, baixador de capas de referência e legendas de estudo
-├── scripts/                  # status.mjs, thumbs.mjs, matte.py, fotos.py
-├── src/                      # Composições Remotion, templates (ex.: Windows 11) e gerador de capas
-├── public/                   # Apenas assets leves compartilhados (icons/, logos/, wallpapers, captures)
-└── videos/<slug>/            # Documentos de texto/JSON de cada estágio da pipeline
+├── AGENTS.md                        # Regras centrais do estúdio para qualquer agente
+├── CLAUDE.md                        # Entrypoint para Claude Code (aponta para AGENTS.md)
+├── .agents/skills/                  # Skills do projeto (start, yt-*, remotion-* + Guia Mestre)
+├── .claude/commands/start.md        # Comando /start imediato para Claude Code no Windows
+├── channels/                        # Perfis dos canais/criadores (copie _template.md)
+├── docs/                            # Boas práticas do YouTube e registro de assets (assets.md)
+├── research/
+│   ├── yt-research.mjs              # Coletor de pesquisa no YouTube
+│   ├── thumb-refs.mjs               # Baixador de capas concorrentes + folhas de contato
+│   └── legendas/<videoId>/          # Transcrições de vídeos de estudo
+├── scripts/                         # status.mjs, thumbs.mjs, matte.py, fotos.py
+├── videos/<slug>/                   # Dossiê editorial (00-ideia … 07-pos, 06-capas/, shorts/, edicao/)
+├── src/
+│   ├── templates/                   # Templates reutilizáveis (ex.: Windows 11)
+│   ├── thumbnails/                  # Motor de capas em Remotion (Thumb.tsx)
+│   └── projetos/<slug>/             # Código Remotion de cada vídeo novo
+├── public/                          # Tudo que o Remotion lê via staticFile(...)
+│   ├── projetos/<slug>/             # [LOCAL] audio/, midia/, capturas/ do vídeo
+│   ├── thumbnails/
+│   │   ├── fotos/<pessoa>/          # [LOCAL] Fotos originais de cada criador
+│   │   └── recortes/<pessoa>/       # [LOCAL] Recortes PNG transparentes (npm run matte)
+│   ├── icons/                       # [GIT] Ícones leves compartilhados
+│   ├── logos/                       # [GIT] Logotipos oficiais (registrar em docs/assets.md)
+│   └── brand/                       # [GIT] Assets fixos de marca/templates
+└── out/                             # [LOCAL] Saídas renderizadas (nunca versionadas)
+    ├── videos/<slug>/               # Vídeos renderizados (rascunho / 4K / Shorts)
+    ├── thumbs/<slug>/               # Capas JPG 1920x1080 + contato.jpg
+    └── fotos-sheets/                # Folhas de contato das fotos pendentes
 ```
 
 ### O que fica **fora do Git** (`.gitignore`)
-Para manter o repositório leve e sem mídia pessoal da equipe:
-- `out/` — vídeos e capas renderizados.
-- `public/*.mp3`, `*.wav`, `*.mp4` — áudios narrados e vídeos brutos.
-- `public/thumbnails/fotos/`, `recortes/` e `INDEX.md` — fotos pessoais e índice local de cada pessoa.
+As pastas-mãe já vêm prontas via `.gitkeep`, mas todo conteúdo pesado ou pessoal fica apenas na sua máquina:
+- `out/videos/*`, `out/thumbs/*`, `out/fotos-sheets/*` — vídeos, capas e folhas renderizadas.
+- `public/projetos/*` — áudios narrados, B-roll, gravações e capturas específicas de cada vídeo.
+- `public/thumbnails/fotos/*`, `recortes/*` e `INDEX.md` — fotos pessoais e índice local de cada criador.
 - `videos/*/06-capas/refs/*.jpg` — capas baixadas da concorrência (os textos `referencias.md` e `refs.json` são versionados).
 - `node_modules/`, `.venv-tools/`, `.venv-matte/` e `research/*.db` — dependências e bancos locais.
 

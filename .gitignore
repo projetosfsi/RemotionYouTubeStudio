@@ -3,10 +3,23 @@ dist
 .DS_Store
 .env
 
-# Vídeos e capas renderizados (nunca versionar mídia gerada)
-out/
+# Vídeos, capas e folhas renderizadas (mantém apenas as pastas-mãe via .gitkeep)
+out/*
+!out/videos/
+out/videos/*
+!out/videos/.gitkeep
+!out/thumbs/
+out/thumbs/*
+!out/thumbs/.gitkeep
+!out/fotos-sheets/
+out/fotos-sheets/*
+!out/fotos-sheets/.gitkeep
 
-# Áudios e vídeos brutos/narrados em public/ (mídia pesada local)
+# Mídia de entrada de cada projeto (áudios, gravações, B-roll, capturas específicas)
+public/projetos/*
+!public/projetos/.gitkeep
+
+# Áudios e vídeos brutos/narrados soltos em public/ (legado local)
 public/*.mp3
 public/*.wav
 public/*.m4a
@@ -15,9 +28,11 @@ public/*.mov
 public/*.mkv
 public/*.webm
 
-# Fotos pessoais de capas, recortes e índice local (cada pessoa indexa as suas)
-public/thumbnails/fotos/
-public/thumbnails/recortes/
+# Fotos pessoais de capas, recortes e índice local (mantém as pastas-mãe via .gitkeep)
+public/thumbnails/fotos/*
+!public/thumbnails/fotos/.gitkeep
+public/thumbnails/recortes/*
+!public/thumbnails/recortes/.gitkeep
 public/thumbnails/INDEX.md
 
 # Capas baixadas da concorrência (mantém apenas referencias.md e refs.json)

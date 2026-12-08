@@ -110,7 +110,9 @@ Execute apenas os itens que faltam, **um de cada vez**, informando o andamento e
 
 ## Passo 4 — Validação final e primeiro passo criativo
 1. Rode `npm run status` novamente e confirme que todas as dependências aparecem como **`ok`**.
-2. Comemore brevemente em 2 linhas e já guie a pessoa para o trabalho real:
-   - Mostre os canais existentes (ou ofereça criar o canal dela agora a partir de `channels/_template.md`).
-   - Explique em 1 frase que, quando ela quiser usar o próprio rosto nas capas, basta colocar algumas fotos em `public/thumbnails/fotos/<nome-dela>/` e avisar aqui.
-   - Pergunte: **"Tudo pronto! Qual canal vamos usar e qual ideia de vídeo você quer começar?"**
+2. Comemore brevemente em 2 linhas e explique em 3 pontos simples onde colocar os arquivos (sem bagunçar `public/`):
+   - **Fotos para capas:** coloque em `public/thumbnails/fotos/<seu-nome>/` e me avise para indexar e recortar o fundo.
+   - **Áudios, gravações e imagens de um vídeo:** vão sempre em `public/projetos/<slug-do-video>/` (`audio/`, `midia/`, `capturas/`).
+   - **Roteiros e textos** ficam em `videos/<slug-do-video>/`; **vídeos e capas prontos** saem em `out/videos/<slug-do-video>/` e `out/thumbs/<slug-do-video>/`.
+3. Mostre os canais existentes (ou ofereça criar o canal dela agora a partir de `channels/_template.md`).
+4. Pergunte: **"Tudo pronto! Qual canal vamos usar e qual ideia de vídeo você quer começar?"**
