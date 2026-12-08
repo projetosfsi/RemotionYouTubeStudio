@@ -58,7 +58,7 @@ Não escolha foto "de cabeça". Leia `public/thumbnails/INDEX.md` (ou `npm run f
   - **Olhar/apontar para o elemento (*averted gaze*):** conduz o olho do espectador para o logo, prova visual ou texto (estudos de eye-tracking mostram ganho forte de fixação no objeto olhado). Nunca deixe a pessoa olhando para fora do quadro ou para o lado oposto ao elemento-herói.
   - **Olhar direto na câmera (*direct gaze*):** trava atenção no rosto — use quando o foco principal é emoção, autoridade ou conexão pessoal, mantendo o elemento secundário próximo ao rosto.
 - **Composição:** texto vai do lado oposto ao corpo; evite fotos marcadas em *evitar* no índice (cabeça cortada, corpo pequeno, olhos fechados, ombro cortado rente à borda).
-- Ao variar o teste A/B, use **fotos/expressões distintas** (ex.: com e sem rosto, emoções diferentes). Foto nova: `npm run fotos -- scan` e descreva as pendentes (ver `AGENTS.md`).
+- **Se a pessoa ainda não tem fotos cadastradas (ou quer adicionar novas):** oriente-a a colocar as fotos em `public/thumbnails/fotos/<pessoa>/` (crie a pasta se não existir) e depois rode `npm run fotos -- scan` e descreva as pendentes (ver `AGENTS.md`). Ao variar o teste A/B, use **fotos/expressões distintas** (ex.: com e sem rosto, emoções diferentes).
 
 ---
 
@@ -69,7 +69,7 @@ Não escolha foto "de cabeça". Leia `public/thumbnails/INDEX.md` (ou `npm run f
      {"id":"A","layout":"pessoa","linhas":["SEM","TIMELINE"],"destaque":"4K","cor":"azul","foto":"thumbnails/recortes/<pessoa>/<foto>.png","fotoLado":"dir","logo":"logos/remotion.svg"}
    ]
    ```
-   Layouts disponíveis em `src/thumbnails/Thumb.tsx`: `resultado`, `pasta`, `comando`, `pessoa` (texto no lado oposto à foto recortada com contorno branco e sombra dura; suporta `foto`, `fotoAltura`, `fotoLado`, `logo`, `logoAltura`, `selo`, `destaque`) e `tela` (captura limpa em `public/` via `"tela": "captures/..."`). Cores-base: `azul` | `amarelo` | `rosa` (ou crie novo layout/paleta no componente quando o nicho/canal exigir).
+   Layouts disponíveis em `src/thumbnails/Thumb.tsx`: `resultado`, `pasta`, `comando`, `pessoa` (texto no lado oposto à foto recortada com contorno branco e sombra dura; suporta `foto`, `fotoAltura`, `fotoLado`, `logo`, `logoAltura`, `selo`, `destaque`) e `tela` (captura limpa em `public/` via `"tela": "projetos/<slug>/capturas/..."` ou `"captures/..."`). Cores-base: `azul` | `amarelo` | `rosa` (ou crie novo layout/paleta no componente quando o nicho/canal exigir).
 2. Rode `npm run thumbs -- <slug>` → renderiza `out/thumbs/<slug>/A.jpg…`, garante `< 2 MB` e cria `contato.jpg` (tamanho médio `640×360` + miniaturas `168×94`).
 3. Ajuste texto/cores/posição no JSON e rode novamente até passar na auditoria abaixo.
 
@@ -93,7 +93,7 @@ Não escolha foto "de cabeça". Leia `public/thumbnails/INDEX.md` (ou `npm run f
 3. **Rodada de copy do texto (+5 min):** se houver texto, gere 5–10 alternativas mais curtas ou viscerais antes de travar; guarde as 2 melhores extras para uma eventual Rodada 2 de A/B só de texto na capa vencedora.
 
 ### Scorecard 0–10 (meta mínima: **≥ 8/10**)
-Avalie os 10 critérios de `guia-mestre-thumbnails.md` (Parte 7) e entregue ao usuário: folha de contato, nota de cada variante, recomendação da ordem de upload (A/B/C) para o **Testar e comparar** e estratégia por volume do canal (macro primeiro → micro texto opcional depois; em canal pequeno, evitar cancelar cedo e usar teste sequencial se evergreen empacar). O dono sobe no Studio.
+Avalie os 10 critérios de `guia-mestre-thumbnails.md` (Parte 7) e entregue ao usuário: folha de contato, nota de cada variante, **o caminho exato da pasta onde abrir as capas prontas (`out/thumbs/<slug>/A.jpg`, `B.jpg`, `C.jpg` e `contato.jpg`)**, recomendação da ordem de upload (A/B/C) para o **Testar e comparar** e estratégia por volume do canal (macro primeiro → micro texto opcional depois; em canal pequeno, evitar cancelar cedo e usar teste sequencial se evergreen empacar). O dono sobe no Studio.
 
 ---
 
@@ -108,5 +108,5 @@ Roda em CPU (alguns segundos a dezenas de segundos por foto); a primeira execuç
 ## Regras
 - Sem imagens de terceiros ou rosto de outras pessoas sem permissão. Sem promessa que o vídeo não cumpre.
 - Logos oficiais devem ser registrados em `docs/assets.md` (sem sugerir endosso).
-- Fundos e elementos no Remotion são CSS/SVG; logos em `public/logos/` ou `src/icons.tsx`, capturas em `public/captures/`.
+- Fundos e elementos no Remotion são CSS/SVG; logos em `public/logos/` ou `src/icons.tsx`, capturas específicas do vídeo em `public/projetos/<slug>/capturas/` (e compartilhadas em `public/captures/`).
 - Nada é publicado automaticamente: entregue a folha de contato, a auditoria e a recomendação; o dono publica no Studio.

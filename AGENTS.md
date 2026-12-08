@@ -58,7 +58,7 @@ Regra do `<slug>` único: cada vídeo usa o **mesmo `<slug>`** (kebab-case sem a
 | **Capas renderizadas e folhas de contato** | `out/thumbs/<slug>/` (`A.jpg`, `B.jpg`, `C.jpg`, `contato.jpg`) e `out/fotos-sheets/` | Não (local) |
 | **Legendas/transcrições de vídeos de estudo** | `research/legendas/<videoId>/` | Sim (texto leve) |
 
-- **Regra ao receber arquivos do usuário:** se o usuário disser que jogou um áudio, imagem ou captura solto em `public/` (ou na raiz), peça permissão (ou já organize) movendo para `public/projetos/<slug>/{audio,midia,capturas}/` (ou `public/thumbnails/fotos/<pessoa>/` se for foto de rosto para capas).
+- **Regra ao receber ou orientar arquivos do usuário:** sempre que o usuário perguntar onde colocar um arquivo (áudio, vídeo, gravação de tela, B-roll, foto, logo) ou onde ver um resultado (capas, vídeo pronto, roteiro), responda com o caminho exato da tabela acima **já preenchido com o `<slug>` ou `<pessoa>` ativo** e **crie a subpasta automaticamente** se ainda não existir. Se o usuário jogou um arquivo solto em `public/` ou na raiz, peça permissão (ou já organize) movendo-o para `public/projetos/<slug>/{audio,midia,capturas}/` (ou `public/thumbnails/fotos/<pessoa>/` se for foto de rosto para capas).
 - **Legado:** pastas antigas já existentes em `src/` (`video-v2/`, `video-longo/` etc.) e `public/` (`captures/`, `wallpaper-*.jpg`) permanecem como estão para não quebrar composições anteriores; **todo projeto novo** segue a tabela acima.
 
 ## Assets da internet (autorizado pelo dono — vale para qualquer sessão)

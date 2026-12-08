@@ -26,4 +26,5 @@ description: >-
 
 ## Entrega
 Salve em `videos/<slug>/04-roteiro.md`: 2 hooks melhores, roteiro por blocos com `[NA TELA]`, estimativa de duração, quais dúvidas da pesquisa foram respondidas (e quais ficaram de fora, com motivo), e termine com: **gravar assim ou ajustar?**
+- **Próximo passo de arquivos (oriente o usuário):** quando aprovar e gravar, diga explicitamente onde colocar a mídia — áudio narrado em `public/projetos/<slug>/audio/`, gravações de tela/vídeos/B-roll em `public/projetos/<slug>/midia/` e capturas específicas em `public/projetos/<slug>/capturas/` (crie as pastas se ainda não existirem).
 Se o áudio já foi gravado, use esta skill para **revisar**: aponte buracos de retenção, dúvidas não respondidas e frases a regravar.
