@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** npm run status — canais conhecidos + andamento de cada vídeo + fotos + dependências/ferramentas. */
+/** npm run status — canais conhecidos + andamento de cada vídeo + fotos + pré-requisitos e ferramentas. */
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -8,12 +8,11 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const has = (p) => fs.existsSync(path.join(ROOT, p));
 const label = (ok, missing = "NÃO instalado") => (ok ? "ok" : missing);
-const cmdOk = (cmd, args = ["--version"]) => {
+const cmdOut = (cmd, args = ["--version"]) => {
   try {
-    execFileSync(cmd, args, { stdio: "ignore", windowsHide: true, timeout: 4000 });
-    return true;
+    return execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], windowsHide: true, timeout: 4000 }).trim();
   } catch {
-    return false;
+    return null;
   }
 };
 
@@ -76,16 +75,21 @@ try {
   console.log("  (não consegui ler o índice: " + e.message + ")");
 }
 
+const nodeVer = process.version;
+const [maj, min] = nodeVer.replace(/^v/, "").split(".").map(Number);
+const nodeOk = maj > 20 || (maj === 20 && min >= 19);
+const py312 = cmdOut("py", ["-3.12", "--version"]) || cmdOut("python3.12", ["--version"]);
+const pyAny = !py312 ? cmdOut("python", ["--version"]) : null;
+const ffmpegOk = !!cmdOut("ffmpeg", ["-version"]);
 const remotionPkg = path.join(ROOT, "node_modules", "remotion", "package.json");
 const remotionVer = fs.existsSync(remotionPkg) ? JSON.parse(fs.readFileSync(remotionPkg, "utf8")).version : null;
 const ytdlpOk = has(".venv-tools/Scripts/yt-dlp.exe") || has(".venv-tools/bin/yt-dlp");
 const rembgOk = has(".venv-matte/Scripts/rembg.exe") || has(".venv-matte/bin/rembg");
-const ffmpegOk = cmdOk("ffmpeg", ["-version"]);
 const claudeLinkOk = has(".claude/skills/yt-thumbnail/SKILL.md");
 
 console.log("\nDEPENDÊNCIAS E FERRAMENTAS");
+console.log(`  Node.js: ${nodeOk ? `ok (${nodeVer})` : `DESATUALIZADO (${nodeVer} — precisa >= 20.19)`} | Python 3.12: ${py312 ? `ok (${py312})` : pyAny ? `outra versão (${pyAny} — recomendado 3.12)` : "NÃO encontrado"} | FFmpeg: ${label(ffmpegOk, "NÃO encontrado no PATH")}`);
 console.log(`  Remotion (node_modules): ${remotionVer ? `ok (v${remotionVer})` : "NÃO instalado — rode: npm install"}`);
-console.log(`  FFmpeg (PATH): ${label(ffmpegOk, "NÃO encontrado no PATH")}`);
 console.log(`  yt-dlp (.venv-tools): ${label(ytdlpOk)} | remoção de fundo (.venv-matte): ${label(rembgOk)} | banco de pesquisa: ${label(has("research/youtube.db"), "será criado na 1ª pesquisa")}`);
-console.log(`  skills (.agents/skills): ${label(has(".agents/skills/yt-thumbnail/SKILL.md"))} | link Claude Code (.claude/skills): ${label(claudeLinkOk, "ausente (opcional se usar Claude Code)")}`);
+console.log(`  skills (.agents/skills): ${label(has(".agents/skills/yt-thumbnail/SKILL.md"))} | link Claude Code (.claude/skills): ${label(claudeLinkOk, "ausente (rode /start se usar Claude Code)")}`);
 console.log(`  guia mestre de thumbnails: ${label(has(".agents/skills/yt-thumbnail/guia-mestre-thumbnails.md"))} -> .agents/skills/yt-thumbnail/guia-mestre-thumbnails.md`);

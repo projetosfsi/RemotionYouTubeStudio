@@ -6,19 +6,19 @@ Estúdio de produção para YouTube que une **vídeos feitos em código com Remo
 
 ---
 
-## Como começar (após o setup)
+## Como começar (jeito fácil — sem precisar saber mexer no terminal)
 
-Abra esta pasta no seu agente de IA (Claude Code, Antigravity, Codex etc.) e mande um **`"olá"`**.
+Depois de baixar/clonar esta pasta no Windows, basta abri-la no **Antigravity** ou no **Claude Code** e mandar um simples **`"olá"`** (ou **`/start`**).
 
-Na primeira resposta de qualquer sessão nova, o agente automaticamente:
-1. Lê as regras do estúdio em `AGENTS.md` (via `CLAUDE.md`).
-2. Executa `npm run status` para verificar **se o Remotion (`node_modules`), FFmpeg, ferramentas Python e guias estão instalados**.
-3. Lista os canais cadastrados, vídeos em andamento e em qual estágio cada um parou.
-4. Pergunta **qual canal** e **qual ideia/vídeo** você quer criar ou retomar (ou avisa imediatamente o que falta instalar na máquina).
+O assistente integrado (`.agents/skills/start/SKILL.md` + `.claude/commands/start.md`) faz todo o trabalho pesado com você, em português simples:
+1. Verifica silenciosamente o que já existe no seu Windows (**Node.js**, **Python 3.12**, **FFmpeg**) e o que falta configurar dentro da pasta (**Remotion**, pesquisa do YouTube `yt-dlp`, recorte de fundo `rembg` e atalho `.claude/skills`).
+2. Se faltar algum programa no Windows, mostra o passo a passo mastigado para você instalar (sem instalar programas de sistema escondido).
+3. Quando os pré-requisitos estiverem ok, pede um simples **"sim"** e configura automaticamente todas as dependências locais da pasta para você.
+4. Com tudo pronto, lista os canais/vídeos e pergunta **qual canal** e **qual ideia de vídeo** você quer começar.
 
 ---
 
-## Pré-requisitos
+## Pré-requisitos (caso queira conferir ou instalar manualmente)
 
 - **Node.js** `^20.19.0`, `^22.13.0` ou `>=24` (recomendado **Node 22+**, que traz `node:sqlite` nativo sem compilação).
 - **Python 3.12** (para o coletor `yt-dlp` e remoção de fundo `rembg` em ambientes virtuais isolados).
