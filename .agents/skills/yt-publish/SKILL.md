@@ -15,7 +15,7 @@ Entradas: perfil do canal (`channels/<canal>.md`: CTA padrão, hashtags fixas, l
 - **Promessa em uma frase** + a dúvida do público que ela responde (da pesquisa).
 - **5 títulos** em pt-BR: palavra-chave e promessa nos primeiros ~45–50 caracteres; preciso e honesto; sem CAIXA ALTA excessiva; sem clichê enganoso. Para cada um: fórmula usada, comprimento, por que funciona, risco. Recomende 1 e 2 para teste.
 - **3 conceitos de capa** claramente diferentes (não pequenas variações): 1 ideia, ≤3–4 palavras, complementa o título sem repetir (ver `yt-thumbnail`).
-- **Hook** de abertura (primeiros 5–10 s: resultado/promessa antes de vinheta); use as fórmulas de `.claude/skills/yt-script/hooks.json` (21), em português. Não use `hookscore.py` (só funciona em inglês).
+- **Hook** de abertura (primeiros 5–10 s: resultado/promessa antes de vinheta); use as 24 fórmulas em pt-BR de `.agents/skills/yt-script/hooks.json` e valide com `py -3.12 .agents/skills/yt-script/hookscore.py --hook "..."` (ver `yt-script` e `guia-mestre-roteiros.md`).
 
 ## Fase B — Publicação final → `05-publicacao.md`
 - **Título final** (+ 2 alternativas para Testar e comparar; até 3 variantes no Studio desktop).

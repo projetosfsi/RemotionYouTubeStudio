@@ -10,7 +10,9 @@ Limitação: WebSearch é US-only; não achei dado primário sobre CTR por taman
 - [EVIDÊNCIA] O próprio Test & Compare escolhe vencedor por watch time share, não CTR (ver 6): sinal de que o YouTube prioriza engajamento sobre clique.
 - Implicação: clique prometido deve ser entregue (título/capa fiéis ao conteúdo), senão satisfação cai.
 
-## 2. Hooks (0-30 s)
+## 2. Hooks (0-30 s) e Roteiro
+> **DOCUMENTO MESTRE OBRIGATÓRIO:** Para qualquer tarefa envolvendo **roteiro, hook, re-hook, retenção ou narrativa**, leia **`.agents/skills/yt-script/guia-mestre-roteiros.md`** em conjunto com a skill `yt-script`, as 24 fórmulas de `hooks.json` e o avaliador `hookscore.py` (100% pt-BR). Ele reúne a neurociência da atenção (Stephens/Hasson, Gruber 2014, Loewenstein, Kahneman Pico-Fim, Mayer Multimídia, Guo 2014 MIT/edX), Matriz de 7 Nichos, Conselho de 6 Arquétipos de Roteirista, *Story Wrapping*, *Mas/Portanto*, bateria de 7 testes e Scorecard 0–10.
+
 - [EVIDÊNCIA fraca] Creator Insider teria dito "estabeleça valor em ~7 s" (só via blog; não verifiquei o vídeo). O relatório de retenção do Studio tem marcador "Intro" (~30 s) - conferir nele.
 - [FOLCLORE] Limiares "retenção >70% aos 30 s", ">50% aos 10-15 s", "33% saem em 30 s": repetidos sem fonte (gyre.pro, monitoryt.com, creator-playbook.com). Use como comparação interna com seus próprios vídeos, não meta absoluta.
 - [FOLCLORE, consenso amplo] Cortar logo/vinheta/"fala galera", mostrar o resultado final pronto, prometer o que será feito e o que o espectador consegue ao final, abrir loop (resultado antes, explicação depois), colocar animação de marca depois do hook. Para tutorial: demo do resultado em 5-10 s + "vamos fazer em X min".

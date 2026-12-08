@@ -1,268 +1,350 @@
 {
- "version": "1.0",
- "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
- "rules": [
-  "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
-  "One idea. A hook carrying two promises keeps neither.",
-  "Specific beats big. '400 to 200,000 in seven months' outperforms 'massive growth'.",
-  "Show the artifact inside 20 seconds if you promised one.",
-  "Never open with who you are. The subscribe pitch has not been earned yet."
- ],
- "hooks": [
-  {
-   "id": "the-statistic",
-   "name": "The Statistic",
-   "shape": "A number the viewer did not know, stated flat, then the consequence.",
-   "example": "97% of the people who start a channel quit before video 30. Here is what the other 3% do differently.",
-   "fails_when": "Dies if the number is vague or unverifiable. Say the source out loud.",
-   "match": [
-    "\\b\\d+(\\.\\d+)?\\s?%",
-    "\\b\\d+ (out of|in) \\d+\\b",
-    "\\b\\d{2,}(,\\d{3})+\\b"
-   ]
-  },
-  {
-   "id": "someone-elses-result",
-   "name": "Someone Else's Result",
-   "shape": "A named person's outcome, then the mechanism.",
-   "example": "This channel went from 400 subscribers to 200,000 in seven months on one format. I mapped it.",
-   "fails_when": "Do not invent the number. If you cannot name the channel, use a different formula.",
-   "match": [
-    "\\bthis (channel|guy|creator|account)\\b",
-    "\\bwent from .* to\\b",
-    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
-   ]
-  },
-  {
-   "id": "the-mistake",
-   "name": "The Mistake",
-   "shape": "Name the error the viewer is probably making right now.",
-   "example": "Your first 30 seconds are why nobody finishes your videos. It is not the topic.",
-   "fails_when": "Only works if the mistake is common and the viewer can check it in one second.",
-   "match": [
-    "\\byou('re| are) (probably |still )?(doing|making)\\b",
-    "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
-    "\\bstop (doing )?\\b"
-   ]
-  },
-  {
-   "id": "contrarian-flip",
-   "name": "Contrarian Flip",
-   "shape": "State the accepted advice, then reject it.",
-   "example": "Everyone says post daily. I posted once a week for a year and tripled the channel.",
-   "fails_when": "Needs evidence in the next 15 seconds or it reads as contrarian for its own sake.",
-   "match": [
-    "\\beveryone (says|thinks|tells you)\\b",
-    "\\bis (actually )?wrong\\b",
-    "\\bnobody (tells|talks about)\\b"
-   ]
-  },
-  {
-   "id": "the-reveal",
-   "name": "The Reveal",
-   "shape": "Promise a specific thing will be shown, then show it.",
-   "example": "I am going to show you the exact prompt, on screen, that wrote this video.",
-   "fails_when": "You have to actually show it, early. A reveal at 8:00 is a retention cliff at 1:00.",
-   "match": [
-    "\\bI('m| am) going to show you\\b",
-    "\\bhere('s| is) (the|exactly)\\b",
-    "\\bon screen\\b"
-   ]
-  },
-  {
-   "id": "the-superlative",
-   "name": "The Superlative",
-   "shape": "The single best/worst/fastest of a category.",
-   "example": "This is the fastest way to turn one long video into thirty Shorts.",
-   "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
-   "match": [
-    "\\bthe (best|worst|fastest|easiest|only)\\b",
-    "\\bnumber one\\b"
-   ]
-  },
-  {
-   "id": "the-clock",
-   "name": "The Clock",
-   "shape": "Bound the payoff in time.",
-   "example": "In the next six minutes you will have a working title, thumbnail and script for your next video.",
-   "fails_when": "The clock has to be true. Overrun it and the next video's hook is not believed.",
-   "match": [
-    "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
-    "\\bby the end of this video\\b",
-    "\\bunder \\d+\\b"
-   ]
-  },
-  {
-   "id": "i-tried-it",
-   "name": "I Tried It",
-   "shape": "First-person experiment with a stated cost.",
-   "example": "I let an AI run my channel for 30 days. I did not touch the uploads.",
-   "fails_when": "Needs a real cost - time, money, risk - or there is no stake.",
-   "match": [
-    "\\bI (tried|spent|tested|let|gave)\\b",
-    "\\bfor \\d+ (days|weeks|months)\\b",
-    "\\bso you don'?t have to\\b"
-   ]
-  },
-  {
-   "id": "the-question",
-   "name": "The Question",
-   "shape": "Ask the exact question the viewer typed into search.",
-   "example": "Why do your videos die at 30 seconds when the topic is fine?",
-   "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
-   "match": [
-    "^(why|how|what|when|should|can|do|does|is)\\b",
-    "\\?\\s*$"
-   ]
-  },
-  {
-   "id": "the-before-after",
-   "name": "Before and After",
-   "shape": "Two states, one cut between them.",
-   "example": "This was my thumbnail. This is my thumbnail now. Same video, four times the click-through.",
-   "fails_when": "Only works with a visual. Do not use it on a talking-head-only video.",
-   "match": [
-    "\\bbefore\\b.*\\bafter\\b",
-    "\\bthis was\\b.*\\bthis is\\b",
-    "\\bused to\\b"
-   ]
-  },
-  {
-   "id": "the-teardown",
-   "name": "The Teardown",
-   "shape": "Take a real thing apart in public.",
-   "example": "I pulled the nine most-viewed AI videos of the month and broke down what the titles share.",
-   "fails_when": "Name what you pulled and how many. A teardown of one example is an anecdote.",
-   "match": [
-    "\\b(broke|break|breaking) (it )?down\\b",
-    "\\bteardown\\b",
-    "\\banalys(ed|ed|is|e)\\b",
-    "\\bI pulled\\b"
-   ]
-  },
-  {
-   "id": "the-stack",
-   "name": "The Stack",
-   "shape": "Two named tools combined into one outcome.",
-   "example": "Claude plus your YouTube Studio export gives you next week's upload schedule in one prompt.",
-   "fails_when": "Both tools must be nameable and the outcome must need both.",
-   "match": [
-    "\\b\\w+ (plus|\\+) \\w+\\b",
-    "\\bcombine\\b",
-    "\\btogether\\b"
-   ]
-  },
-  {
-   "id": "the-warning",
-   "name": "The Warning",
-   "shape": "A cost the viewer is about to pay.",
-   "example": "Do not upload another video until you check this one setting.",
-   "fails_when": "If the cost is small the hook is a lie. Reserve it.",
-   "match": [
-    "\\bdo not\\b",
-    "\\bdon'?t (upload|post|publish|start)\\b",
-    "\\bbefore you\\b",
-    "\\bstop\\b"
-   ]
-  },
-  {
-   "id": "the-list",
-   "name": "The List",
-   "shape": "A counted set, with the count in the first line.",
-   "example": "Seven things I would do differently if I started a channel in 2026.",
-   "fails_when": "The count must be exact and every item must be different in kind.",
-   "match": [
-    "^\\d+ \\w+",
-    "\\b(here are|these are) \\d+\\b"
-   ]
-  },
-  {
-   "id": "the-receipt",
-   "name": "The Receipt",
-   "shape": "Show the artifact first, explain second.",
-   "example": "This is the analytics page. This video did 40% of the channel's watch time. Here is why.",
-   "fails_when": "Requires a real screenshot. A described receipt is not a receipt.",
-   "match": [
-    "\\bthis is (the|my)\\b",
-    "\\bscreenshot\\b",
-    "\\bproof\\b",
-    "\\breceipts?\\b"
-   ]
-  },
-  {
-   "id": "the-insider",
-   "name": "The Insider",
-   "shape": "Information from inside a system.",
-   "example": "YouTube tells you which videos are underperforming. Almost nobody opens the report.",
-   "fails_when": "Do not claim insider access you do not have.",
-   "match": [
-    "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
-    "\\bhidden\\b",
-    "\\bburied\\b"
-   ]
-  },
-  {
-   "id": "the-impossible",
-   "name": "The Impossible Claim",
-   "shape": "State something that sounds untrue, then prove it.",
-   "example": "You can write, title, thumbnail and schedule a week of videos without opening a single editor.",
-   "fails_when": "The proof has to start within 20 seconds or it reads as clickbait.",
-   "match": [
-    "\\bwithout\\b",
-    "\\bnever\\b",
-    "\\bin one\\b",
-    "\\bzero\\b"
-   ]
-  },
-  {
-   "id": "the-comparison",
-   "name": "The Comparison",
-   "shape": "Two named options, one winner.",
-   "example": "I wrote the same video three ways. One of them held 62% and the other two did not.",
-   "fails_when": "Say the losing option out loud. A comparison with no loser is an advert.",
-   "match": [
-    "\\bvs\\.?\\b",
-    "\\bversus\\b",
-    "\\bwhich (one )?(is|wins)\\b",
-    "\\bsame .* (three|two) ways\\b"
-   ]
-  },
-  {
-   "id": "the-origin",
-   "name": "The Origin",
-   "shape": "Where a result actually came from.",
-   "example": "Every video on this channel starts in the same 12-line file. Here it is.",
-   "fails_when": "Works once per channel. It is a reveal about you, and you only have one.",
-   "match": [
-    "\\bevery (video|post) .* starts\\b",
-    "\\bit all (starts|started)\\b",
-    "\\bthe (real )?reason\\b"
-   ]
-  },
-  {
-   "id": "the-deadline",
-   "name": "The Deadline",
-   "shape": "Something is changing on a date.",
-   "example": "The old description format stops mattering this month. Here is what replaces it.",
-   "fails_when": "Only use with a real, checkable date. This is the fastest formula to lose trust with.",
-   "match": [
-    "\\b(this|next) (week|month|year)\\b",
-    "\\bis changing\\b",
-    "\\bno longer\\b",
-    "\\bas of\\b"
-   ]
-  },
-  {
-   "id": "the-direct-address",
-   "name": "The Direct Address",
-   "shape": "Name the exact viewer in the first six words.",
-   "example": "If you have under a thousand subscribers, this is the only video you need this week.",
-   "fails_when": "Narrow beats broad. 'If you make videos' addresses nobody.",
-   "match": [
-    "^if you\\b",
-    "\\bfor (anyone|everyone|people) who\\b",
-    "\\byou specifically\\b"
-   ]
-  }
- ]
+  "version": "2.0-pt-BR",
+  "idioma": "pt-BR",
+  "nota": "24 fórmulas de hook (gancho de abertura) para YouTube em português do Brasil. Um bom hook ocupa os primeiros 5 a 15 segundos e cumpre três papéis: confirmar imediatamente o clique prometido por título e capa, abrir uma lacuna de curiosidade que o cérebro precisa fechar e provar que a entrega existe. Um hook que só resume o vídeo inteiro vaza retenção.",
+  "regras": [
+    "Confirme a promessa do título e da capa já na primeira frase. Quem sente quebra de expectativa sai antes dos 10 segundos.",
+    "Uma única ideia central. Um hook com duas promessas não cumpre nenhuma.",
+    "Específico vence exagerado: 'de 400 para 200 mil em 7 meses' supera 'crescimento absurdo'.",
+    "Se prometeu um resultado visual ou projeto pronto, mostre na tela nos primeiros 5 a 15 segundos.",
+    "Nunca comece com vinheta, 'fala galera', apresentação do canal ou pedido de inscrição.",
+    "Não leia o sumário do vídeo na abertura ('primeiro vamos ver X, depois Y'). Venda a transformação ou o mistério."
+  ],
+  "hooks": [
+    {
+      "id": "a-estatistica",
+      "name": "A Estatística",
+      "categoria": "evidencia",
+      "arquetipo": "Analista de Bastidores / Investigador",
+      "estrutura": "Um número concreto que o espectador não conhecia, dito direto ao ponto, seguido da consequência.",
+      "exemplo": "97% das pessoas que começam um canal desistem antes do vídeo 30 — e o motivo não é falta de equipamento.",
+      "quando_falha": "Morre se o número for vago, inventado ou sem fonte verificável. Cite sempre de onde veio o dado.",
+      "match": [
+        "\\b\\d+([,.]\\d+)?\\s?%",
+        "\\b\\d+\\s+(em cada|de cada)\\s+\\d+\\b",
+        "\\b\\d{1,3}(\\.\\d{3})+\\b",
+        "\\b\\d+\\s+(mil|milhoes|bilhoes)\\b"
+      ]
+    },
+    {
+      "id": "resultado-de-terceiro",
+      "name": "Resultado de Terceiro",
+      "categoria": "estudo-de-caso",
+      "arquetipo": "Analista de Bastidores",
+      "estrutura": "O resultado real e verificável de um canal, empresa ou pessoa nomeada, seguido do mecanismo.",
+      "exemplo": "Esse canal saiu de 400 para 200 mil inscritos em sete meses usando um único formato — e eu mapeie cada peça.",
+      "quando_falha": "Nunca invente o número nem esconda quem é. Se não puder nomear o caso real, escolha outra fórmula.",
+      "match": [
+        "\\b(esse|este|aquele|um)\\s+(canal|criador|cara|negocio|empresa|site|app)\\b",
+        "\\bsaiu de\\b.*\\bpara\\b",
+        "\\bfaturou\\b|\\bcresceu\\b|\\batingiu\\b"
+      ]
+    },
+    {
+      "id": "o-erro-oculto",
+      "name": "O Erro Oculto",
+      "categoria": "dor-urgente",
+      "arquetipo": "Mentor Narrativo / Analista",
+      "estrutura": "Aponte diretamente o erro silencioso que o espectador provavelmente está cometendo agora.",
+      "exemplo": "Seus primeiros 30 segundos são o motivo real de ninguém terminar seus vídeos — e não tem nada a ver com o assunto.",
+      "quando_falha": "Só funciona se for um erro comum e verificável em poucos segundos pelo próprio espectador.",
+      "match": [
+        "\\bvoce (provavelmente |ainda )?(esta|ta) (fazendo|cometendo|errando)\\b",
+        "\\bo (erro|motivo|problema) (que )?(todo mundo|quase todo mundo|a maioria|ninguem)\\b",
+        "\\bpare de\\b|\\bpara de\\b"
+      ]
+    },
+    {
+      "id": "virada-contraintuitiva",
+      "name": "Virada Contraintuitiva",
+      "categoria": "quebra-de-crenca",
+      "arquetipo": "Investigador Cinematográfico",
+      "estrutura": "Enuncie o conselho que todo mundo repete e rejeite-o imediatamente com base em prova.",
+      "exemplo": "Todo mundo diz para postar vídeo todo dia. Eu postei uma vez por semana durante um ano e tripliquei o alcance.",
+      "quando_falha": "Precisa apresentar evidência nos 15 segundos seguintes, senão soa apenas como provocação vazia.",
+      "match": [
+        "\\btodo mundo (diz|fala|acha|repete|pensa)\\b",
+        "\\besta (completamente |totalmente )?errad[oa]\\b",
+        "\\bninguem (te )?(conta|fala|mostra|avisa)\\b",
+        "\\be (uma )?mentira\\b|\\be mito\\b"
+      ]
+    },
+    {
+      "id": "a-revelacao-imediata",
+      "name": "A Revelação Imediata",
+      "categoria": "tutorial-prova",
+      "arquetipo": "Mentor Narrativo",
+      "estrutura": "Mostre ou prometa um artefato concreto na tela (código, prompt, projeto pronto) e comece a abrir.",
+      "exemplo": "Eu vou te mostrar na tela o fluxo exato que gera esse vídeo inteiro em 4K direto do terminal.",
+      "quando_falha": "Você precisa mostrar o artefato cedo (em até 15–20 s). Prometer e só mostrar aos 8 minutos destrói a retenção.",
+      "match": [
+        "\\b(eu )?vou te mostrar\\b",
+        "\\baqui (esta|ta) (o|a) (exat[oa]|fluxo|prompt|sistema|codigo)\\b",
+        "\\bna tela\\b",
+        "\\bolha (so )?(isso|esse resultado|o que)\\b"
+      ]
+    },
+    {
+      "id": "o-superlativo-provado",
+      "name": "O Superlativo Provado",
+      "categoria": "autoridade",
+      "arquetipo": "Testador de Campo / Mentor",
+      "estrutura": "Nomeie o jeito mais rápido, barato ou eficiente de uma categoria — dizendo o que ele superou.",
+      "exemplo": "Esse é o jeito mais rápido que eu testei para transformar um vídeo longo em dez cortes sem pagar editor mensal.",
+      "quando_falha": "Superlativos soam baratos sem critério. Ganhe o direito de usar dizendo contra o quê você comparou.",
+      "match": [
+        "\\bo (melhor|pior|mais rapido|mais barato|mais simples|unico) (jeito|metodo|caminho|forma)\\b",
+        "\\ba (melhor|pior|mais rapida|unica) (forma|maneira|ferramenta)\\b"
+      ]
+    },
+    {
+      "id": "o-relogio",
+      "name": "O Relógio",
+      "categoria": "promessa-temporal",
+      "arquetipo": "Mentor Narrativo / Arquiteto de Alto Risco",
+      "estrutura": "Delimite exatamente a entrega dentro de uma janela curta e honesta de tempo.",
+      "exemplo": "Nos próximos seis minutos você vai sair daqui com o Remotion rodando no Windows e o primeiro vídeo renderizado.",
+      "quando_falha": "O relógio precisa ser real. Se você enrolar e estourar a promessa, perde confiança no próximo vídeo.",
+      "match": [
+        "\\bnos proximos \\d+ (segundos|minutos|horas)\\b",
+        "\\bem (menos de )?\\d+ (segundos|minutos|horas)\\b",
+        "\\bate o final desse video\\b"
+      ]
+    },
+    {
+      "id": "eu-testei-por-voce",
+      "name": "Eu Testei Por Você",
+      "categoria": "experimento",
+      "arquetipo": "Testador de Campo / Arquiteto de Alto Risco",
+      "estrutura": "Experimento em primeira pessoa com um custo real explícito (tempo, dinheiro ou esforço).",
+      "exemplo": "Eu deixei uma IA gerenciar um canal inteiro por 30 dias sem tocar nos roteiros — e o resultado assustou.",
+      "quando_falha": "Sem custo real (tempo, dinheiro ou risco), não existe aposta nem curiosidade.",
+      "match": [
+        "\\beu (testei|tentei|gastei|passei|deixei|usei|rodei)\\b",
+        "\\bpor \\d+ (dias|semanas|meses|horas)\\b",
+        "\\bpra voce nao precisar\\b|\\bpara voce nao ter que\\b"
+      ]
+    },
+    {
+      "id": "a-pergunta-do-publico",
+      "name": "A Pergunta do Público",
+      "categoria": "identificacao",
+      "arquetipo": "Mentor Narrativo / Investigador",
+      "estrutura": "Faça exatamente a pergunta que o espectador digitou na busca ou nos comentários.",
+      "exemplo": "Por que seus vídeos morrem nos primeiros 30 segundos mesmo quando o assunto é bom?",
+      "quando_falha": "Tem que ser a dúvida real do público (puxada de 01-pesquisa.md), não uma pergunta retórica fria.",
+      "match": [
+        "^(por que|como|qual|o que|quando|vale a pena|sera que|da pra|da para)\\b",
+        "\\?\\s*$"
+      ]
+    },
+    {
+      "id": "antes-e-depois",
+      "name": "Antes e Depois",
+      "categoria": "transformacao-visual",
+      "arquetipo": "Mentor Narrativo / Arquiteto de Alto Risco",
+      "estrutura": "Dois estados contrastantes na tela com um corte seco entre eles.",
+      "exemplo": "Essa era a minha capa ontem. Essa é a minha capa hoje. Mesmo vídeo, quase o triplo de cliques.",
+      "quando_falha": "Só funciona com prova visual imediata na tela. Não use em trecho puramente falado sem contraste visual.",
+      "match": [
+        "\\bantes\\b.*\\bdepois\\b",
+        "\\bessa era\\b.*\\bessa e\\b|\\besse era\\b.*\\besse e\\b",
+        "\\bsaiu disso\\b.*\\bpra isso\\b|\\bde disso para\\b"
+      ]
+    },
+    {
+      "id": "a-autopsia",
+      "name": "A Autópsia (Análise por Dentro)",
+      "categoria": "analise",
+      "arquetipo": "Analista de Bastidores / Investigador",
+      "estrutura": "Abra um conjunto real de casos em público e disseque o padrão escondido.",
+      "exemplo": "Eu analisei os 15 vídeos de IA mais vistos do mês no Brasil para descobrir o que todos os roteiros têm em comum.",
+      "quando_falha": "Diga exatamente o que analisou e quantos casos. Analisar um único exemplo vira só opinião.",
+      "match": [
+        "\\beu (analisei|dissequei|estudei|abri|mapeiei|revirei)\\b",
+        "\\bpor dentro\\b",
+        "\\bo que todos .* tem em comum\\b"
+      ]
+    },
+    {
+      "id": "o-combo-de-ferramentas",
+      "name": "O Combo de Ferramentas",
+      "categoria": "tutorial-stack",
+      "arquetipo": "Mentor Narrativo",
+      "estrutura": "Combine duas ou mais ferramentas conhecidas para gerar um resultado que nenhuma faria sozinha.",
+      "exemplo": "Claude Code junto com Remotion transforma um roteiro de texto num vídeo animado em 4K sem abrir o Premiere.",
+      "quando_falha": "As ferramentas precisam ser nomeadas e o resultado precisa depender de verdade da combinação.",
+      "match": [
+        "\\b\\w+\\s*\\+\\s*\\w+\\b",
+        "\\bjunto com\\b|\\bcombinad[oa] com\\b",
+        "\\bcombinando\\b|\\bcombinar\\b|\\bjuntando\\b"
+      ]
+    },
+    {
+      "id": "o-alerta",
+      "name": "O Alerta",
+      "categoria": "urgencia",
+      "arquetipo": "Analista de Bastidores / Mentor",
+      "estrutura": "Avise sobre um custo, erro ou armadilha que o espectador está prestes a pagar.",
+      "exemplo": "Não publique outro vídeo no YouTube antes de conferir essa única configuração no Studio.",
+      "quando_falha": "Se o risco for pequeno, vira alarme falso e destrói credibilidade. Use só quando o custo é real.",
+      "match": [
+        "\\bnao (publique|poste|compre|instale|comece|faca|assine|use)\\b",
+        "\\bantes de (publicar|postar|comprar|instalar|comecar|fazer|assinar)\\b",
+        "\\bcuidado com\\b"
+      ]
+    },
+    {
+      "id": "a-lista-cirurgica",
+      "name": "A Lista Cirúrgica",
+      "categoria": "estrutura-numerada",
+      "arquetipo": "Mentor Narrativo / Analista",
+      "estrutura": "Conjunto numerado e enxuto, com o número exato na primeira frase e cada item realmente distinto.",
+      "exemplo": "Cinco decisões de roteiro que eu mudaria hoje se estivesse começando um canal do zero em 2026.",
+      "quando_falha": "Falha se o número for grande demais ou se os itens forem variações repetidas da mesma ideia.",
+      "match": [
+        "^(\\d+|dois|duas|tres|quatro|cinco|seis|sete)\\s+\\w+",
+        "\\baqui estao (os |as )?(\\d+|tres|quatro|cinco|sete)\\b"
+      ]
+    },
+    {
+      "id": "o-recibo",
+      "name": "O Recibo (Prova Primeiro)",
+      "categoria": "prova-real",
+      "arquetipo": "Analista de Bastidores / Testador de Campo",
+      "estrutura": "Coloque o print, gráfico, extrato ou analytics real na tela antes de explicar qualquer teoria.",
+      "exemplo": "Olha esse gráfico do meu YouTube Studio: um único vídeo gerou 42% de todo o tempo assistido do mês. Olha o porquê.",
+      "quando_falha": "Exige prova visual verdadeira na tela. Apenas descrever um print que não aparece não é recibo.",
+      "match": [
+        "\\b(esse|este) (e o |aqui e o )?(grafico|print|relatorio|resultado|analytics|extrato)\\b",
+        "\\bprova real\\b|\\bna pratica\\b|\\bolha esse grafico\\b"
+      ]
+    },
+    {
+      "id": "o-bastidor-escondido",
+      "name": "O Bastidor Escondido",
+      "categoria": "descoberta",
+      "arquetipo": "Investigador Cinematográfico / Analista",
+      "estrutura": "Revele uma mecânica, relatório ou recurso real dentro de um sistema que quase ninguém explora.",
+      "exemplo": "O próprio YouTube te mostra o segundo exato onde seu roteiro fica chato — e quase ninguém lê esse relatório direito.",
+      "quando_falha": "Nunca finja ter acesso secreto que não tem. O recurso ou dado precisa existir de verdade.",
+      "match": [
+        "\\b(ninguem|quase ninguem|a maioria) (sabe|abre|usa|ve|le|percebe)\\b",
+        "\\bescondid[oa]\\b|\\benterrad[oa]\\b|\\bo proprio youtube\\b"
+      ]
+    },
+    {
+      "id": "a-afirmacao-impossivel",
+      "name": "A Afirmação Impossível",
+      "categoria": "quebra-de-limite",
+      "arquetipo": "Arquiteto de Alto Risco / Mentor",
+      "estrutura": "Afirme algo que parece bom demais para ser verdade — e comece a provar imediatamente.",
+      "exemplo": "Você consegue pesquisar, roteirizar, animar e renderizar um vídeo inteiro em 4K sem abrir um editor tradicional.",
+      "quando_falha": "A demonstração precisa começar em até 20 segundos; caso contrário, o público rotula como clickbait.",
+      "match": [
+        "\\bsem (abrir|precisar|pagar|gastar|saber|usar)\\b",
+        "\\bcom zero\\b|\\bdo zero\\b",
+        "\\bem um unico\\b|\\bem uma unica\\b"
+      ]
+    },
+    {
+      "id": "o-duelo",
+      "name": "O Duelo (Comparativo Real)",
+      "categoria": "comparativo",
+      "arquetipo": "Testador de Campo",
+      "estrutura": "Coloque duas ou mais opções nomeadas no mesmo teste prático e anuncie que existe um vencedor claro.",
+      "exemplo": "Eu roteirizei o mesmo tema de três jeitos diferentes: um segurou 62% da audiência e os outros dois despencaram.",
+      "quando_falha": "Você precisa declarar o perdedor com clareza. Comparativo onde 'todo mundo ganha' parece publicidade.",
+      "match": [
+        "\\bvs\\.?\\b|\\bversus\\b|\\bcontra\\b",
+        "\\bqual (deles |delas )?(e melhor|vence|ganha|vale mais)\\b",
+        "\\bo mesmo .* de (dois|tres|2|3) jeitos\\b"
+      ]
+    },
+    {
+      "id": "a-origem",
+      "name": "A Origem",
+      "categoria": "bastidores-autor",
+      "arquetipo": "Documentarista Humano / Mentor",
+      "estrutura": "Revele de onde realmente nasce um resultado consistente ou método próprio.",
+      "exemplo": "Todo vídeo deste canal nasce dentro do mesmo arquivo de 12 linhas — e hoje eu vou abrir ele inteiro.",
+      "quando_falha": "Funciona poucas vezes por canal; se repetir em todo vídeo perde o impacto de bastidor autêntico.",
+      "match": [
+        "\\btodo (video|projeto|roteiro) .* (nasce|comeca)\\b",
+        "\\btudo comecou\\b",
+        "\\bo (verdadeiro|real) motivo\\b"
+      ]
+    },
+    {
+      "id": "o-prazo-critico",
+      "name": "O Prazo Crítico (Mudança com Data)",
+      "categoria": "atualidade",
+      "arquetipo": "Analista de Bastidores / Investigador",
+      "estrutura": "Algo relevante está mudando numa data concreta e afeta o espectador agora.",
+      "exemplo": "A partir desse mês a aba antiga de Inspiração do YouTube está sendo substituída pelo Ask Studio — e isso muda sua pesquisa.",
+      "quando_falha": "Use exclusivamente com uma data real e checada em fonte oficial. Mentir urgência destrói confiança.",
+      "match": [
+        "\\b(neste|nesse|proximo|a partir de) (mes|ano|semana|dia)\\b",
+        "\\besta mudando\\b|\\bacabou de mudar\\b",
+        "\\bnao funciona mais\\b|\\bdeixou de\\b"
+      ]
+    },
+    {
+      "id": "endereco-direto",
+      "name": "Endereço Direto (Filtro de Público)",
+      "categoria": "segmentacao",
+      "arquetipo": "Mentor Narrativo / Analista",
+      "estrutura": "Chame o espectador exato pelo perfil ou situação logo nas seis primeiras palavras.",
+      "exemplo": "Se você tem menos de mil inscritos e trava na hora do roteiro, esse é o único método que importa agora.",
+      "quando_falha": "Específico vence genérico. 'Se você faz vídeos' não filtra nem chama atenção de ninguém.",
+      "match": [
+        "^se voce\\b",
+        "\\bpra quem\\b|\\bpara quem\\b",
+        "\\bvoce que\\b"
+      ]
+    },
+    {
+      "id": "o-desafio-de-alto-risco",
+      "name": "O Desafio de Alto Risco (Story Wrapping)",
+      "categoria": "storytelling-viral",
+      "arquetipo": "Arquiteto de Alto Risco / Híbrido",
+      "estrutura": "Embrulhe um tema técnico ou de negócio dentro de um desafio real com meta ousada, prazo apertado e risco claro.",
+      "exemplo": "Eu tenho 48 horas para criar e lançar uma empresa inteira sozinho usando só esta ferramenta de IA — se falhar, mostro tudo.",
+      "quando_falha": "A aposta e as regras do desafio precisam ser reais e verificáveis. Desafio encenado ou sem risco real perde a graça.",
+      "match": [
+        "\\b(eu |voce )?(tenho|tem|me dei) \\d+ (horas|dias|semanas)\\b",
+        "\\btentei (criar|construir|montar|fazer|viver|sobreviver|faturar)\\b",
+        "\\bsozinh[oa]\\b.*\\b(horas|dias|ia|ferramenta|codigo|claude|gpt)\\b|\\b(criar|montar|construir)\\b.*\\bsozinh[oa]\\b",
+        "\\bdesafio\\b.*\\b\\d+\\b"
+      ]
+    },
+    {
+      "id": "no-meio-do-caos",
+      "name": "No Meio do Caos (In Medias Res)",
+      "categoria": "storytelling-imersao",
+      "arquetipo": "Documentarista Humano / Arquiteto de Alto Risco",
+      "estrutura": "Jogue o espectador direto no momento de crise, erro crítico ou clímax — antes de voltar um passo e explicar como chegou ali.",
+      "exemplo": "Faltavam vinte minutos para publicar quando o render travou em 99% e apagou duas horas de trabalho. Olha como eu salvei isso.",
+      "quando_falha": "Se o momento inicial for confuso demais ou não tiver ligação direta com a promessa do título, o público sai.",
+      "match": [
+        "\\bfaltava[mn]?\\b",
+        "\\bquando (tudo|o sistema|o projeto|o codigo) (travou|caiu|quebrou|deu errado|explodiu)\\b",
+        "\\bno meio de\\b|\\bexatamente quando\\b"
+      ]
+    },
+    {
+      "id": "o-paradoxo",
+      "name": "O Paradoxo Investigativo",
+      "categoria": "storytelling-ensaio",
+      "arquetipo": "Investigador Cinematográfico",
+      "estrutura": "Apresente dois fatos reais que parecem se contradizer — obrigando o cérebro a buscar a explicação oculta.",
+      "exemplo": "Quanto mais caprichado esse vídeo ficava na edição, menos gente assistia até o final — até eu descobrir uma falha invisível no roteiro.",
+      "quando_falha": "O paradoxo precisa ser genuíno e ter uma explicação sólida. Contradição forçada irrita o público.",
+      "match": [
+        "\\bquanto mais\\b.*\\b(menos|pior|mais dificil)\\b",
+        "\\bparadoxo\\b|\\bcontradicao\\b",
+        "\\bfaz sentido\\b.*\\bmas\\b|\\bparece impossivel\\b"
+      ]
+    }
+  ]
 }

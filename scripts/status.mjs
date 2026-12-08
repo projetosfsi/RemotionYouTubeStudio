@@ -93,3 +93,4 @@ console.log(`  Remotion (node_modules): ${remotionVer ? `ok (v${remotionVer})` :
 console.log(`  yt-dlp (.venv-tools): ${label(ytdlpOk)} | remoção de fundo (.venv-matte): ${label(rembgOk)} | banco de pesquisa: ${label(has("research/youtube.db"), "será criado na 1ª pesquisa")}`);
 console.log(`  skills (.agents/skills): ${label(has(".agents/skills/yt-thumbnail/SKILL.md"))} | link Claude Code (.claude/skills): ${label(claudeLinkOk, "ausente (rode /start se usar Claude Code)")}`);
 console.log(`  guia mestre de thumbnails: ${label(has(".agents/skills/yt-thumbnail/guia-mestre-thumbnails.md"))} -> .agents/skills/yt-thumbnail/guia-mestre-thumbnails.md`);
+console.log(`  guia mestre de roteiros:   ${label(has(".agents/skills/yt-script/guia-mestre-roteiros.md"))} -> .agents/skills/yt-script/guia-mestre-roteiros.md`);

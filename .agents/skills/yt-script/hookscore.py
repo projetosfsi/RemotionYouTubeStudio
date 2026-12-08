@@ -1,129 +1,274 @@
 #!/usr/bin/env python3
-"""hookscore.py - score a YouTube hook before you waste a take on it.
+"""hookscore.py — avaliador de hooks (ganchos de abertura) para YouTube em pt-BR.
 
-Five properties, 0-100 each, and a verdict that is 60% the mean and 40% the weakest one. The
-weakest-link weighting is deliberate: a hook with four strong properties and one dead one is a hook
-that leaks at the dead one, and averaging hides that.
+Avalia 5 dimensões (0 a 100 cada) e calcula um veredito ponderado:
+  60% da média + 40% do elo mais fraco (weakest-link weighting).
+Um hook forte em 4 critérios e morto em 1 vaza retenção exatamente no ponto fraco.
 
-    python3 hookscore.py hooks.txt            # one hook per line, ranked
-    python3 hookscore.py --hook "one line"    # score a single hook
-    python3 hookscore.py --json hooks.txt     # machine-readable
+Uso:
+    py -3.12 .agents/skills/yt-script/hookscore.py hooks.txt          # um hook por linha, ranqueado
+    py -3.12 .agents/skills/yt-script/hookscore.py --hook "sua frase" # avalia um único hook
+    py -3.12 .agents/skills/yt-script/hookscore.py --json hooks.txt   # saída JSON
 
-WHAT THIS CAN AND CANNOT TELL YOU. Measured against 74 real short-form hooks (first 15 seconds of
-auto-captions, top-8 and bottom-8 by views across five channels): it separates deliberately bad
-hooks from real ones well, and it separates a creator's own hits from their own misses barely at
-all. Treat a low score as a reason to look again, never a high score as a promise.
+Aviso de honestidade:
+  Esta é uma heurística textual para detectar rapidamente hooks genéricos, vazios ou
+  com "venenos de retenção" antes de gravar. Uma nota baixa é sinal forte para reescrever;
+  uma nota alta não garante viralização sozinha (depende da entrega visual, voz e tema).
 """
-import json, os, re, sys
+import json
+import os
+import re
+import sys
+import unicodedata
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FORMULAS = json.load(open(os.path.join(HERE, "hooks.json")))["hooks"]
+with open(os.path.join(HERE, "hooks.json"), encoding="utf-8") as fh:
+    DATA = json.load(fh)
+FORMULAS = DATA["hooks"]
 
-FILLER = {"basically","actually","literally","just","really","very","so","kind","sort","like",
-          "guys","hey","welcome","today","video","subscribe","channel"}
-VAGUE = {"amazing","incredible","insane","crazy","huge","massive","game","changer","secret",
-         "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable"}
-CONCRETE = re.compile(r"\b(\d[\d,.]*\s?(%|k|m|x|s|m|h)?|\$\d|\d+\s?(second|minute|hour|day|week|month|year)s?)\b", re.I)
-YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
-STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
-CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
 
-def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
+def strip_accents(text: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
 
-def specificity(t):
-    w = words(t)
-    if not w: return 0
-    nums = len(CONCRETE.findall(t))
-    vague = sum(1 for x in w if x in VAGUE)
-    filler = sum(1 for x in w if x in FILLER)
-    s = 34 + nums * 22 - vague * 16 - filler * 5
-    # proper nouns that are not sentence-initial read as named things
-    s += min(18, 6 * sum(1 for x in t.split()[1:] if x[:1].isupper()))
-    return max(0, min(100, s))
 
-def address(t):
-    n = len(YOU.findall(t))
-    first = 30 if YOU.search(" ".join(t.split()[:6])) else 0
-    return max(0, min(100, 26 + n * 20 + first))
+def norm(text: str) -> str:
+    return strip_accents(text).lower()
 
-def stakes(t):
-    n = len(STAKE.findall(t))
-    return max(0, min(100, 22 + n * 26 + (14 if CONCRETE.search(t) else 0)))
 
-def curiosity(t):
-    n = len(CURIOSITY.findall(t))
-    q = 18 if t.strip().endswith("?") else 0
-    # a hook that resolves itself has no gap left
-    closed = -18 if re.search(r"\b(because|so that|which means)\b", t, re.I) else 0
-    return max(0, min(100, 24 + n * 17 + q + closed))
-
-def brevity(t):
-    n = len(words(t))
-    if n == 0: return 0
-    # 9-24 words is the band a spoken hook lands in at ~150wpm inside 10 seconds
-    if 9 <= n <= 24: return 100
-    if n < 9:  return max(30, 100 - (9 - n) * 11)
-    return max(10, 100 - (n - 24) * 7)
-
-PROPS = [("SPECIFICITY", specificity), ("ADDRESS", address), ("STAKES", stakes),
-         ("CURIOSITY", curiosity), ("BREVITY", brevity)]
-
-def classify(t):
-    best, hits = None, 0
-    for f in FORMULAS:
-        n = sum(1 for p in f["match"] if re.search(p, t, re.I))
-        if n > hits: best, hits = f, n
-    return (best["name"] if best else "Unclassified"), hits
-
-def score(t):
-    parts = {n: fn(t) for n, fn in PROPS}
-    vals = list(parts.values())
-    verdict = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
-    name, hits = classify(t)
-    return parts, verdict, name, hits
-
-def band(v): return "STRONG" if v >= 72 else "WORKABLE" if v >= 55 else "WEAK"
-
-def report(t, parts, verdict, name, hits):
-    print(f"\n  {t.strip()}")
-    print(f"  {'-' * min(72, max(20, len(t.strip())))}")
-    for k, v in parts.items():
-        print(f"    {k:<12} {v:3d}  {'#' * (v // 5)}")
-    print(f"    {'VERDICT':<12} {verdict:3d}  {band(verdict)}")
-    print(f"    formula      {name}" + (f"  ({hits} pattern{'s' if hits != 1 else ''} matched)" if hits else "  (no formula matched - that is usually a summary, not a hook)"))
-    low = min(parts, key=parts.get)
-    print(f"    weakest      {low} - {FIX[low]}")
-
-FIX = {
- "SPECIFICITY": "swap one adjective for a number, a name or a date",
- "ADDRESS": "say 'you' in the first six words",
- "STAKES": "name what it costs them to keep doing it the current way",
- "CURIOSITY": "cut the half of the sentence that answers itself",
- "BREVITY": "9 to 24 words. Read it out loud and stop where you run out of breath",
+# Palavras de enchimento / vícios que enfraquecem a abertura
+ENCHIMENTO = {
+    "basicamente", "literalmente", "realmente", "tipo", "entao", "galera", "pessoal",
+    "bem-vindos", "bem-vindo", "ola", "oi", "fala", "hoje", "video", "canal",
+    "inscreva", "inscreve", "like", "sininho", "curte", "compartilha",
 }
 
-def main():
-    a = sys.argv[1:]
-    as_json = "--json" in a
-    a = [x for x in a if x != "--json"]
-    if "--hook" in a:
-        lines = [a[a.index("--hook") + 1]]
-    elif a and os.path.exists(a[0]):
-        lines = [l for l in open(a[0]).read().splitlines() if l.strip()]
+# Adjetivos inflados sem lastro (clickbait genérico)
+VAGO = {
+    "incrivel", "absurdo", "insano", "surreal", "revolucionario", "definitivo",
+    "supremo", "poderoso", "epico", "segredo", "magico", "fantastico", "espetacular",
+    "impressionante", "brutal", "monstruoso", "inacreditavel",
+}
+
+CONCRETO = re.compile(
+    r"\b("
+    r"r\$\s*\d[\d.,]*|"
+    r"\$\s*\d[\d.,]*|"
+    r"\d[\d.,]*\s?(%|k|m|x|h|min|seg|s)\b|"
+    r"\d+\s+(segundos?|minutos?|horas?|dias?|semanas?|meses|anos?|mil|milhoes|bilhoes|passos?|erros?|vezes|videos?|canais?|clientes?|reais)\b|"
+    r"(dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|vinte|trinta|cem|mil)\s+(segundos?|minutos?|horas?|dias?|semanas?|meses|anos?|passos?|erros?|vezes|jeitos?|ferramentas?)\b"
+    r")",
+    re.I,
+)
+
+VOCE = re.compile(
+    r"\b(voce|voces|vc|seu|sua|seus|suas|te|teu|tua|contigo|pra voce|para voce|a gente|nosso|nossa)\b",
+    re.I,
+)
+
+APOSTA = re.compile(
+    r"\b("
+    r"perder|perdendo|perdeu|gastar|gastando|queimar|desperdicar|errar|erro|erros|"
+    r"falhar|falha|falhou|quebrar|quebrou|travar|travou|custa|custo|risco|perigo|"
+    r"antes de|nunca mais|morre|morrem|morrendo|mata|matando|destroi|destruindo|"
+    r"desistem|desistir|despencam|despenca|armadilha|sozinho|sozinha|dinheiro|"
+    r"faturar|faturou|empresa|lucro|tempo|horas|trabalho|pare de|para de|nao publique|nao faca"
+    r")\b",
+    re.I,
+)
+
+CURIOSIDADE = re.compile(
+    r"\b("
+    r"por que|porque|como|qual|quais|o que|mas|so que|porem|ninguem|quase ninguem|"
+    r"escondido|escondida|invisivel|oculto|oculta|verdadeiro|verdadeira|real motivo|motivo real|aconteceu|"
+    r"descobri|descobrir|ate que|ate eu|quanto mais|sem |zero |paradoxo|contrario|mentira|mito|"
+    r"olha |veja |testei|tentei|analisei|dissequei|revelar|mostrar"
+    r")\b",
+    re.I,
+)
+
+FECHAMENTO_PRECOCE = re.compile(
+    r"\b(porque ele|porque isso|ja que|ou seja|em resumo|para concluir|a resposta e)\b",
+    re.I,
+)
+
+VENENOS = [
+    (re.compile(r"\b(fala galera|ola pessoal|oi pessoal|sejam? bem[- ]vindos?|bem[- ]vindos? ao canal)\b", re.I),
+     "Abertura de vinheta/saudação ('fala galera' / 'bem-vindos'): corte e comece direto no gancho."),
+    (re.compile(r"\b(nesse video|neste video|no video de hoje|hoje eu vou falar sobre|hoje vamos falar)\b", re.I),
+     "Abertura estilo sumário/aula ('no vídeo de hoje eu vou falar sobre'): troque por promessa, resultado ou conflito."),
+    (re.compile(r"\b(deixa o like|se inscreve|inscreva-se|ativa o sininho)\b", re.I),
+     "Pedido de inscrição/like antes de entregar valor: mova o CTA para o final."),
+    (re.compile(r"\b(primeiro vamos|primeiro eu vou).*?\b(depois|em seguida)\b", re.I),
+     "Listagem de sumário na abertura: venda a transformação ou mistério, não o índice do vídeo."),
+]
+
+
+def palavras(texto: str) -> list[str]:
+    return re.findall(r"[a-z0-9%$'-]+", norm(texto))
+
+
+def especificidade(texto: str) -> int:
+    w = palavras(texto)
+    if not w:
+        return 0
+    tn = norm(texto)
+    nums = len(CONCRETO.findall(tn))
+    vagos = sum(1 for x in w if x in VAGO)
+    ench = sum(1 for x in w if x in ENCHIMENTO)
+    score_val = 34 + nums * 22 - vagos * 15 - ench * 6
+    # Nomes próprios ou siglas no meio da frase (ferramentas, marcas, plataformas)
+    tokens_orig = texto.split()[1:]
+    proprios = sum(
+        1 for tok in tokens_orig
+        if len(tok) >= 2 and tok[0].isupper() and not tok.startswith(("'", '"', "(", "—", "-"))
+    )
+    score_val += min(20, 7 * proprios)
+    return max(0, min(100, score_val))
+
+
+def direcao_voce(texto: str) -> int:
+    tn = norm(texto)
+    n = len(VOCE.findall(tn))
+    primeiras = " ".join(tn.split()[:7])
+    bonus_inicio = 28 if VOCE.search(primeiras) else 0
+    # Se for experimento forte em 1ª pessoa ('eu testei', 'eu tenho 48h'), dá base mais justa
+    primeira_pessoa = 18 if re.search(r"\b(eu|meu|minha)\b", primeiras) else 0
+    return max(0, min(100, 26 + n * 20 + bonus_inicio + (primeira_pessoa if n == 0 else 0)))
+
+
+def apostas(texto: str) -> int:
+    tn = norm(texto)
+    n = len(APOSTA.findall(tn))
+    bonus_concreto = 14 if CONCRETO.search(tn) else 0
+    return max(0, min(100, 24 + n * 24 + bonus_concreto))
+
+
+def curiosidade(texto: str) -> int:
+    tn = norm(texto)
+    n = len(CURIOSIDADE.findall(tn))
+    pergunta = 18 if texto.strip().endswith("?") else 0
+    contraste = 14 if re.search(r"\b(mas|so que|porem|ate que|ate eu|quanto mais|sem )\b", tn) else 0
+    fechou_cedo = -18 if FECHAMENTO_PRECOCE.search(tn) else 0
+    return max(0, min(100, 24 + n * 16 + pergunta + contraste + fechou_cedo))
+
+
+def brevidade(texto: str) -> int:
+    n = len(palavras(texto))
+    if n == 0:
+        return 0
+    # Em pt-BR falado (~160-185 ppm), 10-28 palavras equivalem a ~4-11 segundos
+    if 10 <= n <= 28:
+        return 100
+    if n < 10:
+        return max(30, 100 - (10 - n) * 10)
+    return max(10, 100 - (n - 28) * 5)
+
+
+CRITERIOS = [
+    ("ESPECIFICIDADE", especificidade),
+    ("DIRECIONAMENTO", direcao_voce),
+    ("APOSTA/RISCO", apostas),
+    ("CURIOSIDADE", curiosidade),
+    ("BREVIDADE", brevidade),
+]
+
+CORRECOES = {
+    "ESPECIFICIDADE": "troque adjetivos genéricos por um número real, prazo, ferramenta ou caso concreto",
+    "DIRECIONAMENTO": "traga 'você' (ou a dor direta do espectador) já nas 7 primeiras palavras",
+    "APOSTA/RISCO": "deixe explícito o que está em jogo — tempo, dinheiro, erro caro ou risco real",
+    "CURIOSIDADE": "abra uma lacuna clara ('mas...', 'só que...', pergunta ou contraste) sem entregar a resposta ainda",
+    "BREVIDADE": "enxugue para a faixa de 10 a 28 palavras (~4 a 11 segundos falados) em ritmo direto",
+}
+
+
+def detectar_venenos(texto: str) -> list[str]:
+    tn = norm(texto)
+    return [msg for padrao, msg in VENENOS if padrao.search(tn)]
+
+
+def classificar(texto: str) -> tuple[str, int]:
+    tn = norm(texto)
+    melhor, acertos = None, 0
+    for f in FORMULAS:
+        n = sum(1 for p in f.get("match", []) if re.search(p, tn, re.I))
+        if n > acertos:
+            melhor, acertos = f, n
+    return (melhor["name"] if melhor else "Sem fórmula clara"), acertos
+
+
+def avaliar(texto: str) -> dict:
+    partes = {nome: fn(texto) for nome, fn in CRITERIOS}
+    venenos = detectar_venenos(texto)
+    vals = list(partes.values())
+    veredito = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
+    if venenos:
+        veredito = max(0, veredito - 12 * len(venenos))
+    formula, acertos = classificar(texto)
+    faixa = "FORTE" if veredito >= 72 else "APROVEITÁVEL" if veredito >= 55 else "FRACO"
+    elo_fraco = min(partes, key=partes.get)
+    return {
+        "hook": texto.strip(),
+        "palavras": len(palavras(texto)),
+        "notas": partes,
+        "veredito": veredito,
+        "faixa": faixa,
+        "formula": formula,
+        "padroes_casados": acertos,
+        "elo_mais_fraco": elo_fraco,
+        "como_melhorar": CORRECOES[elo_fraco],
+        "alertas": venenos,
+    }
+
+
+def imprimir_relatorio(r: dict) -> None:
+    print(f"\n  {r['hook']}")
+    print(f"  {'-' * min(76, max(24, len(r['hook'])))}")
+    for k, v in r["notas"].items():
+        print(f"    {k:<15} {v:3d}  {'#' * (v // 5)}")
+    print(f"    {'VEREDITO':<15} {r['veredito']:3d}  {r['faixa']}  ({r['palavras']} palavras)")
+    if r["padroes_casados"]:
+        palavra = "padrão casado" if r["padroes_casados"] == 1 else "padrões casados"
+        print(f"    fórmula         {r['formula']}  ({r['padroes_casados']} {palavra})")
     else:
-        print(__doc__); sys.exit(1 if not a else 0)
-    out = []
-    for t in lines:
-        parts, verdict, name, hits = score(t)
-        out.append({"hook": t.strip(), "properties": parts, "verdict": verdict,
-                    "band": band(verdict), "formula": name, "matched": hits})
-    out.sort(key=lambda r: -r["verdict"])
+        print("    fórmula         Sem fórmula clara (cuidado: pode estar soando como resumo e não gancho)")
+    print(f"    elo mais fraco  {r['elo_mais_fraco']} — {r['como_melhorar']}")
+    for alerta in r["alertas"]:
+        print(f"    [ALERTA]        {alerta}")
+
+
+def main(argv: list[str]) -> int:
+    as_json = "--json" in argv
+    args = [a for a in argv if a != "--json"]
+    if not args:
+        print("Uso: py -3.12 hookscore.py [--json] (--hook \"frase\" | arquivo.txt)", file=sys.stderr)
+        return 2
+
+    if args[0] == "--hook":
+        if len(args) < 2:
+            print("Erro: informe o texto após --hook", file=sys.stderr)
+            return 2
+        linhas = [" ".join(args[1:])]
+    else:
+        with open(args[0], encoding="utf-8") as fh:
+            linhas = [ln.strip() for ln in fh if ln.strip() and not ln.strip().startswith("#")]
+
+    resultados = [avaliar(ln) for ln in linhas]
+    resultados.sort(key=lambda item: item["veredito"], reverse=True)
+
     if as_json:
-        print(json.dumps([{k: v for k, v in r.items() if k != "matched"} for r in out], indent=1)); return
-    for r in out:
-        report(r["hook"], r["properties"], r["verdict"], r["formula"], r["matched"])
-    if len(out) > 1:
-        print(f"\n  winner: {out[0]['hook'].strip()}  ({out[0]['verdict']}, {out[0]['band']})\n")
+        print(json.dumps(resultados, ensure_ascii=False, indent=2))
+    else:
+        for r in resultados:
+            imprimir_relatorio(r)
+        print()
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main(sys.argv[1:]))
