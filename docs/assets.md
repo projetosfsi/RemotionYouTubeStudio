@@ -16,7 +16,7 @@
 | `icons/start.svg` | Commons "Windows 11 start button icon.svg" | marca registrada | 2026-12-06 |
 | `icons/store.svg` | Commons "Microsoft Store.svg" | marca registrada | 2026-12-06 |
 | `icons/explorer.svg` | github.com/homarr-labs/dashboard-icons (`windows-explorer.svg`) | verificar licença do repositório antes de redistribuir | 2026-12-06 |
-| `wallpaper-light.jpg`, `wallpaper-dark.jpg` | wallpaperhub.app (links fornecidos pelo dono) | termos do site; uso interno nos vídeos | 2026-12-06 |
+| `brand/wallpaper-light.jpg`, `brand/wallpaper-dark.jpg` | wallpaperhub.app (links fornecidos pelo dono) | termos do site; uso interno nos vídeos | 2026-12-06 |
 | `captures/*.png` | capturas de nodejs.org e remotion.dev/docs feitas com Playwright | conteúdo dos sites, usado como ilustração da demonstração | 2026-12-06 |
 | `logos/remotion.svg` | github.com/remotion-dev/brand (`logo.svg`, repositório oficial de marca do Remotion) | termos de uso do logo **não confirmados** (README do repo não traz licença); usado para identificar o assunto nas capas, por autorização do dono | 2026-12-07 |
 | `captures/video-v2-desktop.png` | quadro renderizado do próprio vídeo (gancho, Explorer no Windows simulado) | material próprio | 2026-12-07 |

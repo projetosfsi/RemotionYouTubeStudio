@@ -94,3 +94,4 @@ console.log(`  yt-dlp (.venv-tools): ${label(ytdlpOk)} | remoção de fundo (.ve
 console.log(`  skills (.agents/skills): ${label(has(".agents/skills/yt-thumbnail/SKILL.md"))} | link Claude Code (.claude/skills): ${label(claudeLinkOk, "ausente (rode /start se usar Claude Code)")}`);
 console.log(`  guia mestre de thumbnails: ${label(has(".agents/skills/yt-thumbnail/guia-mestre-thumbnails.md"))} -> .agents/skills/yt-thumbnail/guia-mestre-thumbnails.md`);
 console.log(`  guia mestre de roteiros:   ${label(has(".agents/skills/yt-script/guia-mestre-roteiros.md"))} -> .agents/skills/yt-script/guia-mestre-roteiros.md`);
+console.log(`  guia mestre de títulos:    ${label(has(".agents/skills/yt-publish/guia-mestre-titulos-embalagem.md"))} -> .agents/skills/yt-publish/guia-mestre-titulos-embalagem.md`);

@@ -7,5 +7,7 @@ Leia **AGENTS.md** (na raiz) antes de qualquer tarefa neste repositório: ele de
 > **Thumbnails / Capas / Embalagem:** sempre que a tarefa envolver thumbnail, capa, miniatura ou CTR, leia a skill **`yt-thumbnail`** junto com seu documento mestre **`.agents/skills/yt-thumbnail/guia-mestre-thumbnails.md`** (e `yt-publish` na embalagem).
 >
 > **Roteiros / Hooks / Retenção:** sempre que a tarefa envolver roteiro, gancho de abertura, retenção ou narrativa, leia a skill **`yt-script`** junto com seu documento mestre **`.agents/skills/yt-script/guia-mestre-roteiros.md`** e use `hooks.json` + `hookscore.py` (100% pt-BR).
+>
+> **Títulos / Embalagem / SEO / Publicação:** sempre que a tarefa envolver título, descrição, capítulos, SEO ou publicação, leia a skill **`yt-publish`** junto com seu documento mestre **`.agents/skills/yt-publish/guia-mestre-titulos-embalagem.md`** e use `titulos.json` + `titlescore.py` (100% pt-BR).
 
 @AGENTS.md

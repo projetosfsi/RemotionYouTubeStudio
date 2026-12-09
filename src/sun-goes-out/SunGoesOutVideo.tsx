@@ -69,7 +69,7 @@ export const SunGoesOutVideo: React.FC<SunGoesOutProps> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: KURZ.obsidian }}>
       {/* Master Narration & Soundtrack */}
-      <Audio src={staticFile("flat-cartoon-explainer-v1.mp3")} />
+      <Audio src={staticFile("projetos/sun-goes-out/audio/flat-cartoon-explainer-v1.mp3")} />
 
       {/* 6 Choreographed Kurzgesagt-Style 3D + Vector Scenes */}
       <TransitionSeries>

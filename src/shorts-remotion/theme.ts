@@ -7,7 +7,7 @@ export const WIDTH = 1080;
 export const HEIGHT = 1920;
 export const TOTAL_SHORTS_FRAMES = 3360; // 56.0s @ 60fps (covers 55.71s audio + clean tail)
 
-export const AUDIO_SRC = "ShortsRemotion.mp3";
+export const AUDIO_SRC = "projetos/shorts-remotion/audio/ShortsRemotion.mp3";
 
 // Exact TransitionSeries timing math (verified: 545+761+899+560+656 - (15+15+15+16) = 3360)
 export const SCENE_TIMING = {

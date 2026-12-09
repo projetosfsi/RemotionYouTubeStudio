@@ -107,7 +107,7 @@ Antes de salvar a versão final:
 
 ## Etapa 5 — Entrega e Próximo Passo de Arquivos
 Salve em **`videos/<slug>/04-roteiro.md`** contendo:
-1. **Cabeçalho estratégico:** canal, nicho detectado, nível de conceito (*Story Wrapping*), Arquétipo(s) de Roteirista escolhido(s), duração estimada (palavras totais ÷ ~150 ppm didático / ~170 ppm dinâmico).
+1. **Cabeçalho estratégico:** canal, nicho detectado, nível de conceito (*Story Wrapping*), Arquétipo(s) de Roteirista escolhido(s), duração estimada (**conte apenas as palavras faladas**, excluindo marcações `[NA TELA]`, `[SOM/RITMO]` e cabeçalhos, dividindo por ~150 ppm didático / ~170 ppm dinâmico).
 2. **Os 2 melhores hooks (0–15 s)** com fórmula de `hooks.json`, pontuação do `hookscore.py` e justificativa + gancho completo até 30 s.
 3. **Mapa de Loops:** tabela simples listando cada `[LOOP ABERTO #N]` e em qual bloco ele fecha (`[LOOP FECHADO #N]`).
 4. **Roteiro completo por blocos** (fala pronta para teleprompter/locução + `[NA TELA: …]`, `[SOM/RITMO: …]`, `[RE-HOOK]`, `[DÚVIDA DO PÚBLICO]`).

@@ -1,0 +1,263 @@
+{
+  "version": "1.0-pt-BR",
+  "idioma": "pt-BR",
+  "nota": "20 fórmulas de título de alta conversão para YouTube em português do Brasil, classificadas por superfície (Busca, Browse/Home ou Híbrido). Cada título deve caber idealmente entre 45 e 62 caracteres, entregar a promessa nos primeiros 50 caracteres e NUNCA repetir o texto da capa.",
+  "regras": [
+    "Coloque a palavra-chave principal e o gancho nos primeiros 45 a 50 caracteres (sobrevivência no celular).",
+    "Nunca repita na frase do título as palavras já escritas na capa (Lei da Não-Duplicação).",
+    "Use no máximo 1 palavra em CAIXA ALTA de destaque (além de siglas reais como IA, API, VPS, 4K).",
+    "Prefira números concretos e linguagem simples (Fluência de Processamento) em vez de adjetivos vazios.",
+    "Prometa apenas o que os primeiros 15 segundos do vídeo confirmam (Legitbait, nunca Clicktrap)."
+  ],
+  "formulas": [
+    {
+      "id": "verdade-escondida",
+      "name": "A Verdade Que Ninguém Conta",
+      "superficie": "Híbrido",
+      "gatilho": "Curiosidade + Negatividade/Alerta",
+      "estrutura": "[Tema/Ferramenta]: o que ninguém conta (+ ganho)",
+      "exemplo": "Paperclip AI no Windows: o que ninguém conta (e como rodar)",
+      "capa_complementar": "A CONTA REAL / NÃO É GRÁTIS",
+      "match": [
+        "\\bo que ninguem (conta|fala|mostra|avisa)\\b",
+        "\\ba verdade (sobre|por tras)\\b"
+      ]
+    },
+    {
+      "id": "alerta-antes-de",
+      "name": "Alerta Antes de Agir",
+      "superficie": "Browse/Home",
+      "gatilho": "Aversão à Perda (Robertson 2023)",
+      "estrutura": "Antes de [ação comum], veja isso / Não [ação] antes de...",
+      "exemplo": "Antes de instalar o Paperclip AI no Windows, veja isso",
+      "capa_complementar": "FALHA NOTA 10 / CUIDADO",
+      "match": [
+        "\\bantes de (instalar|comprar|usar|publicar|comecar|assinar|fazer)\\b",
+        "\\bnao (instale|compre|use|publique|comece|assine|faca)\\b"
+      ]
+    },
+    {
+      "id": "como-sem-dor",
+      "name": "Como Fazer (Sem a Maior Dor)",
+      "superficie": "Busca",
+      "gatilho": "Clareza + Quebra de Barreira",
+      "estrutura": "Como [resultado desejado] com [ferramenta] (sem [dor])",
+      "exemplo": "Como rodar Paperclip AI no Windows (sem pagar VPS)",
+      "capa_complementar": "R$ 0 / LOCAL NO PC",
+      "match": [
+        "^como\\b.*\\bsem\\b",
+        "\\bsem (pagar|precisar|programar|codigo|vps|editor)\\b"
+      ]
+    },
+    {
+      "id": "desafio-story-wrapping",
+      "name": "Desafio com Prazo / Restrição (Story Wrapping)",
+      "superficie": "Browse/Home",
+      "gatilho": "Aposta + Curiosidade Narrativa",
+      "estrutura": "Tentei [meta ousada] em [prazo] usando só [ferramenta]",
+      "exemplo": "Tentei montar uma empresa sozinho em 48h usando só IA",
+      "capa_complementar": "48H SOZINHO / DEU RUIM?",
+      "match": [
+        "\\b(eu )?(tentei|testei|passei|fiquei|rodei)\\b.*\\b(\\d+|horas?|dias?|semanas?|meses)\\b",
+        "\\bsozinh[oa]\\b.*\\b(ia|horas|dias)\\b"
+      ]
+    },
+    {
+      "id": "o-erro-caro",
+      "name": "O Erro Que Está Custando Caro",
+      "superficie": "Híbrido",
+      "gatilho": "Negatividade + Precisão",
+      "estrutura": "O erro de [tema] que faz você perder [recurso]",
+      "exemplo": "O erro no Claude Code que faz agentes torrar sua API",
+      "capa_complementar": "DINHEIRO NO LIXO / TRAVA 80%",
+      "match": [
+        "\\bo erro\\b|\\b\\d+ erros\\b",
+        "\\bpare de\\b|\\bpara de\\b"
+      ]
+    },
+    {
+      "id": "duelo-pratico",
+      "name": "O Duelo Prático (A vs B)",
+      "superficie": "Busca",
+      "gatilho": "Decisão + Tensão Competitiva",
+      "estrutura": "[A] vs [B]: qual vence na prática?",
+      "exemplo": "1 Claude Code vs 5 agentes no Paperclip: qual vence?",
+      "capa_complementar": "1 VS 5 / RESULTADO",
+      "match": [
+        "\\bvs\\.?\\b|\\bversus\\b|\\bcontra\\b"
+      ]
+    },
+    {
+      "id": "vale-a-pena-veredito",
+      "name": "Vale a Pena? (Veredito Honesto)",
+      "superficie": "Busca",
+      "gatilho": "Intenção de Compra/Uso + Autoridade",
+      "estrutura": "[Ferramenta/Produto] vale a pena em [ano]? ([ângulo])",
+      "exemplo": "Paperclip AI vale a pena? Custo real, segurança e setup",
+      "capa_complementar": "HYPE OU REAL?",
+      "match": [
+        "\\bvale a pena\\b|\\bainda vale\\b"
+      ]
+    },
+    {
+      "id": "por-que-paradoxo",
+      "name": "Por Que (Paradoxo / Contraintuitivo)",
+      "superficie": "Browse/Home",
+      "gatilho": "Information Gap + Quebra de Crença",
+      "estrutura": "Por que [algo esperado] na verdade [oposto surpreendente]",
+      "exemplo": "Por que 5 agentes de IA ficam mais lentos que 1",
+      "capa_complementar": "MAIS LENTO?!",
+      "match": [
+        "^por que\\b",
+        "\\bquanto mais\\b.*\\b(menos|pior)\\b"
+      ]
+    },
+    {
+      "id": "testei-por-x-tempo",
+      "name": "Testei por X Dias / Em Cenário Real",
+      "superficie": "Híbrido",
+      "gatilho": "Prova Empírica + Custo Real",
+      "estrutura": "Testei [tema] por [tempo/dinheiro] — o veredito real",
+      "exemplo": "Testei o Paperclip por 7 dias no Windows: a conta real",
+      "capa_complementar": "7 DIAS / A FATURA",
+      "match": [
+        "\\btestei\\b.*\\b(dias|semanas|meses|horas|real|pratica)\\b",
+        "\\bdepois de \\d+ (dias|semanas|meses)\\b"
+      ]
+    },
+    {
+      "id": "guia-do-zero-enxuto",
+      "name": "Do Zero ao Resultado em X Minutos",
+      "superficie": "Busca",
+      "gatilho": "Precisão Temporal + Clareza",
+      "estrutura": "[Tema] do zero em [N] minutos ([plataforma/contexto])",
+      "exemplo": "Remotion do zero no Windows em 10 minutos (4K em código)",
+      "capa_complementar": "DO ZERO AO 4K",
+      "match": [
+        "\\bdo zero\\b",
+        "\\bem \\d+ (minutos|min|passos|horas)\\b"
+      ]
+    },
+    {
+      "id": "a-conta-real",
+      "name": "A Conta Real / Bastidores de Custo",
+      "superficie": "Híbrido",
+      "gatilho": "Transparência Financeira + Precisão",
+      "estrutura": "Quanto custa de verdade [fazer X] (a conta aberta)",
+      "exemplo": "Quanto custa de verdade rodar agentes de IA no Paperclip",
+      "capa_complementar": "US$ 200/MÊS?!",
+      "match": [
+        "\\bquanto custa\\b|\\bcusto real\\b|\\ba conta real\\b"
+      ]
+    },
+    {
+      "id": "lista-cirurgica",
+      "name": "Lista Cirúrgica com Número Específico",
+      "superficie": "Híbrido",
+      "gatilho": "Precision Effect (Janiszewski & Uy)",
+      "estrutura": "[3–7] [erros/regras/ajustes] que mudam [resultado]",
+      "exemplo": "3 ajustes no Paperclip antes de ligar qualquer agente",
+      "capa_complementar": "TRAVA DE SEGURANÇA",
+      "match": [
+        "^\\d+\\s+(erros|regras|passos|ajustes|dicas|coisas|motivos|formas|jeitos|ferramentas)\\b"
+      ]
+    },
+    {
+      "id": "autopsia-analise",
+      "name": "Autópsia / Como X Fez Y",
+      "superficie": "Browse/Home",
+      "gatilho": "Estudo de Caso + Curiosidade",
+      "estrutura": "Como [canal/empresa/projeto] chegou em [marco real]",
+      "exemplo": "Como o Paperclip passou de 120 mil estrelas no GitHub",
+      "capa_complementar": "120K ★ / O SEGREDO",
+      "match": [
+        "\\bcomo (o|a|esse|este)\\b.*\\b(chegou|passou|faturou|cresceu|criou|dominou)\\b",
+        "\\banalisei\\b|\\bpor dentro de\\b"
+      ]
+    },
+    {
+      "id": "combo-stack",
+      "name": "O Combo Poderoso (A + B = Resultado)",
+      "superficie": "Híbrido",
+      "gatilho": "Novidade + Alavancagem",
+      "estrutura": "[Ferramenta A] + [Ferramenta B]: [resultado concreto]",
+      "exemplo": "Claude Code + Remotion: crie vídeos em 4K só com código",
+      "capa_complementar": "SEM PREMIERE",
+      "match": [
+        "\\b\\w+\\s*\\+\\s*\\w+\\b"
+      ]
+    },
+    {
+      "id": "mudanca-atualidade",
+      "name": "O Que Mudou Agora (Atualidade Real)",
+      "superficie": "Híbrido",
+      "gatilho": "Urgência Real + FOMO",
+      "estrutura": "[Plataforma/Ferramenta] mudou: o que muda pra você em [ano]",
+      "exemplo": "Falha nota 10 no Paperclip: atualize antes de rodar",
+      "capa_complementar": "CVSS 10.0 / ATUALIZE",
+      "match": [
+        "\\bmudou\\b|\\bacabou de\\b|\\bnova versao\\b|\\batualize\\b|\\bfalha\\b"
+      ]
+    },
+    {
+      "id": "filtro-direto",
+      "name": "Filtro Direto de Público",
+      "superficie": "Browse/Home",
+      "gatilho": "Identificação Imediata",
+      "estrutura": "Se você usa [ferramenta/situação], precisa ver isso",
+      "exemplo": "Se você usa Claude Code no Windows, precisa conhecer isso",
+      "capa_complementar": "MUDA O JOGO",
+      "match": [
+        "^se voce\\b|\\bpra quem\\b|\\bpara quem\\b"
+      ]
+    },
+    {
+      "id": "mito-desmontado",
+      "name": "Mito Desmontado / Verdade Incômoda",
+      "superficie": "Browse/Home",
+      "gatilho": "Polarização Saudável + Negatividade",
+      "estrutura": "A mentira sobre [tema popular] que todo mundo repete",
+      "exemplo": "A mentira da 'empresa de IA sem humanos' (na prática)",
+      "capa_complementar": "NÃO É ASSIM",
+      "match": [
+        "\\bmentira\\b|\\bmito\\b|\\bhype\\b|\\barmadilha\\b|\\bfarsa\\b"
+      ]
+    },
+    {
+      "id": "fix-erro-especifico",
+      "name": "Solução de Erro Específico",
+      "superficie": "Busca",
+      "gatilho": "Dor Aguda Imediata",
+      "estrutura": "Como resolver [erro exato] no [sistema/ferramenta]",
+      "exemplo": "Como corrigir erro de Node 24 ao instalar Paperclip no Windows",
+      "capa_complementar": "RESOLVIDO",
+      "match": [
+        "\\bcomo (resolver|corrigir|arrumar|consertar)\\b"
+      ]
+    },
+    {
+      "id": "substituicao-troca",
+      "name": "Eu Troquei A por B",
+      "superficie": "Browse/Home",
+      "gatilho": "Curiosidade + Prova Social Pessoal",
+      "estrutura": "Troquei [ferramenta tradicional] por [nova] — olha o resultado",
+      "exemplo": "Troquei meu editor de vídeo por código com IA no Windows",
+      "capa_complementar": "ADEUS TIMELINE",
+      "match": [
+        "\\b(eu )?(troquei|larguei|abandonei|substitui)\\b.*\\bpor\\b"
+      ]
+    },
+    {
+      "id": "historia-oculta",
+      "name": "A História / Mecanismo Oculto",
+      "superficie": "Browse/Home",
+      "gatilho": "Imersão + Mistério Intelectual",
+      "estrutura": "Como [sistema/fenômeno] realmente funciona por dentro",
+      "exemplo": "Como o algoritmo do YouTube realmente escolhe seu vídeo",
+      "capa_complementar": "POR DENTRO",
+      "match": [
+        "\\brealmente funciona\\b|\\bpor dentro\\b|\\bhistoria oculta\\b|\\bpor tras de\\b"
+      ]
+    }
+  ]
+}

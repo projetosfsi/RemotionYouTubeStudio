@@ -7,7 +7,7 @@ export const LONGO_WIDTH = 1920;
 export const LONGO_HEIGHT = 1080;
 export const TOTAL_LONGO_FRAMES = 12630; // 421.0s @ 30fps (covers 419.98s audio + clean tail)
 
-export const LONGO_AUDIO_SRC = "VideoLongoRemotion-treated.mp3";
+export const LONGO_AUDIO_SRC = "projetos/remotion-instalacao/audio/VideoLongoRemotion-treated.mp3";
 
 export const TRANSITION_FRAMES = 15; // 0.5s smooth transitions
 

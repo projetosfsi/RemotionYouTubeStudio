@@ -69,7 +69,7 @@ ln -s ../.agents/skills .claude/skills
 ```bash
 npm run status
 ```
-Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **Guias Mestres (Thumbnails e Roteiros)** aparecerem como `ok`, o estúdio está pronto.
+Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **3 Guias Mestres (Thumbnails, Roteiros e Títulos/Embalagem)** aparecerem como `ok`, o estúdio está pronto.
 
 ---
 
@@ -82,11 +82,11 @@ Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **Guias Mest
 | **0** | **Ideia / tema** (ou análise de canal existente) | `yt-research` | `00-ideia.md` |
 | **1** | **Pesquisa no YouTube** (autocomplete pt-BR, busca, concorrentes, outliers `≥ 3x` e dúvidas dos comentários) | `yt-research` | `01-pesquisa.json`, `01-pesquisa.md` |
 | **2** | **Fatos e fontes** (verificação de afirmações técnicas em documentação oficial/repos com link e data) | `yt-facts` | `02-fatos.md` |
-| **3** | **Embalagem** (promessa, 5 títulos, 3 conceitos ortogonais de capa e hook — **antes do roteiro**) | `yt-publish` + `yt-thumbnail` | `03-embalagem.md` |
+| **3** | **Embalagem** (5 títulos validados no `titlescore.py` pt-BR + não-duplicação com capa, 3 conceitos ortogonais de capa, 5 hooks no `hookscore.py` e Scorecard ≥ 8/10 — **antes do roteiro**) | `yt-publish` + `guia-mestre-titulos-embalagem.md` + `yt-thumbnail` | `03-embalagem.md` |
 | **4** | **Roteiro** (detecção de nicho, 6 arquétipos de roteirista, *Story Wrapping*, 24 fórmulas + `hookscore.py` pt-BR, *Mas/Portanto*, blocos `[NA TELA]`, re-hooks, 7 testes e Scorecard ≥ 8/10) | `yt-script` + `guia-mestre-roteiros.md` | `04-roteiro.md` |
 | **5** | **Vídeo (Remotion)** (composição React + áudio narrado + legendas sincronizadas + render 4K) | `remotion-*` | `src/projetos/<slug>/`, `public/projetos/<slug>/`, `out/videos/<slug>/` |
 | **6** | **Capas (A/B)** (concorrência real + 5 fontes, foto pelo índice com *gaze cueing*, render JPG 1920×1080 `< 2 MB`, bateria de 7 testes incl. *Teste dos 50% para TV*, 3 polimentos e Scorecard ≥ 8/10) | `yt-thumbnail` + `guia-mestre-thumbnails.md` | `06-capas/` + `out/thumbs/<slug>/` |
-| **7** | **Publicação** (título final + variantes A/B, descrição, capítulos válidos, hashtags, comentário fixado) | `yt-publish` | `05-publicacao.md` |
+| **7** | **Publicação** (título final + plano A/B ortogonal *Testar e Comparar*, descrição SEO, capítulos *Google Key Moments*, hashtags, tags enxutas e comentário fixado) | `yt-publish` + `guia-mestre-titulos-embalagem.md` | `05-publicacao.md` |
 | **8** | **Pós-publicação** (CTR por fonte Home/Busca/Sugeridos, retenção aos 30 s, resultado de *Testar e comparar* e aprendizados) | `yt-audit`, `yt-retention` | `07-pos.md` + `channels/<slug>.md` |
 
 > **Skills auxiliares sob demanda:** `yt-shorts`, `yt-chapters`, `yt-comment`, `yt-plan`, `yt-viral`, `yt-edit`.
@@ -101,6 +101,7 @@ Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **Guias Mest
 | `npm run dev` | Abre o Remotion Studio no navegador para pré-visualizar composições e capas |
 | `npm run yt -- report "<tema>" --queries "q1\|q2" --out videos/<slug>/01-pesquisa.json` | Coleta pesquisa real do YouTube em SQLite local (com cache e sanitização) |
 | `py -3.12 .agents/skills/yt-script/hookscore.py --hook "<frase>"` | Avalia a força de hooks de abertura em pt-BR (5 critérios + 24 fórmulas + alertas) |
+| `py -3.12 .agents/skills/yt-publish/titlescore.py --titulo "<título>" --capa "<capa>"` | Avalia títulos em pt-BR (truncamento mobile 50c, fluência, psicologia e não-duplicação com capa) |
 | `node research/thumb-refs.mjs <slug>` | Baixa capas dos vídeos mais vistos + outliers da pesquisa e gera folhas de contato para análise visual |
 | `npm run fotos -- scan` | Indexa fotos novas de `public/thumbnails/fotos/<pessoa>/` e remove o fundo automaticamente |
 | `npm run matte -- <arquivo.jpg>` | Remove fundo de uma foto específica (BiRefNet) |

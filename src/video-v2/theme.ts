@@ -6,7 +6,7 @@ import { VIDEO_LONGO_CAPTIONS } from "../video-longo/captionsData";
 export const FPS = 30;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
-export const AUDIO_SRC = "VideoLongoRemotion-treated.mp3";
+export const AUDIO_SRC = "projetos/remotion-instalacao/audio/VideoLongoRemotion-treated.mp3";
 export const AUDIO_SECONDS = 419.98;
 export const TOTAL_V2_FRAMES = Math.ceil(AUDIO_SECONDS * FPS) + 12;
 

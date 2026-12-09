@@ -18,7 +18,9 @@ Limitação: WebSearch é US-only; não achei dado primário sobre CTR por taman
 - [FOLCLORE, consenso amplo] Cortar logo/vinheta/"fala galera", mostrar o resultado final pronto, prometer o que será feito e o que o espectador consegue ao final, abrir loop (resultado antes, explicação depois), colocar animação de marca depois do hook. Para tutorial: demo do resultado em 5-10 s + "vamos fazer em X min".
 - Medir: Studio > Análise > Engajamento > retenção; olhar a queda nos primeiros 30 s vs. seus vídeos anteriores.
 
-## 3. Títulos
+## 3. Títulos, Embalagem e SEO
+> **DOCUMENTO MESTRE OBRIGATÓRIO:** Para qualquer tarefa envolvendo **títulos, embalagem, descrição, capítulos, SEO ou publicação**, leia **`.agents/skills/yt-publish/guia-mestre-titulos-embalagem.md`** em conjunto com a skill `yt-publish`, as 20 fórmulas de `titulos.json` e o avaliador `titlescore.py` (100% pt-BR). Ele reúne a ciência cognitiva do clique (Robertson 2023 *Nature Human Behaviour*, Alter & Oppenheimer 2009, Loewenstein 1994, Janiszewski & Uy 2008), Triângulo de Embalagem (Capa ↔ Título ↔ Hook), Busca vs. Home, truncamento real (50 chars mobile), SEO + *Google Key Moments*, *Testar e Comparar*, 7 testes e Scorecard 0–10.
+
 - [EVIDÊNCIA] Ajuda do YouTube: títulos precisos e curtos, palavras mais importantes primeiro, CAIXA ALTA/emoji com moderação (https://support.google.com/youtube/answer/12340300 - página de dicas de título/capa). Avaliar CTR de Home/Sugeridos nas primeiras 24 h em vídeos com muitas impressões; CTR de Inscrições para público fiel.
 - [FOLCLORE] Truncamento: mobile ~45-55 caracteres, desktop busca ~60-70; limite técnico 100 (clickyapps.com, fluxnote.io, rankstreak.in). Sem estudo rigoroso; é heurística. Regra segura: palavra-chave + promessa nos primeiros ~45-50 caracteres.
 - [FOLCLORE] Números, "como fazer X em Y", ano; sem dado de CTR confiável. Melhor: testar com Test & Compare (título), variantes realmente diferentes.

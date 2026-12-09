@@ -56,7 +56,7 @@ export const WindowsDesktop: React.FC<{
   taskbarApps = DEFAULT_TASKBAR, desktopIcons = DEFAULT_DESKTOP_ICONS, time, date, scale = DEFAULT_SCALE,
 }) => (
   <AbsoluteFill style={{ fontFamily: FONT_UI, overflow: "hidden" }}>
-    <Wallpaper src={wallpaper ?? staticFile(theme === "dark" ? "wallpaper-dark.jpg" : "wallpaper-light.jpg")} />
+    <Wallpaper src={wallpaper ?? staticFile(theme === "dark" ? "brand/wallpaper-dark.jpg" : "brand/wallpaper-light.jpg")} />
     <div style={{ position: "absolute", left: 0, top: 0, width: 1920 / scale, height: 1080 / scale,
       transform: `scale(${scale})`, transformOrigin: "0 0" }}>
     <div style={{ position: "absolute", left: 16, top: 16, display: "flex", flexDirection: "column", gap: 10 }}>

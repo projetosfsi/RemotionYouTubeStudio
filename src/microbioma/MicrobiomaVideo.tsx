@@ -52,7 +52,7 @@ export const MicrobiomaVideo: React.FC<MicrobiomaVideoProps> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: BIO.purpleDeep }}>
       {/* Original Portuguese Audio from Reference Video */}
-      <Audio src={staticFile("microbioma-original.mp3")} />
+      <Audio src={staticFile("projetos/microbioma/audio/microbioma-original.mp3")} />
 
       {/* 11 Synchronized Chapters covering the full 8m13s (14,800 frames @ 30fps) */}
       <Series>
