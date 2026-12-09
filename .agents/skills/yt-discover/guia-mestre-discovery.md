@@ -56,7 +56,7 @@ Um vídeo excepcional com uma **ideia fraca** tem teto baixo. Antes de gastar ho
 - **Hessel & Lee (2019, *NAACL-HLT*)** e **Coletto et al. (2017, *ICWSM*):** a **estrutura da árvore de discussão** (profundidade e vai-e-vem entre usuários distintos) prediz atrito e controvérsia melhor que volume bruto.
 - **Minot et al. (2021, *PLOS ONE*):** alta razão **`respostas / (likes + 1)`** mede **fricção ativa, desacordo ou problema sem solução**, enquanto likes puros medem aprovação passiva.
 
-### Matriz de Leitura do Termômetro de Threads (`npm run yt -- discover` / `video --replies 5`)
+### Matriz de Leitura do Termômetro de Threads (`node --disable-warning=ExperimentalWarning research/yt-research.mjs discover` / `video --replies 5`)
 
 | Padrão na Thread | O Que Significa | Ação de Discovery |
 | :--- | :--- | :--- |

@@ -14,7 +14,7 @@ O assistente integrado (`.agents/skills/start/SKILL.md` + `.claude/commands/star
 1. Verifica silenciosamente o que já existe no seu Windows (**Node.js**, **Python 3.12**, **FFmpeg**) e o que falta configurar dentro da pasta (**Remotion**, pesquisa do YouTube `yt-dlp`, recorte de fundo `rembg` e atalho `.claude/skills`).
 2. Se faltar algum programa no Windows, mostra o passo a passo mastigado para você instalar (sem instalar programas de sistema escondido).
 3. Quando os pré-requisitos estiverem ok, pede um simples **"sim"** e configura automaticamente todas as dependências locais da pasta para você.
-4. Com tudo pronto, lista os canais/vídeos e pergunta **qual canal** e **qual ideia de vídeo** você quer começar.
+4. Com tudo pronto, lista os canais/vídeos e pergunta **qual canal** e **qual ideia de vídeo** você quer começar — ou, se ainda não tiver ideia em mente, oferece rodar o **Estágio 0 (`yt-discover`)** para descobrir as melhores oportunidades de tema junto com você.
 
 ---
 
@@ -101,8 +101,8 @@ Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **4 Guias Me
 | :--- | :--- |
 | `npm run status` | Diagnóstico completo: canais, vídeos por estágio, fotos indexadas, Remotion, FFmpeg e ferramentas locais |
 | `npm run dev` | Abre o Remotion Studio no navegador para pré-visualizar composições e capas |
-| `npm run yt -- discover --topic "<tema>" --topic-en "<en>" --out videos/_discovery/radar.json` | Estágio 0: coleta outliers, VTS de canais pequenos, obsolescência viva, arbitragem EN→BR e threads/respostas |
-| `npm run yt -- report "<tema>" --queries "q1\|q2" --out videos/<slug>/01-pesquisa.json` | Coleta pesquisa real do YouTube em SQLite local (com cache, threads/respostas e sanitização) |
+| `node --disable-warning=ExperimentalWarning research/yt-research.mjs discover --topic "<tema>" --topic-en "<en>" --out videos/_discovery/radar.json` | Estágio 0: coleta outliers, VTS de canais pequenos, obsolescência viva, arbitragem EN→BR e threads/respostas |
+| `node --disable-warning=ExperimentalWarning research/yt-research.mjs report "<tema>" --queries "q1;q2" --out videos/<slug>/01-pesquisa.json` *(separe queries por `\|` no terminal)* | Coleta pesquisa real do YouTube em SQLite local (com cache, threads/respostas e sanitização) |
 | `py -3.12 .agents/skills/yt-script/hookscore.py --hook "<frase>"` | Avalia a força de hooks de abertura em pt-BR (5 critérios + 24 fórmulas + alertas) |
 | `py -3.12 .agents/skills/yt-publish/titlescore.py --titulo "<título>" --capa "<capa>"` | Avalia títulos em pt-BR (truncamento mobile 50c, fluência, psicologia e não-duplicação com capa) |
 | `node research/thumb-refs.mjs <slug>` | Baixa capas dos vídeos mais vistos + outliers da pesquisa e gera folhas de contato para análise visual |

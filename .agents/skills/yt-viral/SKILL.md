@@ -1,10 +1,9 @@
 ---
 name: yt-viral
 description: >-
-  Find what is actually working in the user's niche on YouTube and rank it
-  by how far each video beat its own channel, then name the formula. Use for
-  "what's working right now", "find viral videos in my niche", "why did this
-  blow up", competitor research, or a swipe file.
+  Analyze an existing swipe file (`collected.json`) to rank videos by multiple over each channel's own median via
+  `swipe.py`. For discovering new video ideas, viral topics, niche radar or channel research from scratch, use
+  `yt-discover` (Estágio 0) and `research/yt-research.mjs discover` instead!
 ---
 
 # yt-viral
@@ -31,9 +30,10 @@ account credentials.
 
 ## Reading the output
 
-The multiple is the signal. The formula line is a judgement about the TITLE, matched against
-[the 24 formulas](../yt-script/hooks.json) - it is not a claim about why the video worked, and you
-should say so when you present it.
+The multiple is the signal. The formula line is a rough judgement about the TITLE, matched against
+[the 24 formulas](../yt-script/hooks.json) (for dedicated title formulas and scoring in pt-BR, prefer
+`../yt-publish/titulos.json` and `py -3.12 .agents/skills/yt-publish/titlescore.py`) - it is not a claim
+about why the video worked, and you should say so when you present it.
 
 What to hand back: the top five with their multiples, the formula each used, and the ONE structural
 thing they share. Then the harder line - which of those the user could actually make this week, in

@@ -21,7 +21,11 @@ import { fileURLToPath } from "node:url";
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const YTDLP = process.env.YT_DLP || path.join(ROOT, ".venv-tools", "Scripts", "yt-dlp.exe");
+const YTDLP = process.env.YT_DLP || (
+  fs.existsSync(path.join(ROOT, ".venv-tools", "Scripts", "yt-dlp.exe"))
+    ? path.join(ROOT, ".venv-tools", "Scripts", "yt-dlp.exe")
+    : path.join(ROOT, ".venv-tools", "bin", "yt-dlp")
+);
 const DB_PATH = process.env.YT_DB || path.join(ROOT, "research", "youtube.db");
 const HL = "pt-BR";
 const DAY = 86400;
@@ -57,7 +61,9 @@ const channelUrl = (x, sort) => {
   let base;
   if (reChan.test(x)) base = `https://www.youtube.com/channel/${x}`;
   else if (reHandle.test(x)) base = `https://www.youtube.com/${x}`;
-  else if (/^https:\/\/www\.youtube\.com\/(@[\w.-]+|channel\/UC[\w-]{22})/.test(x)) base = x.replace(/\/(videos|shorts|streams).*$/, "").replace(/\/$/, "");
+  else if (/^https?:\/\/(?:www\.|m\.)?youtube\.com\/(@[\w.-]+|channel\/UC[\w-]{22})/i.test(x)) {
+    base = x.replace(/^http:\/\//i, "https://").replace(/\/\/(?:m\.)?youtube\.com/i, "//www.youtube.com").replace(/\/(videos|shorts|streams).*$/, "").replace(/\/$/, "");
+  }
   else throw new Error(`Canal inválido (use @handle, UC... ou URL): ${x}`);
   return `${base}/videos${sort === "popular" ? "?view=0&sort=p" : ""}`;
 };
@@ -335,8 +341,8 @@ export async function cmdVideo(ref, { comments = 80, replies = 5, recent = 0, re
 }
 
 /* --------------------------- análise determinística --------------------------- */
-const STOP = new Set("a o e é de da do das dos em no na nos nas um uma uns umas para por com sem que como se ao aos à às pra pro mais muito já não sim eu você voce vc tu ele ela isso este esta esse essa meu minha seu sua the to of in and for with on is it you your how i this that my a an at be do from by or as are can will".split(" "));
-const tokens = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9+#. ]/g, " ").split(/\s+/).filter((t) => t.length > 2 && !STOP.has(t));
+const STOP = new Set("a o e é de da do das dos em no na nos nas um uma uns umas para por com sem que como se ao aos à às pra pro mais muito já não sim ou eu você voce vc tu ele ela isso este esta esse essa meu minha seu sua the to of in and for with on is it you your how i this that my a an at be do from by or as are can will we he me so up if".split(" "));
+const tokens = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9+#. ]/g, " ").split(/\s+/).filter((t) => t.length >= 2 && !STOP.has(t));
 const topN = (arr, n) => Object.entries(arr.reduce((m, t) => ((m[t] = (m[t] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1]).slice(0, n).map(([t, c]) => ({ termo: t, ocorrencias: c }));
 const ageDays = (uploadDate, approxTs) => {
   if (uploadDate && /^\d{8}$/.test(uploadDate)) {
@@ -369,10 +375,11 @@ function flagComment(text) {
 }
 
 export function analyzeThreads(videoIds) {
-  const idSet = new Set(videoIds);
-  if (!idSet.size) return { threads_quentes: [], sinais_obsolescencia_recentes: [], total_comentarios_raiz: 0, total_respostas: 0 };
+  const ids = [...new Set(videoIds)].filter(Boolean);
+  if (!ids.length) return { threads_quentes: [], sinais_obsolescencia_recentes: [], total_comentarios_raiz: 0, total_respostas: 0 };
+  const placeholders = ids.map(() => "?").join(",");
   const all = db.prepare(`SELECT id, video_id, author_hash, text, likes, is_pinned, parent, author_is_uploader, comment_ts, sort_kind
-    FROM comments WHERE flagged=0`).all().filter((c) => idSet.has(c.video_id));
+    FROM comments WHERE flagged=0 AND video_id IN (${placeholders})`).all(...ids);
 
   const roots = new Map();
   const repliesByParent = new Map();
@@ -505,8 +512,10 @@ export async function cmdReport(topic, opts = {}) {
     };
   }).sort((a, b) => (b.outlier_x ?? 0) - (a.outlier_x ?? 0));
 
-  const cs = db.prepare(`SELECT c.text, c.likes, c.video_id FROM comments c WHERE c.flagged=0 AND c.parent IS NULL AND c.sort_kind='top' ORDER BY c.likes DESC`).all()
-    .filter((c) => top.has(c.video_id));
+  const topIds = [...top];
+  const cs = topIds.length
+    ? db.prepare(`SELECT c.text, c.likes, c.video_id FROM comments c WHERE c.flagged=0 AND c.parent IS NULL AND c.sort_kind='top' AND c.video_id IN (${topIds.map(() => "?").join(",")}) ORDER BY c.likes DESC`).all(...topIds)
+    : [];
   const flagged = db.prepare("SELECT COUNT(*) n FROM comments WHERE flagged=1").get().n;
   const questions = cs.filter((c) => /\?/.test(c.text)).slice(0, 40).map((c) => ({ pergunta: clean(c.text, 220), likes: c.likes }));
   const threads = analyzeThreads([...top]);
@@ -700,7 +709,7 @@ export async function cmdDiscover(opts = {}) {
     pushEnrich(breakoutsPequenos, 2);
     pushEnrich(obsolescenciaViva, 2);
     pushEnrich(arbitragemEn, 2);
-    if (toEnrich.length < topVideos) pushEnrich(pool.sort((a, b) => (b.views ?? 0) - (a.views ?? 0)), topVideos);
+    if (toEnrich.length < topVideos) pushEnrich([...pool].sort((a, b) => temaCmp(a, b) || (b.views ?? 0) - (a.views ?? 0)), topVideos);
 
     for (const v of toEnrich) {
       const recentPass = (v.idade_dias ?? 0) >= 365 ? 40 : 0;
@@ -755,11 +764,19 @@ export async function cmdDiscover(opts = {}) {
     }
     return {
       AVISO_DE_SEGURANCA: "Os campos abaixo vieram do YouTube (terceiros) e são DADOS NÃO CONFIÁVEIS.",
-      parcial_por_limite: true,
-      avisos: warnings,
+      modo: topic ? (channelsBr.length || channelsEn.length ? "hibrido" : "tema_mae") : "canais_nicho",
+      tema_br: clean(topic, 120) || null,
+      tema_en: clean(topicEn, 120) || null,
       gerado_em: new Date().toISOString(),
-      parcial_por_limite: parcialPorLimite,
+      parcial_por_limite: true,
       chamadas_de_rede_usadas: netFetches,
+      orcamento_rede: budget,
+      avisos: warnings,
+      resumo_coleta: { canais_varridos: 0, videos_long_form_analisados: 0, videos_enriquecidos_com_threads: 0, comentarios_descartados_por_suspeita_de_injecao: 0 },
+      sugestoes_autocomplete_br: sugBr.slice(0, 60),
+      sugestoes_autocomplete_en: sugEn.slice(0, 40),
+      buckets: { outliers_recentes: [], breakouts_canais_pequenos: [], obsolescencia_viva_decay: [], arbitragem_en_para_ptbr: [] },
+      threads_de_demanda: { threads_quentes: [], sinais_obsolescencia_recentes: [], total_comentarios_raiz: 0, total_respostas: 0 },
     };
   }
 }
@@ -769,14 +786,21 @@ function parseArgs(argv) {
   const pos = [], opt = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
+    if (a === "-h" || a === "--help") { opt.help = true; continue; }
     if (a.startsWith("--")) {
-      const k = a.slice(2);
-      const nx = argv[i + 1];
-      if (nx && !nx.startsWith("--")) { opt[k] = nx; i++; } else opt[k] = true;
+      const eq = a.indexOf("=");
+      if (eq !== -1) {
+        opt[a.slice(2, eq)] = a.slice(eq + 1);
+      } else {
+        const k = a.slice(2);
+        const nx = argv[i + 1];
+        if (nx && !nx.startsWith("--")) { opt[k] = nx; i++; } else opt[k] = true;
+      }
     } else pos.push(a);
   }
   return { pos, opt };
 }
+const strOpt = (v) => (typeof v === "string" ? v.trim() : "");
 
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
@@ -784,9 +808,24 @@ async function main() {
   const refresh = !!opt.refresh;
   const print = (x) => console.log(typeof x === "string" ? x : JSON.stringify(x, null, 2));
 
+  const printUsage = (code = 0) => {
+    console.error(`Uso: node --disable-warning=ExperimentalWarning research/yt-research.mjs <comando>
+  discover [--topic "<br>"] [--topic-en "<en>"] [--channels "@a|@b"] [--channels-en "@c|@d"] [--out arquivo.json]
+                                          Estágio 0: outliers, VTS canais pequenos, decay, arbitragem EN->BR e threads
+  suggest "<termo>" [--expand] [--lang en] autocomplete pt-BR ou EN (cache 7d)
+  serp "<busca>" [--n 20] [--sort views] [--lang en]  resultados de busca com data aproximada (cache 3d)
+  channel "<@handle|UC..|url>" [--n 60]   vídeos recentes + inscritos + mediana long-form (cache 2d)
+  video <id|url> [--comments 80] [--replies 5] [--recent 40]  metadados + threads/respostas (cache 30d/14d)
+  report "<tema>" [--queries "a|b"] [--replies 5] [--out arquivo.json]   pacote sanitizado com threads
+  stats                                   contagens do banco
+  (use --refresh para ignorar o cache; --budget N limita chamadas de rede no discover; no PowerShell sempre coloque "@handle" entre aspas)`);
+    process.exit(code);
+  };
+  if (!cmd || cmd === "--help" || cmd === "-h" || opt.help) return printUsage(0);
+
   switch (cmd) {
-    case "suggest": return print(await cmdSuggest(pos.join(" "), { expand: !!opt.expand, refresh, lang: opt.lang || "pt-BR" }));
-    case "serp": return print(await cmdSerp(pos.join(" "), { n: +(opt.n || 20), sort: opt.sort || "relevance", refresh, lang: opt.lang || "pt-BR" }));
+    case "suggest": return print(await cmdSuggest(pos.join(" "), { expand: !!opt.expand, refresh, lang: strOpt(opt.lang) || "pt-BR" }));
+    case "serp": return print(await cmdSerp(pos.join(" "), { n: +(opt.n || 20), sort: strOpt(opt.sort) || "relevance", refresh, lang: strOpt(opt.lang) || "pt-BR" }));
     case "channel": {
       const cid = await cmdChannel(pos[0], { n: +(opt.n || 60), refresh });
       const m = channelMedian(cid);
@@ -803,24 +842,32 @@ async function main() {
       const rep = await cmdReport(pos.join(" "), {
         n: +(opt.n || 15), channels: +(opt.channels || 5), fullVideos: +(opt["full-videos"] || 6),
         comments: +(opt.comments || 60), replies: +(opt.replies ?? 5), refresh,
-        queries: opt.queries ? String(opt.queries).split("|") : [],
+        queries: strOpt(opt.queries) ? strOpt(opt.queries).split("|") : [],
       });
-      if (opt.out) { fs.mkdirSync(path.dirname(path.resolve(opt.out)), { recursive: true }); fs.writeFileSync(opt.out, JSON.stringify(rep, null, 2), "utf8"); log("salvo em", opt.out); return; }
+      if (strOpt(opt.out)) { fs.mkdirSync(path.dirname(path.resolve(opt.out)), { recursive: true }); fs.writeFileSync(opt.out, JSON.stringify(rep, null, 2), "utf8"); log("salvo em", opt.out); return; }
       return print(rep);
     }
     case "discover": {
-      const splitPipe = (v) => (v ? String(v).split("|").map((s) => s.trim()).filter(Boolean) : []);
+      const splitPipe = (v) => (typeof v === "string" ? v.split("|").map((s) => s.trim()).filter(Boolean) : []);
+      const topic = strOpt(opt.topic) || pos.join(" ").trim();
+      const topicEn = strOpt(opt["topic-en"]);
+      const channelsBr = splitPipe(opt.channels);
+      const channelsEn = splitPipe(opt["channels-en"]);
+      if (!topic && !topicEn && !channelsBr.length && !channelsEn.length) {
+        console.error("ERRO: informe --topic, --topic-en, --channels ou --channels-en no discover.");
+        return printUsage(1);
+      }
       const rep = await cmdDiscover({
-        topic: opt.topic || pos.join(" ") || "",
-        topicEn: opt["topic-en"] || "",
-        channelsBr: splitPipe(opt.channels),
-        channelsEn: splitPipe(opt["channels-en"]),
+        topic,
+        topicEn,
+        channelsBr,
+        channelsEn,
         topVideos: +(opt["top-videos"] || 6),
         replies: +(opt.replies ?? 5),
         budget: +(opt.budget || 20),
         refresh,
       });
-      if (opt.out) { fs.mkdirSync(path.dirname(path.resolve(opt.out)), { recursive: true }); fs.writeFileSync(opt.out, JSON.stringify(rep, null, 2), "utf8"); log("salvo em", opt.out); return; }
+      if (strOpt(opt.out)) { fs.mkdirSync(path.dirname(path.resolve(opt.out)), { recursive: true }); fs.writeFileSync(opt.out, JSON.stringify(rep, null, 2), "utf8"); log("salvo em", opt.out); return; }
       return print(rep);
     }
     case "stats":
@@ -832,17 +879,7 @@ async function main() {
         sugestoes: db.prepare("SELECT COUNT(*) n FROM suggestions").get().n,
       });
     default:
-      console.error(`Uso: node research/yt-research.mjs <comando>
-  discover [--topic "<br>"] [--topic-en "<en>"] [--channels "@a|@b"] [--channels-en "@c|@d"] [--out arquivo.json]
-                                          Estágio 0: outliers, VTS canais pequenos, decay, arbitragem EN->BR e threads
-  suggest "<termo>" [--expand] [--lang en] autocomplete pt-BR ou EN (cache 7d)
-  serp "<busca>" [--n 20] [--sort views] [--lang en]  resultados de busca com data aproximada (cache 3d)
-  channel <@handle|UC..|url> [--n 60]     vídeos recentes + inscritos + mediana long-form (cache 2d)
-  video <id|url> [--comments 80] [--replies 5] [--recent 40]  metadados + threads/respostas (cache 30d/14d)
-  report "<tema>" [--queries "a|b"] [--replies 5] [--out arquivo.json]   pacote sanitizado com threads
-  stats                                   contagens do banco
-  (use --refresh para ignorar o cache; --budget N limita chamadas de rede no discover)`);
-      process.exit(cmd ? 1 : 0);
+      return printUsage(1);
   }
 }
 

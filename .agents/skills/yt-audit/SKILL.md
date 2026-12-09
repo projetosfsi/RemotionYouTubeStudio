@@ -1,9 +1,11 @@
 ---
 name: yt-audit
 description: >-
-  Audit a YouTube channel end to end - packaging, consistency, the first
+  Audit an existing YouTube channel end to end - packaging, consistency, the first
   fifteen seconds, and what to fix first. Use for "audit my channel", "why
-  isn't my channel growing", "review my videos", or a pasted channel URL.
+  isn't my channel growing", or "review my videos". If the user pastes only a channel URL
+  without asking for an audit, ask whether they want a channel audit (`yt-audit`) or
+  new video ideas (`yt-discover`).
 ---
 
 # yt-audit

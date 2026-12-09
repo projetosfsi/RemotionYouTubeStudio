@@ -18,7 +18,7 @@ description: >-
 
 ## Etapa 0 — Entradas, Pesquisa e Voz do Canal (nesta ordem)
 1. **Leia os arquivos anteriores do vídeo** em `videos/<slug>/`:
-   - `00-ideia.md` (tema, formato e `canal: <canal-slug>`);
+   - `00-ideia.md` (tema, formato, `canal: <canal-slug>`, e — quando vindo do `yt-discover` — container vencedor, 3 degraus visuais, fórmula MAYA e `hub_pai_cowatch`);
    - `01-pesquisa.md` (dúvidas reais dos comentários, lacuna da concorrência, termos que o público usa). **Se não existir, rode `yt-research` primeiro** (ou avise claramente ao usuário que está escrevendo sem pesquisa);
    - `02-fatos.md` (fatos e fontes verificadas — obrigatório em conteúdo técnico, científico, histórico ou de negócios);
    - `03-embalagem.md` (título, promessa, gancho visual da capa). **O roteiro honra integralmente o contrato do título e da capa.**
@@ -50,7 +50,7 @@ Antes de escrever a primeira linha do roteiro:
 ---
 
 ## Etapa 2 — Engenharia de Hook (0–30 s) com Teste no `hookscore.py`
-1. Escreva **5 opções ortogonais de hook (0–15 s)** usando **5 fórmulas diferentes** de `.agents/skills/yt-script/hooks.json` (24 fórmulas em pt-BR).
+1. Se `03-embalagem.md` já trouxe hooks pré-aprovados pelo usuário, **parta deles** (polindo e expandindo para a estrutura completa de 0–30 s) e complemente com variações até ter **5 opções ortogonais de hook (0–15 s)** usando fórmulas distintas de `.agents/skills/yt-script/hooks.json` (24 fórmulas em pt-BR).
    - Confirme título + capa logo na primeira frase (sem repetir mecanicamente).
    - Em tutorial/demo: mostre o **resultado final funcionando** nos primeiros 5–10 s.
    - **Proibido:** vinheta, *"fala galera"*, apresentação do canal, pedido de inscrição ou leitura de sumário (*"hoje vamos ver 5 passos: primeiro A, depois B..."*).

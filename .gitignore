@@ -35,11 +35,12 @@ public/thumbnails/recortes/*
 !public/thumbnails/recortes/.gitkeep
 public/thumbnails/INDEX.md
 
-# Capas baixadas da concorrência (mantém apenas referencias.md e refs.json)
+# Capas baixadas da concorrência e dumps JSON brutos de discovery (mantém os relatórios .md)
 videos/*/06-capas/refs/*.jpg
 videos/*/06-capas/refs/*.jpeg
 videos/*/06-capas/refs/*.png
 videos/*/06-capas/refs/*.webp
+videos/_discovery/*.json
 
 # Pesquisa de YouTube / ambientes Python locais / bancos SQLite
 .venv-tools/

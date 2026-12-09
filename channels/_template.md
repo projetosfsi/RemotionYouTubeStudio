@@ -37,9 +37,12 @@ Duração típica, estrutura recorrente, séries (ex.: Parte 1/2), frequência, 
 - Estilo visual das capas / paleta modular (fixo 20% vs variável 80%):
 - `% de visualizações em TV` (Studio → Público → Tipo de dispositivo; se ≥10%, **Teste dos 50%** obrigatório):
 
-## Sucessos internos, concorrentes e referências
+## Sucessos internos, watchlist de Discovery e referências
 - **Top 3–5 sucessos próprios** (Fonte #1 de referências de capa/título — o que funcionou neste canal):
-- **Concorrentes diretos e canais-modelo** (@handles ou links, inclusive de outros nichos com formato parecido + swipe file de capas):
+- **Temas-semente / pilares editoriais** (para o Estágio 0 `yt-discover` e arbitragem EN→pt-BR):
+- **Watchlist BR (`--channels`, marcar canais `≤ 100k` para *Small-Channel Breakout*):** `@canal1`, `@canal2`, `@canal3`
+- **Watchlist EN (`--channels-en`, marcar canais `≤ 100k` para arbitragem EN→pt-BR):** `@en1`, `@en2`, `@en3`
+- **Canais-modelo de outros nichos / swipe file de capas:** (@handles ou links de formatos admiráveis para transplante cross-nicho)
 
 ## Aprendizados
 O que funcionou/não funcionou em vídeos anteriores (CTR por superfície Home/Busca/Sugeridos, retenção aos 30 s, resultado de *Testar e Comparar*, com data e fonte; sem inventar métrica).

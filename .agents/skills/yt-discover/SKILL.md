@@ -3,12 +3,12 @@ name: yt-discover
 description: >-
   Skill própria (100% pt-BR) de Estágio 0 — Discovery, Demanda Latente e Ideação orientada à audiência para YouTube.
   Funciona em dois modos: (A) com tema-mãe (ex.: "algo viral sobre Remotion") ou (B) sem tema-mãe, apenas com o nicho
-  ou @handle/link do canal (ex.: "IA, agentes, código, harness"). Usa o coletor determinístico `npm run yt -- discover`
+  ou @handle/link do canal (ex.: "IA, agentes, código, harness"). Usa o coletor determinístico `research/yt-research.mjs discover`
   (outliers recentes, Small-Channel Breakout VTS, Obsolescência Viva / Content Decay, Arbitragem EN->pt-BR e Termômetro
   de Threads/Respostas de comentários), sinais externos recentes (Leading Indicators), cruzamento obrigatório
   Subject x 3 Containers (containers.json), 6 Kill Gates binários (MATAR/APROVAR) e Scorecard 0-100 (corte >= 75) para
   entregar um Top 5 balanceado (Tentpole + Bridge + Evergreen) + Cemitério de Ideias. Use sempre que o usuário pedir
-  "ideias de vídeo", "o que gravar", "descobrir tema", "algo viral sobre X" ou antes de abrir 00-ideia.md.
+  "ideias de vídeo", "o que gravar", "não sei o que gravar", "descobrir tema", "algo viral sobre X" ou antes de abrir 00-ideia.md.
 ---
 
 # yt-discover — Estágio 0: Radar de Demanda, Threads & Ideação (100% pt-BR)
@@ -25,7 +25,7 @@ description: >-
 ---
 
 ## Etapa 1 — Definir Modo de Entrada e Mapa da Audiência (3 Anéis)
-1. Leia o perfil do canal ativo em `channels/<canal>.md` (se o usuário passou apenas um `@handle` ou nicho novo, inspecione o canal com `npm run yt -- channel @handle --n 40` e/ou crie/atualize o perfil).
+1. Leia o perfil do canal ativo em `channels/<canal>.md` (se o usuário passou apenas um `@handle` ou nicho novo, inspecione o canal com `node --disable-warning=ExperimentalWarning research/yt-research.mjs channel "@handle" --n 40` — sempre com `"@handle"` entre aspas no PowerShell — e/ou crie/atualize o perfil).
 2. Mapeie explicitamente os **3 Anéis da Audiência**:
    - **Core:** quem já conhece os termos técnicos do canal;
    - **Adjacente / Casual:** quem sente a mesma dor, mas não conhece a ferramenta;
@@ -85,4 +85,4 @@ Pontue de **0 a 100** nas 6 dimensões do Guia Mestre (corte **≥ 75/100**):
    - **Top 5 Ranqueado** — para cada ideia: papel no portfólio (`Tentpole / Bridge / Evergreen`), nota `0–100` + status `6/6 Gates`, prova empírica do sinal, fórmula **MAYA**, `hub_pai_cowatch`, Escada Visual (3 degraus), **pré-título (≤50 chars) + pré-conceito de capa (sem duplicação)** e por que gravar agora;
    - **Cemitério de Ideias** (o que foi morto e por quê).
 2. Pergunte ao usuário: **"Qual das 5 ideias você quer aprovar para virar projeto agora?"**
-3. Assim que o usuário escolher uma ideia, crie imediatamente **`videos/<slug>/00-ideia.md`** já preenchido com `canal: <canal-slug>`, tese, sinal empírico, fórmula MAYA, container vencedor, 3 degraus visuais e top threads/dúvidas — e entregue para o **Estágio 1 (`yt-research`)** aprofundar a pesquisa daquela ideia específica!
+3. Assim que o usuário escolher uma ideia, crie imediatamente **`videos/<slug>/00-ideia.md`** já preenchido com `canal: <canal-slug>`, link do relatório em `videos/_discovery/...`, tese, sinal empírico, papel no portfólio (`Tentpole / Bridge / Evergreen`), nota `0–100` + `6/6 Gates`, `hub_pai_cowatch`, fórmula MAYA, container vencedor, 3 degraus visuais, pré-título + pré-conceito de capa e top threads/dúvidas — e entregue para o **Estágio 1 (`yt-research`)** aprofundar a pesquisa daquela ideia específica!

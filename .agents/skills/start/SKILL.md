@@ -115,5 +115,5 @@ Execute apenas os itens que faltam, **um de cada vez**, informando o andamento e
    - **Fotos para capas:** coloque em `public/thumbnails/fotos/<seu-nome>/` e me avise para indexar e recortar o fundo.
    - **Áudios, gravações e imagens de um vídeo:** vão sempre em `public/projetos/<slug-do-video>/` (`audio/`, `midia/`, `capturas/`).
    - **Roteiros e textos** ficam em `videos/<slug-do-video>/`; **vídeos e capas prontos** saem em `out/videos/<slug-do-video>/` e `out/thumbs/<slug-do-video>/`.
-3. Mostre os canais existentes (avisando que `ia-creative-lab` e `remotion-instalacao` são projetos de exemplo do criador original sem áudios/fotos pessoais no Git — então o ideal é criar o canal e o vídeo da própria pessoa a partir de `channels/_template.md`).
-4. Pergunte: **"Tudo pronto! Qual canal vamos usar e qual ideia de vídeo você quer começar?"**
+3. Mostre os canais existentes (avisando que o canal `ia-creative-lab` e o vídeo `remotion-instalacao` são apenas exemplos de referência sem áudios/fotos pessoais no Git — então o ideal é criar o canal e o vídeo da própria pessoa a partir de `channels/_template.md`).
+4. Pergunte: **"Tudo pronto! Qual canal vamos usar e qual ideia de vídeo você quer começar? (Se ainda não tiver uma ideia fechada, me diga o nicho ou cole o link do canal que eu rodo o Discovery `yt-discover` para encontrarmos juntos as melhores oportunidades!)"**

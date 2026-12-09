@@ -1,10 +1,9 @@
 ---
 name: yt-plan
 description: >-
-  Plan a week or a month of YouTube uploads - what to post, when, and in
-  what order, sized to the creator's actual capacity. Use for "plan my
-  week", "content calendar", "what should I post", "I have no idea what to
-  make next".
+  Plan a weekly or monthly YouTube upload calendar and publishing schedule sized to the creator's actual hours
+  after video ideas exist. Use for "plan my week", "content calendar", "upload schedule". If the user has no idea
+  what to film next or wants topic/niche discovery, run `yt-discover` (Estágio 0) first!
 ---
 
 # yt-plan
