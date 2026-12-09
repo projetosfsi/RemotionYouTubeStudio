@@ -47,7 +47,7 @@ const stages = [
   ["05-publicacao.md", "publicação"],
   ["07-pos.md", "pós"],
 ];
-const vids = fs.existsSync(vDir) ? fs.readdirSync(vDir).filter((f) => fs.statSync(path.join(vDir, f)).isDirectory()) : [];
+const vids = fs.existsSync(vDir) ? fs.readdirSync(vDir).filter((f) => !f.startsWith("_") && fs.statSync(path.join(vDir, f)).isDirectory()) : [];
 if (!vids.length) console.log("  (nenhum)");
 for (const v of vids) {
   const idea = path.join(vDir, v, "00-ideia.md");
@@ -92,6 +92,7 @@ console.log(`  Node.js: ${nodeOk ? `ok (${nodeVer})` : `DESATUALIZADO (${nodeVer
 console.log(`  Remotion (node_modules): ${remotionVer ? `ok (v${remotionVer})` : "NÃO instalado — rode: npm install"}`);
 console.log(`  yt-dlp (.venv-tools): ${label(ytdlpOk)} | remoção de fundo (.venv-matte): ${label(rembgOk)} | banco de pesquisa: ${label(has("research/youtube.db"), "será criado na 1ª pesquisa")}`);
 console.log(`  skills (.agents/skills): ${label(has(".agents/skills/yt-thumbnail/SKILL.md"))} | link Claude Code (.claude/skills): ${label(claudeLinkOk, "ausente (rode /start se usar Claude Code)")}`);
+console.log(`  guia mestre de discovery:  ${label(has(".agents/skills/yt-discover/guia-mestre-discovery.md"))} -> .agents/skills/yt-discover/guia-mestre-discovery.md`);
 console.log(`  guia mestre de thumbnails: ${label(has(".agents/skills/yt-thumbnail/guia-mestre-thumbnails.md"))} -> .agents/skills/yt-thumbnail/guia-mestre-thumbnails.md`);
 console.log(`  guia mestre de roteiros:   ${label(has(".agents/skills/yt-script/guia-mestre-roteiros.md"))} -> .agents/skills/yt-script/guia-mestre-roteiros.md`);
 console.log(`  guia mestre de títulos:    ${label(has(".agents/skills/yt-publish/guia-mestre-titulos-embalagem.md"))} -> .agents/skills/yt-publish/guia-mestre-titulos-embalagem.md`);

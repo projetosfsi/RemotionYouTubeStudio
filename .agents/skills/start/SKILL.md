@@ -36,7 +36,7 @@ Execute uma checagem rápida **sem modificar nada**:
    ```powershell
    node --disable-warning=ExperimentalWarning scripts/status.mjs
    ```
-   Isso já mostra o estado completo de **Remotion (`node_modules`)**, **FFmpeg**, **Python 3.12**, **`yt-dlp` (`.venv-tools`)**, **`rembg` (`.venv-matte`)**, **skills**, **link `.claude\skills`**, os **3 Guias Mestres (Thumbnails, Roteiros e Títulos/Embalagem)**, canais e fotos.
+   Isso já mostra o estado completo de **Remotion (`node_modules`)**, **FFmpeg**, **Python 3.12**, **`yt-dlp` (`.venv-tools`)**, **`rembg` (`.venv-matte`)**, **skills**, **link `.claude\skills`**, os **4 Guias Mestres (Discovery, Thumbnails, Roteiros e Títulos/Embalagem)**, canais e fotos.
 
 ---
 

@@ -1,0 +1,115 @@
+{
+  "version": "1.0-pt-BR",
+  "idioma": "pt-BR",
+  "nota": "12 Containers narrativos validados (independentes de assunto) para o desacoplamento Subject x 3 Containers no Estágio 0 (yt-discover). Nunca aprove uma ideia na primeira forma em que nasceu: cruze o assunto com 3 containers ortogonais abaixo e escolha o que maximiza TAM, tensão MAYA e escada visual.",
+  "containers": [
+    {
+      "id": "conflito-cognitivo",
+      "nome": "Conflito Cognitivo (Quebra de Crença)",
+      "papel_portfolio": "Tentpole (Browse/Novos)",
+      "motor_psicologico": "Belief Gap + Surpresa / Ansiedade útil (Muller 2008; Berger 2012)",
+      "molde": "Todo mundo faz [crença intuitiva] — e é exatamente por isso que [falha inesperada]",
+      "exemplo": "Dar mais contexto pro seu agente de IA deixa ele MAIS burro (teste real)",
+      "escada_visual_minima": "1) Mostrar a prática comum falhando -> 2) Teste controlado A vs B -> 3) Método contraintuitivo vencendo"
+    },
+    {
+      "id": "experimento-restricao",
+      "nome": "Experimento com Restrição Extrema (Story Wrapping)",
+      "papel_portfolio": "Tentpole (Browse/Novos)",
+      "motor_psicologico": "Aposta + Assombro (Awe) + Transporte Narrativo",
+      "molde": "Tentei [meta ambiciosa] em [prazo/orçamento apertado] usando só [assunto]",
+      "exemplo": "Tentei montar um estúdio de vídeos em 4K só com código em 48 horas",
+      "escada_visual_minima": "1) Ponto zero / restrição -> 2) Primeiro obstáculo real -> 3) Entrega final + conta aberta"
+    },
+    {
+      "id": "autopsia-anti-hype",
+      "nome": "Autópsia Anti-Hype / A Conta Real",
+      "papel_portfolio": "Bridge / Co-Watch (Suggested)",
+      "motor_psicologico": "Aversão à Perda + Moeda Social (Robertson 2023)",
+      "molde": "Testei o hype de [assunto]: o que ninguém mostra sobre [custo/risco/limite]",
+      "exemplo": "A conta real de rodar um time de agentes de IA (e quando 1 agente vence 5)",
+      "escada_visual_minima": "1) Promessa viral -> 2) Recibo/falha real na prática -> 3) Configuração segura que funciona"
+    },
+    {
+      "id": "substituicao-obsoleta",
+      "nome": "Substituição de Incumbente Obsoleto (Content Decay)",
+      "papel_portfolio": "Evergreen Capture (Search -> Suggested)",
+      "motor_psicologico": "Utilidade Prática + Alívio de Fricção (Covington example_age=0)",
+      "molde": "[Assunto] atualizado em [ano]: o jeito limpo que funciona hoje (sem [erro antigo])",
+      "exemplo": "Remotion no Windows em 2026: instalação limpa + IA (sem os erros da v3)",
+      "escada_visual_minima": "1) Resultado final pronto nos 5s -> 2) Passo a passo resolvendo os erros das threads -> 3) Render rodando"
+    },
+    {
+      "id": "duelo-estresse",
+      "nome": "Duelo Sob Estresse (A vs B vs C)",
+      "papel_portfolio": "Bridge / Search Híbrido",
+      "motor_psicologico": "Tensão Competitiva + Decisão Prática",
+      "molde": "Coloquei [A] contra [B] na mesma tarefa real — só um sobreviveu",
+      "exemplo": "Claude Code vs Cursor vs Antigravity: construindo o mesmo app do zero",
+      "escada_visual_minima": "1) Critérios claros -> 2) Testes lado a lado mostrando onde cada um trava -> 3) Placar final com perdedor nomeado"
+    },
+    {
+      "id": "troca-radical",
+      "nome": "Eu Troquei o Padrão por X (Migração Honesta)",
+      "papel_portfolio": "Tentpole / Bridge",
+      "motor_psicologico": "MAYA (âncora ultra-familiar + alternativa atípica)",
+      "molde": "Por que eu larguei [ferramenta tradicional] para usar [assunto] (e quando não vale)",
+      "exemplo": "Por que eu troquei o editor tradicional por vídeos em código no Remotion",
+      "escada_visual_minima": "1) Gargalo real da ferramenta antiga -> 2) Fluxo novo funcionando -> 3) Limites honestos onde a antiga ainda vence"
+    },
+    {
+      "id": "arquitetura-invisivel",
+      "nome": "A Arquitetura Invisível (Bastidor de Sistema)",
+      "papel_portfolio": "Bridge / Co-Watch",
+      "motor_psicologico": "Moeda Social + Curiosidade de Bastidor",
+      "molde": "O sistema de [N arquivos/camadas] por trás de [resultado impressionante]",
+      "exemplo": "O harness de 3 arquivos que impede seu agente de IA de alucinar no código",
+      "escada_visual_minima": "1) Resultado pronto -> 2) Diagrama animado camada por camada -> 3) Sistema rodando ao vivo"
+    },
+    {
+      "id": "antes-depois-metrica",
+      "nome": "Antes e Depois com Métrica Única",
+      "papel_portfolio": "Híbrido (Browse + Search)",
+      "motor_psicologico": "Precision Effect (Janiszewski & Uy 2008) + Transformação Visível",
+      "molde": "Como reduzi [dor] de [X] para [Y] mudando [1 mecanismo]",
+      "exemplo": "Como cortei o tempo de edição de 6 horas para 20 minutos usando agentes",
+      "escada_visual_minima": "1) Cronômetro/estado 'antes' -> 2) Mecanismo sendo aplicado -> 3) Comparativo 'depois' verificável"
+    },
+    {
+      "id": "alerta-urgente",
+      "nome": "Alerta de Mudança / Risco Real",
+      "papel_portfolio": "Bridge / Onda Recente",
+      "motor_psicologico": "Alta Ativação — Ansiedade Útil + Proteção",
+      "molde": "Antes de [ação comum no assunto], cheque [risco/mudança real]",
+      "exemplo": "Antes de rodar agentes autônomos no seu PC, trave essas 3 permissões",
+      "escada_visual_minima": "1) Demonstração segura do risco -> 2) Onde a brecha mora -> 3) Trava aplicada passo a passo"
+    },
+    {
+      "id": "autopsia-de-campo",
+      "nome": "Autópsia de N Casos Reais",
+      "papel_portfolio": "Tentpole / Investigação",
+      "motor_psicologico": "Autoridade Empírica + Padrão Oculto",
+      "molde": "Analisei [N] [casos reais] de [assunto] — todos que vencem têm isso em comum",
+      "exemplo": "Analisei 50 canais pequenos que furaram a bolha de IA — o padrão escondido",
+      "escada_visual_minima": "1) Base de dados real na tela -> 2) Padrão visual emergindo -> 3) Checklist aplicável"
+    },
+    {
+      "id": "combo-inesperado",
+      "nome": "Combo Inesperado (A + B = Superpoder)",
+      "papel_portfolio": "Híbrido (MAYA puro)",
+      "motor_psicologico": "Combinação Atípica (Uzzi et al. 2013)",
+      "molde": "Juntei [ferramenta familiar A] com [ferramenta B] e criei [resultado novo]",
+      "exemplo": "Remotion + Claude Code + YouTube Research: o estúdio de vídeo em código",
+      "escada_visual_minima": "1) Peças separadas -> 2) Conexão ao vivo -> 3) Pipeline rodando de ponta a ponta"
+    },
+    {
+      "id": "thread-abandonada",
+      "nome": "A Pergunta Que Ninguém Respondeu (Pain-to-Promise)",
+      "papel_portfolio": "Bridge / Evergreen",
+      "motor_psicologico": "Empatia Direta + Resolução de Fricção (Poché 2017)",
+      "molde": "Todo mundo pergunta [dor quente das threads] — aqui está a solução real",
+      "exemplo": "Como rodar seu fluxo de agentes 100% local no Windows sem pagar VPS",
+      "escada_visual_minima": "1) Prints/resumo das dores reais -> 2) Por que o jeito padrão falha -> 3) Solução funcionando local"
+    }
+  ]
+}

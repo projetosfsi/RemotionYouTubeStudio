@@ -69,7 +69,7 @@ ln -s ../.agents/skills .claude/skills
 ```bash
 npm run status
 ```
-Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **3 Guias Mestres (Thumbnails, Roteiros e Títulos/Embalagem)** aparecerem como `ok`, o estúdio está pronto.
+Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **4 Guias Mestres (Discovery, Thumbnails, Roteiros e Títulos/Embalagem)** aparecerem como `ok`, o estúdio está pronto.
 
 > **Nota sobre o projeto de exemplo:** o canal `ia-creative-lab` e o vídeo `remotion-instalacao` já vêm versionados apenas como referência da pipeline editorial (sem áudios ou fotos pessoais no Git). Para testar `npm run dev` ou renderizar suas próprias capas/vídeos, crie seu próprio canal em `channels/<seu-canal>.md` e seu novo vídeo com o assistente!
 
@@ -81,7 +81,7 @@ Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **3 Guias Me
 
 | Estágio | Etapa | Skill / Guia | Saída em `videos/<slug>/` |
 | :---: | :--- | :--- | :--- |
-| **0** | **Ideia / tema** (ou análise de canal existente) | `yt-research` | `00-ideia.md` |
+| **0** | **Discovery / Ideação** (outliers recentes, *Small-Channel Breakout* VTS, *Content Decay*, arbitragem EN→BR, threads/respostas, `Subject × 3 Containers`, 6 Kill Gates e Scorecard ≥ 75/100) | `yt-discover` + `guia-mestre-discovery.md` | `videos/_discovery/` + `00-ideia.md` |
 | **1** | **Pesquisa no YouTube** (autocomplete pt-BR, busca, concorrentes, outliers `≥ 3x` e dúvidas dos comentários) | `yt-research` | `01-pesquisa.json`, `01-pesquisa.md` |
 | **2** | **Fatos e fontes** (verificação de afirmações técnicas em documentação oficial/repos com link e data) | `yt-facts` | `02-fatos.md` |
 | **3** | **Embalagem** (5 títulos validados no `titlescore.py` pt-BR + não-duplicação com capa, 3 conceitos ortogonais de capa, 5 hooks no `hookscore.py` e Scorecard ≥ 8/10 — **antes do roteiro**) | `yt-publish` + `guia-mestre-titulos-embalagem.md` + `yt-thumbnail` | `03-embalagem.md` |
@@ -101,7 +101,8 @@ Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **3 Guias Me
 | :--- | :--- |
 | `npm run status` | Diagnóstico completo: canais, vídeos por estágio, fotos indexadas, Remotion, FFmpeg e ferramentas locais |
 | `npm run dev` | Abre o Remotion Studio no navegador para pré-visualizar composições e capas |
-| `npm run yt -- report "<tema>" --queries "q1\|q2" --out videos/<slug>/01-pesquisa.json` | Coleta pesquisa real do YouTube em SQLite local (com cache e sanitização) |
+| `npm run yt -- discover --topic "<tema>" --topic-en "<en>" --out videos/_discovery/radar.json` | Estágio 0: coleta outliers, VTS de canais pequenos, obsolescência viva, arbitragem EN→BR e threads/respostas |
+| `npm run yt -- report "<tema>" --queries "q1\|q2" --out videos/<slug>/01-pesquisa.json` | Coleta pesquisa real do YouTube em SQLite local (com cache, threads/respostas e sanitização) |
 | `py -3.12 .agents/skills/yt-script/hookscore.py --hook "<frase>"` | Avalia a força de hooks de abertura em pt-BR (5 critérios + 24 fórmulas + alertas) |
 | `py -3.12 .agents/skills/yt-publish/titlescore.py --titulo "<título>" --capa "<capa>"` | Avalia títulos em pt-BR (truncamento mobile 50c, fluência, psicologia e não-duplicação com capa) |
 | `node research/thumb-refs.mjs <slug>` | Baixa capas dos vídeos mais vistos + outliers da pesquisa e gera folhas de contato para análise visual |
@@ -133,7 +134,7 @@ Cada vídeo usa o **mesmo `<slug>`** (ex.: `meu-video-novo`) em `videos/`, `src/
 .
 ├── AGENTS.md                        # Regras centrais do estúdio para qualquer agente
 ├── CLAUDE.md                        # Entrypoint para Claude Code (aponta para AGENTS.md)
-├── .agents/skills/                  # Skills do projeto (start, yt-*, remotion-* + 3 Guias Mestres)
+├── .agents/skills/                  # Skills do projeto (start, yt-*, remotion-* + 4 Guias Mestres)
 ├── .claude/commands/start.md        # Comando /start imediato para Claude Code no Windows
 ├── channels/                        # Perfis dos canais/criadores (copie _template.md)
 ├── docs/                            # Boas práticas do YouTube e registro de assets (assets.md)
@@ -142,6 +143,7 @@ Cada vídeo usa o **mesmo `<slug>`** (ex.: `meu-video-novo`) em `videos/`, `src/
 │   ├── thumb-refs.mjs               # Baixador de capas concorrentes + folhas de contato
 │   └── legendas/<videoId>/          # Transcrições de vídeos de estudo
 ├── scripts/                         # status.mjs, thumbs.mjs, matte.py, fotos.py
+├── videos/_discovery/               # Relatórios de radar/ideação do Estágio 0 (yt-discover)
 ├── videos/<slug>/                   # Dossiê editorial (00-ideia … 07-pos, 06-capas/, shorts/, edicao/)
 ├── src/
 │   ├── templates/                   # Templates reutilizáveis (ex.: Windows 11)
