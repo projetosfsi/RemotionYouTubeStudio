@@ -10,7 +10,7 @@ export type ThumbProps = {
   destaque?: string;
   selo?: string;
   cor: "azul" | "amarelo" | "rosa";
-  /** PNG com transparência em public/ (ex.: "thumbs/autor.png"), opcional */
+  /** PNG com transparência em public/ (ex.: "thumbnails/recortes/<pessoa>/<foto>.png"), opcional */
   foto?: string | null;
   /** altura da foto recortada em px (padrão 900) */
   fotoAltura?: number;

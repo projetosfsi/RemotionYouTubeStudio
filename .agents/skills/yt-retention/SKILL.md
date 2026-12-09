@@ -12,8 +12,8 @@ description: >-
 The retention graph is the only honest feedback YouTube gives you. Almost nobody exports it.
 
 ```bash
-python3 retention.py retention.csv --duration 600
-python3 retention.py retention.csv --transcript transcript.srt
+py -3.12 .agents/skills/yt-retention/retention.py retention.csv --duration 600
+py -3.12 .agents/skills/yt-retention/retention.py retention.csv --transcript transcript.srt
 ```
 
 Getting the file: Studio -> a video -> Analytics -> Engagement -> the audience-retention chart ->
@@ -33,7 +33,8 @@ the download icon -> "Audience retention".
 
 Name the single biggest leak and one change for it. Not a list of five. Then, only if asked, the
 rest. And if the hook leak is healthy and the slide is flat, say the video is fine and the problem
-is packaging - send them to `/yt-package`.
+is packaging - send them to `yt-publish` (and `yt-thumbnail`). Save post-publication notes to
+`videos/<slug>/07-pos.md` and update `## Aprendizados` in `channels/<slug>.md`.
 
 ## The gate
 

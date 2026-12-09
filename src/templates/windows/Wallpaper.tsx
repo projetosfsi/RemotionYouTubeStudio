@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 
 /** Default wallpaper: blue "bloom" in the spirit of Windows 11 (original SVG, no assets).
- *  Pass `src` (e.g. staticFile("wallpaper.jpg")) to use a real image instead. */
+ *  Pass `src` (e.g. staticFile("brand/wallpaper-dark.jpg")) to use a real image instead. */
 export const Wallpaper: React.FC<{ src?: string; dark?: boolean }> = ({ src, dark }) => {
   if (src) {
     return (

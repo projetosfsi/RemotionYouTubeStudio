@@ -301,7 +301,7 @@ def main(argv: list[str]) -> int:
             arquivos.append(arg)
         i += 1
 
-    if titulo_direto:
+    if titulo_direto is not None:
         linhas = [titulo_direto]
     elif arquivos:
         with open(arquivos[0], encoding="utf-8") as fh:

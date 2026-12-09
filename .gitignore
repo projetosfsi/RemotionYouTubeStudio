@@ -44,6 +44,8 @@ videos/*/06-capas/refs/*.webp
 # Pesquisa de YouTube / ambientes Python locais / bancos SQLite
 .venv-tools/
 .venv-matte/
+__pycache__/
+*.pyc
 research/*.db
 research/*.db-wal
 research/*.db-shm

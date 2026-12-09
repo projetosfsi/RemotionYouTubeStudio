@@ -9,12 +9,12 @@ Vídeos feitos em código com Remotion 4 (React) + áudio narrado pelo dono do c
 2. **Pipeline de conteúdo** — da ideia até a publicação, com pesquisa real no YouTube (`research/`) e uma pasta por vídeo em `videos/<slug>/`.
 
 ## Início de sessão — onboarding (faça isto na PRIMEIRA resposta de uma sessão nova)
-1. Rode `npm run status`: mostra canais conhecidos, vídeos e em que estágio cada um parou, fotos indexadas, **Node.js, Python 3.12, FFmpeg, Remotion (`node_modules`), ferramentas locais, link `.claude/skills` e o Guia Mestre**.
-   - **Se `npm run status` falhar (ex.: sem Node) OU qualquer dependência aparecer como ausente (`Remotion`, `Python 3.12`, `FFmpeg`, `.venv-tools`, `.venv-matte`, `.claude/skills`) OU o usuário digitar `/start` / "configurar ambiente":** siga imediatamente a skill **`start`** (`.agents/skills/start/SKILL.md`). Apresente o diagnóstico em linguagem simples (sem jargão técnico), instrua como instalar pré-requisitos do Windows caso falte algum, e **ofereça configurar automaticamente as dependências locais da pasta mediante um "sim" do usuário** — nunca instale nada sem autorização.
+1. Rode `npm run status` *(ou `node --disable-warning=ExperimentalWarning scripts/status.mjs` se `npm` falhar por política do PowerShell)*: mostra canais conhecidos, vídeos e em que estágio cada um parou, fotos indexadas, **Node.js (>= 22.13), Python 3.12, FFmpeg, Remotion (`node_modules`), ferramentas locais, link `.claude/skills` e os 3 Guias Mestres**.
+   - **Se o comando falhar (ex.: sem Node) OU qualquer dependência obrigatória aparecer como ausente (`Node < 22.13`, `Remotion`, `Python 3.12`, `FFmpeg`, `.venv-tools`, `.venv-matte` — ou `.claude/skills` se estiver usando Claude Code) OU o usuário digitar `/start` / "configurar ambiente":** siga imediatamente a skill **`start`** (`.agents/skills/start/SKILL.md`). Apresente o diagnóstico em linguagem simples (sem jargão técnico), instrua como instalar pré-requisitos do Windows caso falte algum, e **ofereça configurar automaticamente as dependências locais da pasta mediante um "sim" do usuário** — nunca instale nada sem autorização.
 2. Se o ambiente estiver 100% ok e o usuário só cumprimentou ("olá") ou perguntou "o que você faz / como funciona", explique em poucas linhas: este repositório produz vídeos com Remotion **e** conduz a pipeline de conteúdo (pesquisa no YouTube → fatos → embalagem → roteiro → vídeo → capas → publicação), cite as skills `start`, `yt-research`, `yt-facts`, `yt-publish`, `yt-script`, `yt-thumbnail` e pergunte **qual canal** e **qual ideia/vídeo**.
 3. **Canal ativo (muda por sessão):** o usuário diz qual canal em cada conversa. Se ele disser um canal, leia `channels/<slug>.md` (persona, público, tom, links). Se for um canal novo, crie o perfil a partir de `channels/_template.md` perguntando o que faltar (nome, @handle, persona, público, tom, links fixos). Se ele não disser, mostre a lista do `npm run status` e pergunte qual usar (ou se é um canal novo). Se perguntarem "quais canais você conhece?", responda com essa lista. Trocar de canal no meio da sessão é permitido: releia o perfil do novo.
 4. Cada vídeo registra seu canal em `videos/<slug>/00-ideia.md` (`canal: <slug>`). Ao retomar um vídeo existente, leia o `00-ideia.md` e os arquivos dos estágios já feitos antes de continuar.
-5. Nunca invente dados do canal: perfil com `status: rascunho` foi inferido — confirme com o usuário antes de confiar nele.
+5. Nunca invente dados do canal: perfil com `status: rascunho` ou `status: parcial` foi inferido — confirme com o usuário antes de confiar nele.
 6. Para dúvidas sobre ferramentas ausentes, veja a seção "Ferramentas locais". Não instale nada sem autorização do usuário.
 
 ## Pipeline por estágios (um arquivo por estágio, em `videos/<slug>/`)
@@ -61,12 +61,12 @@ Regra do `<slug>` único: cada vídeo usa o **mesmo `<slug>`** (kebab-case sem a
 | **Legendas/transcrições de vídeos de estudo** | `research/legendas/<videoId>/` | Sim (texto leve) |
 
 - **Regra ao receber ou orientar arquivos do usuário:** sempre que o usuário perguntar onde colocar um arquivo (áudio, vídeo, gravação de tela, B-roll, foto, logo) ou onde ver um resultado (capas, vídeo pronto, roteiro), responda com o caminho exato da tabela acima **já preenchido com o `<slug>` ou `<pessoa>` ativo** e **crie a subpasta automaticamente** se ainda não existir. Se o usuário jogou um arquivo solto em `public/` ou na raiz, peça permissão (ou já organize) movendo-o para `public/projetos/<slug>/{audio,midia,capturas}/` (ou `public/thumbnails/fotos/<pessoa>/` se for foto de rosto para capas).
-- **Legado:** pastas antigas já existentes em `src/` (`video-v2/`, `video-longo/` etc.) e `public/` (`captures/`, `wallpaper-*.jpg`) permanecem como estão para não quebrar composições anteriores; **todo projeto novo** segue a tabela acima.
+- **Legado:** pastas antigas já existentes em `src/` (`video-v2/`, `video-longo/` etc.) e `public/captures/` permanecem como estão para não quebrar composições anteriores; **todo projeto novo** segue a tabela acima.
 
 ## Assets da internet (autorizado pelo dono — vale para qualquer sessão)
 Você **pode e deve** buscar na internet o que precisar para vídeos, capas e templates: logotipos, SVGs, ícones, imagens, fontes. Regras:
 - Prefira fontes **oficiais** (kit de marca / repositório oficial) e Wikimedia Commons; use marca para identificar o assunto, sem sugerir endosso.
-- **Registre cada asset novo** em `docs/assets.md` (arquivo, fonte, licença/termos se conhecidos, data) e salve em `public/` (`icons/`, `captures/`, `thumbnails/`…).
+- **Registre cada asset novo** em `docs/assets.md` (arquivo, fonte, licença/termos se conhecidos, data) e salve em `public/logos/`, `public/icons/`, `public/brand/` (se compartilhado pela equipe) ou `public/projetos/<slug>/capturas/` (se específico de um vídeo).
 - Baixe só imagem, SVG e fonte. **Nunca baixe nem execute binários, instaladores ou scripts.** Confira que SVG não tem `<script>`. Baixados de fonte não confiável ficam em pasta própria, nunca na raiz.
 - Isso **não** autoriza instalar software ou ferramentas no computador: isso continua precisando de autorização expressa.
 
@@ -83,13 +83,13 @@ As pastas `node_modules/`, `.venv-tools/`, `.venv-matte/` e o link `.claude/skil
 1. `npm install` (instala o Remotion e todas as dependências Node).
 2. `py -3.12 -m venv .venv-tools` + `.venv-tools\Scripts\pip install yt-dlp` (coletor do YouTube).
 3. `py -3.12 -m venv .venv-matte` + `.venv-matte\Scripts\pip install "rembg[cpu,cli]"` (rotoscopia de fotos com BiRefNet; o modelo ~1 GB baixa na primeira execução em `~/.rembg`).
-4. *(Se usar Claude Code no Windows)* `New-Item -ItemType Junction -Path .claude\skills -Target .agents\skills` (ou `ln -s ../.agents/skills .claude/skills` no macOS/Linux).
+4. *(Se usar Claude Code no Windows)* `New-Item -ItemType Directory -Force .claude | Out-Null; if (-not (Test-Path .claude\skills)) { New-Item -ItemType Junction -Path .claude\skills -Target .agents\skills }` (ou `mkdir -p .claude && ln -s ../.agents/skills .claude/skills` no macOS/Linux).
 5. Confira tudo com `npm run status`. Peça autorização ao usuário antes de instalar qualquer pacote/ferramenta.
 
 ## Ferramentas locais
 - **Coletor do YouTube:** `npm run yt -- <comando>` (= `node research/yt-research.mjs`). Comandos: `suggest`, `serp`, `channel`, `video`, `report`, `stats`. Banco SQLite em `research/youtube.db` (cache: autocomplete 7d, busca 3d, canal 2d, vídeo 30d, comentários 14d; `--refresh` ignora o cache). Sem chave de API.
 - **yt-dlp:** instalado em `.venv-tools/` (ambiente isolado). Atualize com `.venv-tools\Scripts\pip install -U yt-dlp` se o YouTube quebrar a coleta. Nunca use cookies da conta principal.
-- **Python:** `python3` está quebrado neste Windows (atalho do pyenv). Use `py -3.12`.
+- **Python:** `python3` no Windows costuma apontar para um atalho quebrado (Microsoft Store / `pyenv`). Use `py -3.12`.
 - **SQLite:** `node:sqlite` (Node 22.14, sem build nativo). Rode com `--disable-warning=ExperimentalWarning`.
 - **Avaliador de hooks (pt-BR):** `py -3.12 .agents/skills/yt-script/hookscore.py --hook "..."` (usa as 24 fórmulas em pt-BR de `.agents/skills/yt-script/hooks.json`).
 - **Avaliador de títulos e sinergia Título↔Capa (pt-BR):** `py -3.12 .agents/skills/yt-publish/titlescore.py --titulo "..." --capa "..."` (usa as 20 fórmulas em pt-BR de `.agents/skills/yt-publish/titulos.json`).

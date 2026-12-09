@@ -20,7 +20,7 @@ O assistente integrado (`.agents/skills/start/SKILL.md` + `.claude/commands/star
 
 ## Pré-requisitos (caso queira conferir ou instalar manualmente)
 
-- **Node.js** `^20.19.0`, `^22.13.0` ou `>=24` (recomendado **Node 22+**, que traz `node:sqlite` nativo sem compilação).
+- **Node.js** `^22.13.0` ou `>=24` (obrigatório **Node 22.13+**, exigido pelo `node:sqlite` nativo da pesquisa do YouTube e pelo Remotion).
 - **Python 3.12** (para o coletor `yt-dlp` e remoção de fundo `rembg` em ambientes virtuais isolados).
 - **FFmpeg** disponível no `PATH` (usado na renderização, folhas de contato das capas e utilitários de mídia).
 
@@ -57,7 +57,7 @@ As skills ficam centralizadas em `.agents/skills/`. Para que o Claude Code tamb�
 ```powershell
 # Windows (PowerShell)
 New-Item -ItemType Directory -Force .claude | Out-Null
-New-Item -ItemType Junction -Path .claude\skills -Target .agents\skills
+if (-not (Test-Path .claude\skills)) { New-Item -ItemType Junction -Path .claude\skills -Target .agents\skills }
 ```
 ```bash
 # macOS / Linux
@@ -70,6 +70,8 @@ ln -s ../.agents/skills .claude/skills
 npm run status
 ```
 Se **Remotion**, **FFmpeg**, **yt-dlp**, **rembg**, **skills** e os **3 Guias Mestres (Thumbnails, Roteiros e Títulos/Embalagem)** aparecerem como `ok`, o estúdio está pronto.
+
+> **Nota sobre o projeto de exemplo:** o canal `ia-creative-lab` e o vídeo `remotion-instalacao` já vêm versionados apenas como referência da pipeline editorial (sem áudios ou fotos pessoais no Git). Para testar `npm run dev` ou renderizar suas próprias capas/vídeos, crie seu próprio canal em `channels/<seu-canal>.md` e seu novo vídeo com o assistente!
 
 ---
 
@@ -131,7 +133,7 @@ Cada vídeo usa o **mesmo `<slug>`** (ex.: `meu-video-novo`) em `videos/`, `src/
 .
 ├── AGENTS.md                        # Regras centrais do estúdio para qualquer agente
 ├── CLAUDE.md                        # Entrypoint para Claude Code (aponta para AGENTS.md)
-├── .agents/skills/                  # Skills do projeto (start, yt-*, remotion-* + Guia Mestre)
+├── .agents/skills/                  # Skills do projeto (start, yt-*, remotion-* + 3 Guias Mestres)
 ├── .claude/commands/start.md        # Comando /start imediato para Claude Code no Windows
 ├── channels/                        # Perfis dos canais/criadores (copie _template.md)
 ├── docs/                            # Boas práticas do YouTube e registro de assets (assets.md)

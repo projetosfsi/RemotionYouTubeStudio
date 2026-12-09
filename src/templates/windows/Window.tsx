@@ -23,9 +23,9 @@ export const Window: React.FC<{
   const closed = closeAt === undefined ? 0 : ramp(frame, closeAt, closeAt + 8);
   const k = opened * (1 - closed);
   if (k <= 0.001) return null;
-  const ctl = (c: React.ReactNode, red?: boolean) => (
+  const ctl = (c: React.ReactNode) => (
     <div style={{ width: 46, height: 36, display: "flex", alignItems: "center", justifyContent: "center",
-      color: p.text, background: red && false ? "#c42b1c" : "transparent" }}>{c}</div>
+      color: p.text, background: "transparent" }}>{c}</div>
   );
   return (
     <div style={{
@@ -43,7 +43,7 @@ export const Window: React.FC<{
         <div style={{ display: "flex" }}>
           {ctl(<span style={{ fontSize: 14 }}>—</span>)}
           {ctl(<span style={{ fontSize: 12 }}>☐</span>)}
-          {ctl(<span style={{ fontSize: 15 }}>✕</span>, true)}
+          {ctl(<span style={{ fontSize: 15 }}>✕</span>)}
         </div>
       </div>}
       <div style={{ flex: 1, position: "relative", minHeight: 0 }}>{children}</div>

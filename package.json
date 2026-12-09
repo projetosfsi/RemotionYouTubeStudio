@@ -5,7 +5,7 @@
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": "^22.13.0 || >=24"
   },
   "private": true,
   "dependencies": {
@@ -41,7 +41,7 @@
     "lint": "eslint src && tsc",
     "yt": "node --disable-warning=ExperimentalWarning research/yt-research.mjs",
     "thumbs": "node scripts/thumbs.mjs",
-    "status": "node scripts/status.mjs",
+    "status": "node --disable-warning=ExperimentalWarning scripts/status.mjs",
     "matte": ".venv-matte\\Scripts\\python.exe scripts/matte.py",
     "fotos": ".venv-matte\\Scripts\\python.exe scripts/fotos.py"
   },

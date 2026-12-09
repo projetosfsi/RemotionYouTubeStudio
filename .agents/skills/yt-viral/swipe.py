@@ -13,18 +13,26 @@ Tuesday; a 400k video on a channel whose median is 30k is the thing worth studyi
 is scored as a MULTIPLE OF ITS OWN CHANNEL'S MEDIAN, which needs at least four videos per channel
 to mean anything - the tool says so rather than quietly ranking on noise.
 
-The formula comes from skills/yt-script/hooks.json, matched against the TITLE. It is a judgement
+The formula comes from .agents/skills/yt-script/hooks.json, matched against the TITLE. It is a judgement
 about the words on screen, not a claim about why the video worked.
 """
-import json, os, re, statistics, sys
+import json, os, re, statistics, sys, unicodedata
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FORMULAS = json.load(open(os.path.join(HERE, "..", "yt-script", "hooks.json")))["hooks"]
+with open(os.path.join(HERE, "..", "yt-script", "hooks.json"), encoding="utf-8") as _fh:
+    FORMULAS = json.load(_fh)["hooks"]
+
+def _norm(text):
+    return "".join(ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch)).lower()
 
 def classify(title):
+    tn = _norm(title)
     scored = []
     for f in FORMULAS:
-        n = sum(1 for p in f["match"] if re.search(p, title, re.I))
+        n = sum(1 for p in f["match"] if re.search(p, tn, re.I))
         if n: scored.append((n, f["name"]))
     scored.sort(reverse=True)
     return scored[0][1] if scored else "Unclassified"
@@ -35,7 +43,8 @@ def main():
     lo = float(a[a.index("--min") + 1]) if "--min" in a else 1.5
     files = [x for x in a if not x.startswith("--") and not re.match(r"^[\d.]+$", x)]
     if not files or not os.path.exists(files[0]): print(__doc__); sys.exit(1)
-    rows = json.load(open(files[0]))
+    with open(files[0], encoding="utf-8") as _rf:
+        rows = json.load(_rf)
     if isinstance(rows, dict): rows = rows.get("videos", [])
     by = {}
     for r in rows: by.setdefault(r.get("channel", "?"), []).append(r)

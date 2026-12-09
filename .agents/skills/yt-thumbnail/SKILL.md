@@ -39,7 +39,7 @@ Capa nunca nasce de tela em branco nem só de regra geral.
 ---
 
 ## Etapa 1 — Briefing Psicológico & 3 Conceitos Ortogonais
-Leia `channels/<slug>.md` (tom, paleta modular 20% fixa / 80% variável, `% TV` no Analytics) e `03-embalagem.md` (título e promessa). Antes de editar `variants.json`, defina para cada variante:
+Leia `channels/<slug>.md` (tom, paleta modular 20% fixa / 80% variável, `% TV` no Analytics), `03-embalagem.md` (título e promessa) e `04-roteiro.md` (se já existir — para confirmar o contrato exato com os primeiros 5–15 s). Antes de editar `variants.json`, defina para cada variante:
 - **Superfície alvo:** Home/Browse (interromper scroll) vs Busca (validar relevância/prova) vs Sugeridos.
 - **Pergunta na cabeça do espectador** (lacuna de curiosidade) + **Emoção-alvo** (alta ativação, calibrada ao nicho).
 - **Arquétipo visual** (ver os 10 arquétipos em `guia-mestre-thumbnails.md`, Parte 4.3).

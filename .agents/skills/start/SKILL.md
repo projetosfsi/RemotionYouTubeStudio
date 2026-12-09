@@ -17,7 +17,7 @@ Esta skill existe para que **qualquer pessoa da equipe (mesmo sem nenhuma experi
 - **Nunca instale nada sem autorização explícita.** Primeiro faça o diagnóstico (somente leitura), mostre o checklist visual claro e peça um **"sim"** antes de rodar qualquer instalação.
 - **Programas do Windows (Node.js, Python 3.12, FFmpeg):** você **não** instala programas globais do sistema escondido. Se algum faltar, explique de forma mastigada como a pessoa mesma instala (link oficial e/ou comando `winget` opcional caso ela queira autorizar).
 - **Dependências locais desta pasta (`npm install`, `.venv-tools`, `.venv-matte`, link `.claude\skills`):** estas você **pode e deve** configurar automaticamente assim que o usuário disser **"sim"**.
-- **Foco em Windows (PowerShell):** lembre-se de que `python3` no Windows costuma abrir um atalho quebrado da Microsoft Store — teste sempre `py -3.12` (e, se não achar, `py --list` ou `python --version`).
+- **Foco em Windows (PowerShell):** lembre-se de que `python3` no Windows costuma apontar para um atalho quebrado (Microsoft Store ou `pyenv`) — teste sempre `py -3.12` (e, se não achar, `py --list` ou `python --version`). Se `npm` falhar por política do PowerShell (`ExecutionPolicy`), use `node scripts/status.mjs` e `cmd /c npm ...`.
 
 ---
 
@@ -27,16 +27,16 @@ Execute uma checagem rápida **sem modificar nada**:
 1. Verifique os pré-requisitos globais do Windows:
    ```powershell
    node -v
-   npm -v
+   cmd /c npm -v
    py -3.12 --version
    ffmpeg -version
    ```
-   *(Se `py -3.12` falhar, rode `py --list` e `python --version` para descobrir se existe outro Python instalado. Se `node -v` funcionar, confira se é `>= 20.19` — ideal `v22+`.)*
-2. Se **Node.js** estiver instalado, rode:
+   *(Se `py -3.12` falhar, rode `py --list` e `python --version` para descobrir qual comando Python existe e anote-o para usar no Passo 3. Se `node -v` funcionar, confira se é **`>= 22.13`** — exigido pelo `node:sqlite` nativo da pesquisa do YouTube e pelo Remotion.)*
+2. Se **Node.js** estiver instalado, rode (sem depender de `npm.ps1`):
    ```powershell
-   npm run status
+   node --disable-warning=ExperimentalWarning scripts/status.mjs
    ```
-   Isso já mostra o estado completo de **Remotion (`node_modules`)**, **FFmpeg**, **Python 3.12**, **`yt-dlp` (`.venv-tools`)**, **`rembg` (`.venv-matte`)**, **skills**, **link `.claude\skills`**, **Guia Mestre de Thumbnails**, canais e fotos.
+   Isso já mostra o estado completo de **Remotion (`node_modules`)**, **FFmpeg**, **Python 3.12**, **`yt-dlp` (`.venv-tools`)**, **`rembg` (`.venv-matte`)**, **skills**, **link `.claude\skills`**, os **3 Guias Mestres (Thumbnails, Roteiros e Títulos/Embalagem)**, canais e fotos.
 
 ---
 
@@ -51,19 +51,20 @@ Apresente um resumo limpo com status visuais:
 ### Cenário A — Falta algum pré-requisito do Windows (`Node.js`, `Python 3.12` ou `FFmpeg`)
 Explique de forma bem direta o que está faltando e **como instalar sem complicação**:
 
-- **Se faltar Node.js** *(motor que roda o Remotion e os scripts do estúdio)*:
-  - Baixe a versão **LTS (v22)** em `https://nodejs.org`, dê duplo clique e avance clicando em *Next* até concluir.
+- **Se faltar Node.js** *(motor que roda o Remotion e os scripts do estúdio — precisa ser v22.13+)*:
+  - Baixe a versão **LTS (v22 ou v24)** em `https://nodejs.org`, dê duplo clique e avance clicando em *Next* até concluir.
   - *(Alternativa rápida via terminal, se o usuário autorizar: `winget install OpenJS.NodeJS.LTS`)*
-- **Se faltar Python 3.12** *(usado pela pesquisa do YouTube e pela remoção de fundo de fotos)*:
+- **Se faltar Python 3.12** *(usado pela pesquisa do YouTube, avaliadores de hook/título e remoção de fundo de fotos)*:
   - Baixe o **Python 3.12** em `https://www.python.org/downloads/release/python-31210/` (instalador *Windows installer 64-bit*). Na primeira tela, **marque a caixinha "Add python.exe to PATH"** e clique em *Install Now*.
-  - *(Se já houver outro Python 3.10–3.12 funcional, você pode tentar usar o que já existe — avise que Python 3.12 é o testado, pois `rembg` pode não ter pacote pronto em versões muito novas como 3.13/3.14).*
-- **Se faltar FFmpeg** *(usado para montar vídeos e folhas de contato das capas)*:
-  - Opção mais fácil no Windows: rodar `winget install Gyan.FFmpeg` no PowerShell (ou baixar em `https://www.gyan.dev/ffmpeg/builds/`).
+  - *(Se já houver outro Python 3.10–3.12 funcional, você pode tentar usar esse comando detectado no Passo 1 — avise que Python 3.12 é o testado, pois `rembg` pode não ter pacote pronto em versões muito novas como 3.13/3.14).*
+- **Se faltar FFmpeg** *(usado para montar vídeos, renderizar capas `npm run thumbs` e folhas de contato)*:
+  - **Jeito recomendado no Windows (1 comando, já configura o PATH sozinho):** abra o PowerShell e rode `winget install Gyan.FFmpeg` *(ou peça ao usuário se pode rodar com autorização)*.
+  - *(Evite mandar leigos baixarem arquivo `.7z` manualmente sem explicar como adicionar a pasta `bin\` ao `PATH` do Windows.)*
 
 Finalize dizendo:
-> *"Assim que terminar de instalar, **feche e abra novamente o VS Code / terminal** (para o Windows reconhecer o programa novo) e me mande **'pronto'** que eu continuo a configuração automática daqui!"*
+> *"Assim que terminar de instalar, **feche e abra novamente o aplicativo inteiro** (Antigravity, Claude Code ou VS Code — não só a aba do terminal, para o Windows recarregar o `PATH`) e me mande **'pronto'** que eu continuo a configuração automática daqui!"*
 
-*(Nota: se apenas o FFmpeg ou Python faltar, mas Node já estiver ok, você pode oferecer configurar o Remotion agora mesmo enquanto a pessoa instala o restante — deixe claro o que já funciona sem cada ferramenta: sem Python só ficam indisponíveis a pesquisa automática `yt-dlp` e o recorte automático `rembg`; o Remotion já funciona só com Node.)*
+*(Nota: se apenas o FFmpeg ou Python faltar, mas Node 22.13+ já estiver ok, você pode oferecer configurar o Remotion agora mesmo enquanto a pessoa instala o restante — deixe claro o que depende de cada ferramenta: sem Python ficam indisponíveis a pesquisa automática `yt-dlp`, o recorte automático `rembg` e os avaliadores `hookscore.py`/`titlescore.py`; sem FFmpeg ficam indisponíveis o render de capas `npm run thumbs` e as folhas de contato `thumb-refs.mjs`.)*
 
 ### Cenário B — Pré-requisitos do Windows ok, mas faltam dependências locais da pasta
 Liste apenas o que falta, explicando em 1 linha simples para que serve:
@@ -84,7 +85,7 @@ Execute apenas os itens que faltam, **um de cada vez**, informando o andamento e
    ```powershell
    npm install
    ```
-2. **Coletor do YouTube (se `.venv-tools` ausente e Python disponível):**
+2. **Coletor do YouTube (se `.venv-tools` ausente e Python disponível):** *(use `py -3.12` ou o comando Python 3.10–3.12 detectado no Passo 1)*
    ```powershell
    py -3.12 -m venv .venv-tools
    .\.venv-tools\Scripts\pip install yt-dlp
@@ -95,10 +96,10 @@ Execute apenas os itens que faltam, **um de cada vez**, informando o andamento e
    .\.venv-matte\Scripts\pip install "rembg[cpu,cli]"
    ```
    *(Avise o usuário que este passo pode levar de 1 a 3 minutos e que na primeira vez que recortar uma foto será baixado um modelo de IA de ~1 GB automaticamente.)*
-4. **Link do Claude Code (se `.claude\skills` ausente):**
+4. **Link do Claude Code (se `.claude\skills` ausente — criado por padrão para compatibilidade com Claude Code; opcional se usar só Antigravity):**
    ```powershell
    New-Item -ItemType Directory -Force .claude | Out-Null
-   New-Item -ItemType Junction -Path .claude\skills -Target .agents\skills
+   if (-not (Test-Path .claude\skills)) { New-Item -ItemType Junction -Path .claude\skills -Target .agents\skills }
    ```
 
 ### Se algum passo falhar no Windows (traduza o erro para humano)
@@ -109,10 +110,10 @@ Execute apenas os itens que faltam, **um de cada vez**, informando o andamento e
 ---
 
 ## Passo 4 — Validação final e primeiro passo criativo
-1. Rode `npm run status` novamente e confirme que todas as dependências aparecem como **`ok`**.
+1. Rode `npm run status` (ou `node --disable-warning=ExperimentalWarning scripts/status.mjs`) novamente e confirme que todas as dependências obrigatórias aparecem como **`ok`** *(lembrando que `.claude\skills` só é necessário se a pessoa usar Claude Code)*.
 2. Comemore brevemente em 2 linhas e explique em 3 pontos simples onde colocar os arquivos (sem bagunçar `public/`):
    - **Fotos para capas:** coloque em `public/thumbnails/fotos/<seu-nome>/` e me avise para indexar e recortar o fundo.
    - **Áudios, gravações e imagens de um vídeo:** vão sempre em `public/projetos/<slug-do-video>/` (`audio/`, `midia/`, `capturas/`).
    - **Roteiros e textos** ficam em `videos/<slug-do-video>/`; **vídeos e capas prontos** saem em `out/videos/<slug-do-video>/` e `out/thumbs/<slug-do-video>/`.
-3. Mostre os canais existentes (ou ofereça criar o canal dela agora a partir de `channels/_template.md`).
+3. Mostre os canais existentes (avisando que `ia-creative-lab` e `remotion-instalacao` são projetos de exemplo do criador original sem áudios/fotos pessoais no Git — então o ideal é criar o canal e o vídeo da própria pessoa a partir de `channels/_template.md`).
 4. Pergunte: **"Tudo pronto! Qual canal vamos usar e qual ideia de vídeo você quer começar?"**

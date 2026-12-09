@@ -77,7 +77,7 @@ try {
 
 const nodeVer = process.version;
 const [maj, min] = nodeVer.replace(/^v/, "").split(".").map(Number);
-const nodeOk = maj > 20 || (maj === 20 && min >= 19);
+const nodeOk = maj > 22 || (maj === 22 && min >= 13);
 const py312 = cmdOut("py", ["-3.12", "--version"]) || cmdOut("python3.12", ["--version"]);
 const pyAny = !py312 ? cmdOut("python", ["--version"]) : null;
 const ffmpegOk = !!cmdOut("ffmpeg", ["-version"]);
@@ -88,7 +88,7 @@ const rembgOk = has(".venv-matte/Scripts/rembg.exe") || has(".venv-matte/bin/rem
 const claudeLinkOk = has(".claude/skills/yt-thumbnail/SKILL.md");
 
 console.log("\nDEPENDÊNCIAS E FERRAMENTAS");
-console.log(`  Node.js: ${nodeOk ? `ok (${nodeVer})` : `DESATUALIZADO (${nodeVer} — precisa >= 20.19)`} | Python 3.12: ${py312 ? `ok (${py312})` : pyAny ? `outra versão (${pyAny} — recomendado 3.12)` : "NÃO encontrado"} | FFmpeg: ${label(ffmpegOk, "NÃO encontrado no PATH")}`);
+console.log(`  Node.js: ${nodeOk ? `ok (${nodeVer})` : `DESATUALIZADO (${nodeVer} — precisa >= 22.13 para Remotion + SQLite)`} | Python 3.12: ${py312 ? `ok (${py312})` : pyAny ? `outra versão (${pyAny} — recomendado 3.12)` : "NÃO encontrado"} | FFmpeg: ${label(ffmpegOk, "NÃO encontrado no PATH")}`);
 console.log(`  Remotion (node_modules): ${remotionVer ? `ok (v${remotionVer})` : "NÃO instalado — rode: npm install"}`);
 console.log(`  yt-dlp (.venv-tools): ${label(ytdlpOk)} | remoção de fundo (.venv-matte): ${label(rembgOk)} | banco de pesquisa: ${label(has("research/youtube.db"), "será criado na 1ª pesquisa")}`);
 console.log(`  skills (.agents/skills): ${label(has(".agents/skills/yt-thumbnail/SKILL.md"))} | link Claude Code (.claude/skills): ${label(claudeLinkOk, "ausente (rode /start se usar Claude Code)")}`);
