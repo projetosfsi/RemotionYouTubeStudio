@@ -1,0 +1,146 @@
+[
+  {
+    "pos": 1,
+    "folha": 1,
+    "id": "7xTGNNLPyMI",
+    "canal": "Andrej Karpathy",
+    "titulo": "Deep Dive into LLMs like ChatGPT",
+    "views": 11000000,
+    "outlier_x": 9.17
+  },
+  {
+    "pos": 2,
+    "folha": 1,
+    "id": "wjZofJX0v4M",
+    "canal": "3Blue1Brown",
+    "titulo": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+    "views": 11000000,
+    "outlier_x": 4.68
+  },
+  {
+    "pos": 3,
+    "folha": 1,
+    "id": "LPZh9BOjkQs",
+    "canal": "3Blue1Brown",
+    "titulo": "Large Language Models explained briefly",
+    "views": 9000000,
+    "outlier_x": 3.83
+  },
+  {
+    "pos": 4,
+    "folha": 1,
+    "id": "kCc8FmEb1nY",
+    "canal": "Andrej Karpathy",
+    "titulo": "Let's build GPT: from scratch, in code, spelled out.",
+    "views": 8600000,
+    "outlier_x": 7.17
+  },
+  {
+    "pos": 5,
+    "folha": 1,
+    "id": "FdZ8LKiJBhQ",
+    "canal": "Nate Gentile",
+    "titulo": "How does ChatGPT work? The Artificial Intelligence revolution",
+    "views": 6401640,
+    "outlier_x": null
+  },
+  {
+    "pos": 6,
+    "folha": 1,
+    "id": "eMlx5fFNoYc",
+    "canal": "3Blue1Brown",
+    "titulo": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+    "views": 5100000,
+    "outlier_x": 2.17
+  },
+  {
+    "pos": 7,
+    "folha": 1,
+    "id": "zjkBMFhNj_g",
+    "canal": "Andrej Karpathy",
+    "titulo": "[1hr Talk] Intro to Large Language Models",
+    "views": 4500000,
+    "outlier_x": 3.75
+  },
+  {
+    "pos": 8,
+    "folha": 1,
+    "id": "qYNweeDHiyU",
+    "canal": "IBM Technology",
+    "titulo": "AI, Machine Learning, Deep Learning and Generative AI Explained",
+    "views": 4006449,
+    "outlier_x": 151.19
+  },
+  {
+    "pos": 9,
+    "folha": 2,
+    "id": "9vM4p9NN0Ts",
+    "canal": "Stanford Online",
+    "titulo": "Stanford CS229 I Machine Learning I Building Large Language Models (LLMs)",
+    "views": 3353169,
+    "outlier_x": 155.96
+  },
+  {
+    "pos": 10,
+    "folha": 2,
+    "id": "5sLYAQS9sWQ",
+    "canal": "IBM Technology",
+    "titulo": "How Large Language Models Work",
+    "views": 1800968,
+    "outlier_x": 67.96
+  },
+  {
+    "pos": 11,
+    "folha": 2,
+    "id": "Ub3GoFaUcds",
+    "canal": "Stanford Online",
+    "titulo": "Stanford CME295 Transformers & LLMs | Autumn 2025 | Lecture 1 - Transformer",
+    "views": 1406115,
+    "outlier_x": 65.4
+  },
+  {
+    "pos": 12,
+    "folha": 2,
+    "id": "114i2Kz-LZA",
+    "canal": "Stanford Online",
+    "titulo": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 1 - Transformers",
+    "views": 1272944,
+    "outlier_x": 59.21
+  },
+  {
+    "pos": 13,
+    "folha": 2,
+    "id": "dqTZCknuctk",
+    "canal": "Curso em Vídeo",
+    "titulo": "LLM: A tecnologia por trás da IA textual - @CursoemVideo Inteligência Artificial",
+    "views": 108420,
+    "outlier_x": 8.67
+  },
+  {
+    "pos": 14,
+    "folha": 2,
+    "id": "JfJJIrOhWwQ",
+    "canal": "Curso em Vídeo",
+    "titulo": "Tokens: A Base da Linguagem para a IA - @CursoemVideo Inteligência Artificial",
+    "views": 60765,
+    "outlier_x": 4.86
+  },
+  {
+    "pos": 15,
+    "folha": 2,
+    "id": "vM3kzJIPvvw",
+    "canal": "Vizuara",
+    "titulo": "How LLM Serving Works: An Introduction to vLLM and SGLang",
+    "views": 1687845,
+    "outlier_x": null
+  },
+  {
+    "pos": 16,
+    "folha": 2,
+    "id": "V2POyQVQuzA",
+    "canal": "infinitamente",
+    "titulo": "The Video to Truly Understand Artificial Intelligence",
+    "views": 1221515,
+    "outlier_x": null
+  }
+]
