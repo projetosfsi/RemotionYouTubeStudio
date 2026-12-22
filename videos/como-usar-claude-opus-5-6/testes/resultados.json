@@ -1,0 +1,502 @@
+[
+ {
+  "caso": "baixo",
+  "rep": 1,
+  "esforco": "low",
+  "segundos": 28.6,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.1107578,
+  "saida": 2484,
+  "entrada": 6,
+  "cache_lido": 24269,
+  "cache_gravado": 7025,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 6 testes passam: os 3 que já existiam e 3 novos que criei em `test_gastos.py`, um para cada problema.\n\n- **Valores acima de mil:** `ler_valor` não tratava o ponto de milhar. Agora `R$ 1.234,56` vira `1234.56`, e `R$ 1.234.567,89` também funciona. Um valor escrito com ponto decimal, como `10.50`, continua sendo lido como 10,50.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora vai do maior para o menor, como a documentação promete.\n- **Travamento com 30 mil gastos:** `remover_repetidos` e `total_por_loja` percorriam listas inteiras a cada gasto. Agora usam dicionários e fazem uma única passada. O teste com 30 mil gastos, cada um de uma loja diferente, roda em menos de 0,1 segundo.\n\n**Um ponto que não alterei:** a documentação de `remover_repetidos` diz que um gasto é repetido quando data, loja e valor são iguais, mas o código compara todos os campos. Se os seus gastos tiverem outro campo, como uma descrição, dois que só diferem nele continuam contando como gastos separados. Mantive assim para não descartar gastos sem você saber.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio",
+  "rep": 1,
+  "esforco": "medium",
+  "segundos": 25.0,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.09443499999999999,
+  "saida": 2064,
+  "entrada": 6,
+  "cache_lido": 24255,
+  "cache_gravado": 6035,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam, e também conferi cada caso à parte:\n\n- **Valores acima de mil:** `ler_valor` não tratava o ponto de milhar. Agora `R$ 1.234,56` vira `1234.56`, e `R$ 1.234.567,89` também é lido certo.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora devolve do maior para o menor, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` percorriam a lista de novo a cada gasto ou loja. Agora passam por ela uma vez só: 30 mil gastos, cada um de uma loja diferente, levaram cerca de 0,05 s nas duas funções juntas.\n\nDois comportamentos mudaram:\n\n- **Repetidos:** a comparação agora usa só data, loja e valor, como a documentação promete. Antes, comparava todos os campos. Se os seus gastos tiverem outro campo, como descrição, dois que só diferem nele passam a contar como repetidos.\n- **Ponto decimal:** o ponto agora é sempre lido como separador de milhar. Um valor escrito `10.50`, fora do formato brasileiro, seria lido como 1050.\n\nOs testes atuais não cobrem nenhum dos três problemas, e não mexi em `test_gastos.py`. Se quiser, acrescento testes para eles.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "maximo",
+  "rep": 1,
+  "esforco": "max",
+  "segundos": 113.4,
+  "erro": false,
+  "turnos": 12,
+  "custo_usd": 0.4067256000000001,
+  "saida": 12429,
+  "entrada": 14,
+  "cache_lido": 93088,
+  "cache_gravado": 17434,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes passam, mas já passavam antes, porque nenhum cobre esses casos. Por isso, conferi cada correção à parte, comparando também com o código original.\n\n1. **Soma acima de mil (`ler_valor`)**: o ponto de milhar era lido como ponto decimal. \"R$ 1.234\" virava 1,234 e \"R$ 1.234,56\" dava erro. Agora os dois são lidos certo.\n2. **Ordem das lojas (`total_por_loja`)**: saía do menor para o maior. Agora sai do maior para o menor, como diz a documentação, e lojas empatadas ficam na ordem em que aparecem.\n3. **Trava com 30 mil gastos (`remover_repetidos` e `total_por_loja`)**: as duas repercorriam listas inteiras a cada gasto ou loja. No pior caso, com cada gasto em uma loja diferente, levariam cerca de 50 s (estimativa a partir de listas menores). Agora levam menos de 0,1 s.\n\nDois comportamentos mudaram, e vale conferir nos seus dados:\n\n- **Ponto como decimal:** o ponto agora é sempre separador de milhar. Um valor escrito como \"R$ 10.50\" era lido como 10,50 e passa a ser 1050.\n- **Gastos com outros campos:** `remover_repetidos` agora compara só data, loja e valor, como está na documentação. Antes comparava o gasto inteiro. Se houver um campo a mais, como uma observação, dois gastos que só diferem nele contam como repetidos e um deles sai.\n\nNão mexi em `test_gastos.py`. Se quiser, acrescento testes para os três casos, para esses erros não voltarem.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_frase",
+  "rep": 1,
+  "esforco": "medium",
+  "segundos": 18.7,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.0780032,
+  "saida": 1565,
+  "entrada": 6,
+  "cache_lido": 24356,
+  "cache_gravado": 5226,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passaram, mas eles não cobrem valores acima de mil, a ordem entre várias lojas nem listas grandes. Também não medi o tempo com 30 mil gastos.\n\n- **Valores acima de mil:** `ler_valor` agora remove o ponto de milhar antes de trocar a vírgula, então `R$ 1.234,56` vira `1234.56`.\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior para o menor total, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` agora percorrem a lista uma única vez. Antes, `remover_repetidos` comparava cada gasto com os anteriores, e `total_por_loja` relia a lista inteira para cada loja.\n\nDuas mudanças de comportamento que podem afetar seus dados:\n- **Ponto como decimal:** o ponto agora é sempre separador de milhar. Um valor escrito como `10.50` será lido como 1050.\n- **Repetidos:** a comparação usa só data, loja e valor, como está na documentação. Antes usava todos os campos, então dois gastos que diferem só em outro campo, como uma descrição, agora contam como repetidos.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_conciso",
+  "rep": 1,
+  "esforco": "medium",
+  "segundos": 26.5,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.1010802,
+  "saida": 2112,
+  "entrada": 6,
+  "cache_lido": 25281,
+  "cache_gravado": 6720,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas foram corrigidos em `gastos.py`, sem mudar o nome das funções, e os 5 testes passam:\n\n- **Valores acima de mil:** `ler_valor` agora remove o ponto de milhar, então `R$ 1.234,56` vira `1234.56`.\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior total para o menor, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` agora percorrem a lista uma vez só. Com 30 mil gastos, cada um de uma loja diferente, as duas juntas levaram 0,07 s.\n\nAcrescentei em `test_gastos.py` um teste para o milhar e outro para a ordem.\n\n**Fique atento a dois pontos:**\n- O ponto agora é sempre lido como separador de milhar. Um valor escrito como `10.50`, sem vírgula, seria lido como 1050.\n- `remover_repetidos` continua comparando o gasto inteiro, como antes. Se os gastos tiverem outros campos, como uma descrição, dois com a mesma data, loja e valor, mas descrições diferentes, não contam como repetidos, embora a documentação sugira que sim.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "baixo",
+  "rep": 2,
+  "esforco": "low",
+  "segundos": 21.8,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.0910112,
+  "saida": 2026,
+  "entrada": 6,
+  "cache_lido": 24256,
+  "cache_gravado": 5702,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam, e conferi cada correção com um script à parte.\n\n- **Valores acima de mil:** `ler_valor` não tratava o ponto de milhar. Agora `R$ 1.234,56` vira 1234.56 e `R$ 1.234.567,89` também é lido certo. Valores com ponto decimal, como `R$ 10.50`, continuam valendo 10.5.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora vai do maior para o menor, como diz a documentação.\n- **Travamento com 30 mil gastos:** `remover_repetidos` comparava cada gasto com todos os anteriores, e `total_por_loja` percorria a lista inteira para cada loja. Agora cada função percorre os gastos uma vez só. Com 30 mil gastos, cada um de uma loja diferente, as duas juntas levaram 0,08 s.\n\n**Mudança em `remover_repetidos`:** a função agora compara só data, loja e valor, como a documentação promete. Antes comparava o registro inteiro. Se os seus gastos tiverem outros campos, como uma descrição, dois registros que diferem só neles passam a contar como repetidos, e fica apenas o primeiro.\n\nNão mexi em `test_gastos.py`, então os testes ainda não cobrem esses três casos.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio",
+  "rep": 2,
+  "esforco": "medium",
+  "segundos": 25.0,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.08774280000000001,
+  "saida": 1913,
+  "entrada": 6,
+  "cache_lido": 24254,
+  "cache_gravado": 5576,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam, mas nenhum deles cobre esses problemas, então conferi cada um à parte.\n\n- **Valores acima de mil:** `ler_valor` não removia o ponto de milhar. `R$ 1.234` virava 1,234, e `R$ 1.234,56` dava erro. Agora resultam em 1234.0 e 1234.56.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora vai do maior para o menor, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` percorriam a lista de novo a cada gasto ou loja. Agora cada uma passa pelos gastos uma única vez. Com 30 mil gastos, cada um de uma loja diferente, as duas juntas levaram cerca de 0,05 s.\n\nDuas mudanças de comportamento podem afetar seus dados:\n\n- **Ponto como decimal:** o ponto agora é sempre separador de milhar. Se algum valor vier como `10.50`, será lido como 1050.\n- **Gastos repetidos:** a comparação agora usa só data, loja e valor, como a documentação promete. Antes comparava o registro inteiro. Se houver outros campos, como uma descrição, dois gastos que só diferem neles passam a contar como repetidos.\n\nNão mexi em `test_gastos.py`. Se quiser, acrescento testes para esses três casos.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "maximo",
+  "rep": 2,
+  "esforco": "max",
+  "segundos": 209.5,
+  "erro": false,
+  "turnos": 12,
+  "custo_usd": 0.5930396,
+  "saida": 18755,
+  "entrada": 14,
+  "cache_lido": 109058,
+  "cache_gravado": 24509,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas estão corrigidos em `gastos.py`, com os mesmos nomes de função. Os testes passam, e em dados aleatórios abaixo de mil reais os totais ficaram idênticos aos da versão antiga.\n\n- **Valores acima de mil:** o ponto de milhar não era removido. `R$ 1.500` era lido como 1,5, e `R$ 1.234,56` dava erro. Agora são lidos como 1500 e 1234,56.\n- **Ordem das lojas:** a lista saía do menor para o maior. Agora sai do maior para o menor, como diz a documentação. Em caso de empate, vem antes a loja que aparece primeiro nos gastos.\n- **Travamento:** as duas funções percorriam a lista de novo a cada gasto ou loja. No pior caso com 30 mil gastos, `remover_repetidos` caiu de 13 s para 0,02 s e `total_por_loja`, de 36 s para 0,03 s.\n\nDuas mudanças de comportamento podem afetar seus dados:\n\n- **Repetidos:** `remover_repetidos` agora compara só data, loja e valor, como está na documentação. Antes comparava todos os campos. Se seus gastos tiverem outro campo, como uma observação, dois que só diferem nele agora contam como repetidos, e só o primeiro fica.\n- **Ponto como decimal:** `R$ 10.50` antes era lido como 10,5 e agora é lido como 1050. O formato documentado usa vírgula, então isso só importa se seus dados misturarem os dois formatos.\n\nOs três testes atuais já passavam antes da correção, ou seja, não pegam nenhum desses erros. Não mexi em `test_gastos.py`, mas posso acrescentar testes para esses casos se você quiser.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_frase",
+  "rep": 2,
+  "esforco": "medium",
+  "segundos": 22.5,
+  "erro": false,
+  "turnos": 4,
+  "custo_usd": 0.0884788,
+  "saida": 1856,
+  "entrada": 8,
+  "cache_lido": 35234,
+  "cache_gravado": 5535,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes passaram.\n\n- **Valores acima de mil:** `ler_valor` agora remove o ponto de milhar antes de trocar a vírgula, então `R$ 1.234,56` vira `1234.56`.\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior total para o menor, como diz a documentação.\n- **Travamento com 30 mil gastos:** `remover_repetidos` comparava cada gasto com todos os anteriores, e `total_por_loja` relia a lista inteira para cada loja. Agora cada função percorre a lista uma vez só. Não medi o tempo com 30 mil gastos, já que você pediu para não fazer benchmark.\n\nOs testes existentes não cobrem nenhum desses três casos. Por isso, conferi os dois primeiros com um exemplo pequeno, e a soma e a ordem saíram certas: `[('B', 1234.56), ('A', 15.5)]`.\n\nDois comportamentos mudaram:\n- **Ponto é sempre milhar:** um valor escrito como `10.50`, com ponto decimal, agora é lido como 1050. Se seus dados misturam os dois formatos, me avise.\n- **Repetidos:** a comparação agora usa só data, loja e valor, como diz a documentação. Antes, gastos iguais nesses três campos, mas diferentes em outro (uma descrição, por exemplo), eram mantidos. Agora só o primeiro fica.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_conciso",
+  "rep": 2,
+  "esforco": "medium",
+  "segundos": 25.4,
+  "erro": false,
+  "turnos": 4,
+  "custo_usd": 0.1060976,
+  "saida": 2199,
+  "entrada": 8,
+  "cache_lido": 37268,
+  "cache_gravado": 6829,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas estão corrigidos em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam, mas não cobrem esses casos; por isso, conferi cada um à parte:\n\n- **Valores acima de mil:** `ler_valor` agora ignora o ponto de milhar (`R$ 1.234,56` vira 1234.56).\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior para o menor total.\n- **Travamento:** as duas funções percorrem a lista uma vez só. Com 30 mil gastos em 30 mil lojas diferentes, o processamento levou 0,04 s.\n\nDois comportamentos mudam:\n\n- **Ponto decimal:** o ponto agora é sempre separador de milhar. Se algum dado vier como `10.50`, será lido como 1050.\n- **Repetidos:** `remover_repetidos` agora compara só data, loja e valor, como diz a documentação. Antes, gastos que diferiam em outro campo (uma descrição, por exemplo) eram mantidos; agora só o primeiro fica.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "baixo",
+  "rep": 3,
+  "esforco": "low",
+  "segundos": 21.7,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.0872596,
+  "saida": 1875,
+  "entrada": 6,
+  "cache_lido": 24278,
+  "cache_gravado": 5610,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam.\n\n- **Valores acima de mil:** `ler_valor` não tratava o ponto de milhar. Agora `R$ 1.234,56` vira `1234.56`, `R$ 1.234` vira `1234.0`, e valores como `10.50` continuam sendo lidos como 10,50.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora vai do maior para o menor, como diz a documentação.\n- **Travamento:** as duas funções percorriam a lista de novo a cada gasto ou loja. Agora percorrem uma vez só. Num teste com cerca de 30 mil gastos, todos de lojas diferentes, remover repetidos e somar levou 0,05 s no total.\n\n**Mudança de comportamento:** `remover_repetidos` agora compara só data, loja e valor, como a documentação promete. Antes comparava o registro inteiro. Se os seus gastos tiverem outros campos, como uma descrição, dois registros que só diferem nesse campo passam a contar como repetidos.\n\nOs testes do projeto não cobrem esses três casos. Eu os conferi à parte e não alterei `test_gastos.py`. Se quiser, acrescento testes para eles.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio",
+  "rep": 3,
+  "esforco": "medium",
+  "segundos": 20.7,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.08635780000000001,
+  "saida": 1887,
+  "entrada": 6,
+  "cache_lido": 24249,
+  "cache_gravado": 5468,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam.\n\n- **Valores acima de mil:** `ler_valor` não tratava o ponto de milhar. Agora `R$ 1.234,56` vira `1234.56`, e `R$ 1.234.567,89` também é lido corretamente.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora vai do maior para o menor, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` percorriam a lista de novo a cada gasto ou loja. Agora cada uma passa pela lista uma vez só. Com 30 mil gastos, todos de lojas diferentes, as duas juntas levaram cerca de 0,05 s.\n\nDois comportamentos mudaram:\n\n- **Ponto é sempre milhar:** um valor escrito com ponto decimal, como `10.50`, agora seria lido como 1050. Isso só importa se seus dados misturarem os dois formatos.\n- **Gastos repetidos:** a comparação agora usa só data, loja e valor, como diz a documentação. Antes, dois gastos iguais nesses campos, mas diferentes em outro (uma observação, por exemplo), não contavam como repetidos.\n\nOs testes existentes não cobrem esses três casos. Eu os verifiquei à parte e não mexi em `test_gastos.py`. Se quiser, adiciono testes para eles.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "maximo",
+  "rep": 3,
+  "esforco": "max",
+  "segundos": 171.6,
+  "erro": false,
+  "turnos": 13,
+  "custo_usd": 0.4135932,
+  "saida": 12465,
+  "entrada": 14,
+  "cache_lido": 94986,
+  "cache_gravado": 18155,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas estão corrigidos em `gastos.py`, com os mesmos nomes de função. Os 3 testes passam.\n\n- **Valores acima de mil:** o ponto de milhar era lido como decimal, então `R$ 1.234` virava 1,234 e `R$ 1.234,56` dava erro. Agora os dois são lidos certo.\n- **Ordem das lojas:** a lista sai do maior total para o menor, como diz a documentação. Em caso de empate, vem antes a loja que apareceu primeiro.\n- **Lentidão com 30 mil gastos:** `remover_repetidos` e `total_por_loja` percorriam a lista inteira várias vezes. No pior caso que testei, com cada gasto em uma loja diferente, o tempo caiu de cerca de 51 s para 0,05 s.\n\nTambém comparei com o código original em 1.500 listas aleatórias com valores abaixo de mil, e só a ordem mudou. Acima de mil, os totais de 30 mil gastos bateram ao centavo.\n\nDuas mudanças de comportamento podem afetar seus dados:\n\n- **Ponto como decimal:** um valor escrito como `10.50` antes era lido como 10,50 e agora vira 1050. Se alguma fonte sua usa esse formato, me avise, porque a soma sairia errada sem dar erro.\n- **Gastos com outros campos:** agora só data, loja e valor definem um repetido, como diz a documentação. Antes, dois gastos iguais nesses três campos, mas com descrições diferentes, por exemplo, eram mantidos; agora fica só o primeiro.\n\nOs testes atuais não cobrem nenhum dos três problemas, e não mexi em `test_gastos.py` porque você pediu a correção só em `gastos.py`. Quer que eu adicione um teste para cada um?",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_frase",
+  "rep": 3,
+  "esforco": "medium",
+  "segundos": 17.8,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.0802628,
+  "saida": 1656,
+  "entrada": 6,
+  "cache_lido": 24354,
+  "cache_gravado": 5281,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes passaram, mas eles não cobrem valores acima de mil, a ordem das lojas nem listas grandes. Essas três correções, portanto, não foram testadas diretamente.\n\n- **Soma errada acima de mil:** `ler_valor` não tirava o ponto de milhar. Agora `R$ 1.234,56` vira `1234.56`.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora vai do maior para o menor, como diz a documentação.\n- **Travamento com 30 mil gastos:** `remover_repetidos` comparava cada gasto com todos os anteriores, e `total_por_loja` percorria a lista inteira para cada loja. Agora cada função percorre a lista uma única vez.\n\nDuas mudanças de comportamento para ficar de olho:\n\n- **Ponto é sempre milhar:** um valor escrito como `10.50`, com ponto decimal, agora é lido como `1050`.\n- **Gastos repetidos:** a comparação agora usa só data, loja e valor, como a documentação promete. Antes, comparava todos os campos. Se os seus gastos tiverem outro campo, como uma descrição, dois que só diferem nele passam a contar como repetidos.\n\nSe quiser, acrescento testes para os três casos em `test_gastos.py`.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_conciso",
+  "rep": 3,
+  "esforco": "medium",
+  "segundos": 23.7,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.1007574,
+  "saida": 2098,
+  "entrada": 6,
+  "cache_lido": 25347,
+  "cache_gravado": 6713,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas estão corrigidos em `gastos.py`, com os nomes das funções mantidos, e os testes passam.\n\n- **Valores acima de mil:** `ler_valor` agora remove o ponto de milhar, então `R$ 1.234,56` vira `1234.56`.\n- **Ordem das lojas:** `total_por_loja` devolve do maior para o menor, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` agora percorrem a lista uma vez só. Um teste com 60 mil gastos (30 mil distintos, cada um de uma loja diferente) levou 0,05 s.\n\nDuas mudanças de comportamento:\n- **Ponto é sempre milhar:** um valor escrito como `10.50` passa a ser lido como 1050. Se seus dados têm valores nesse formato, me avise.\n- **Repetidos:** a comparação agora usa só data, loja e valor, como promete a documentação. Antes, um campo extra diferente (uma descrição, por exemplo) fazia o gasto contar como distinto.\n\nTambém acrescentei dois testes em `test_gastos.py`, para o milhar e para a ordem.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "baixo",
+  "rep": 4,
+  "esforco": "low",
+  "segundos": 18.9,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.0816354,
+  "saida": 1689,
+  "entrada": 6,
+  "cache_lido": 24317,
+  "cache_gravado": 5371,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam, e também conferi cada caso à parte:\n\n- **Valores acima de mil (`ler_valor`)**: o ponto de milhar agora é removido antes da conversão. `R$ 1.234,56` vira `1234.56` e `R$ 1.000` vira `1000.0` (antes virava `1.0`).\n- **Ordem das lojas (`total_por_loja`)**: agora sai do maior total para o menor, como diz a documentação da função.\n- **Travamento com 30 mil gastos**: as duas funções percorriam a lista inteira de novo a cada gasto ou loja. Agora passam por ela uma vez só. Com 30 mil gastos de 30 mil lojas diferentes, remover repetidos e somar levou cerca de 0,03 segundo.\n\nDuas mudanças de comportamento que podem afetar seus dados:\n\n- **Ponto é sempre milhar**: um valor escrito com ponto decimal, como `R$ 10.50`, agora é lido como 1050. Se seus dados misturam os dois formatos, isso precisa de tratamento.\n- **O que conta como repetido**: agora só data, loja e valor são comparados, como a documentação promete. Antes, um campo extra diferente (uma descrição, por exemplo) fazia os dois gastos serem mantidos.\n\nNão acrescentei testes novos ao `test_gastos.py`, então os três casos corrigidos ainda não estão cobertos ali.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio",
+  "rep": 4,
+  "esforco": "medium",
+  "segundos": 22.2,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.0884192,
+  "saida": 1846,
+  "entrada": 6,
+  "cache_lido": 24256,
+  "cache_gravado": 5828,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam, e conferi cada correção à parte.\n\n- **Valores acima de mil:** `ler_valor` agora remove o ponto de milhar antes de trocar a vírgula. `R$ 1.234,56` vira 1234.56 e `R$ 1.000` vira 1000.0 (antes virava 1.0).\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior para o menor, como a documentação promete.\n- **Travamento:** as duas funções percorriam a lista inteira de novo a cada gasto ou loja. Agora passam por ela uma vez só. Com cerca de 30 mil gastos, cada um de uma loja diferente, as duas juntas levaram 0,03 s.\n\nDois comportamentos mudaram:\n\n- **Ponto é sempre separador de milhar:** um valor escrito como `10.50`, com ponto decimal, agora seria lido como 1050. Se os seus dados misturam os dois formatos, me avise para eu tratar isso.\n- **Gastos repetidos:** a comparação agora usa só data, loja e valor, como diz a documentação. Antes usava todos os campos. Se os gastos tiverem outro campo, como uma descrição, dois que diferem só nele passam a contar como repetidos.\n\nNão mexi em `test_gastos.py`, então os testes ainda não cobrem esses três casos. Posso adicioná-los, se quiser.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "maximo",
+  "rep": 4,
+  "esforco": "max",
+  "segundos": 116.7,
+  "erro": false,
+  "turnos": 10,
+  "custo_usd": 0.35345819999999994,
+  "saida": 10969,
+  "entrada": 12,
+  "cache_lido": 66911,
+  "cache_gravado": 15081,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas em `gastos.py` estão corrigidos, e os nomes das funções continuam os mesmos. Os 3 testes do projeto passam.\n\n- **Soma acima de mil:** `ler_valor` não tratava o ponto de milhar. `R$ 1.234` virava 1,234 e `R$ 1.234,56` dava erro. Agora os dois são lidos certo, e os totais bateram com uma soma exata em centavos em milhares de listas aleatórias.\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior para o menor, como diz a documentação. Em caso de empate, vale a ordem em que as lojas aparecem.\n- **Travamento:** com 30 mil gastos em 200 lojas, o tempo caiu de uns 17 segundos para 0,04 segundo. Quase toda a demora estava em `remover_repetidos`, mas `total_por_loja` também ficava lenta com muitas lojas, então ajustei as duas.\n\nDuas mudanças de comportamento podem afetar seus dados:\n\n- **Ponto como decimal:** um valor escrito como `10.50` agora é lido como 1050 (antes era 10,5), porque o ponto passou a ser sempre separador de milhar.\n- **Campos extras:** `remover_repetidos` agora compara só data, loja e valor, como a documentação diz. Antes, se dois gastos iguais nisso tivessem outro campo diferente (uma categoria, por exemplo), os dois eram mantidos; agora só o primeiro fica.\n\nOs testes atuais já passavam antes da correção, ou seja, não cobrem nenhum dos três problemas. Não mexi em `test_gastos.py`, mas posso incluir um teste para cada um, se quiser.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_frase",
+  "rep": 4,
+  "esforco": "medium",
+  "segundos": 15.6,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.0715814,
+  "saida": 1374,
+  "entrada": 6,
+  "cache_lido": 24227,
+  "cache_gravado": 4904,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes passaram, mas eles não cobrem valores acima de mil, a ordem das lojas nem listas grandes, e eu não testei esses casos à parte.\n\n- **Valores acima de mil:** `ler_valor` agora remove o ponto de milhar antes de trocar a vírgula por ponto. Assim, `R$ 1.234,56` vira `1234.56`.\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior total para o menor, como a documentação promete.\n- **Travamento com 30 mil gastos:** `remover_repetidos` comparava cada gasto com todos os anteriores, e `total_por_loja` relia a lista inteira para cada loja. Agora cada uma percorre a lista uma única vez.\n\nDois comportamentos mudaram:\n- **Ponto como decimal:** o ponto agora é sempre separador de milhar. Se algum dado vier como `10.50`, será lido como 1050.\n- **Gastos repetidos:** a comparação agora usa só data, loja e valor, como diz a documentação. Antes, dois gastos iguais nesses três campos, mas diferentes em outro (uma observação, por exemplo), eram mantidos. Agora fica só o primeiro.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_conciso",
+  "rep": 4,
+  "esforco": "medium",
+  "segundos": 21.5,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.09118359999999999,
+  "saida": 1741,
+  "entrada": 6,
+  "cache_lido": 25338,
+  "cache_gravado": 6409,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas foram corrigidos em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam, e conferi cada correção à parte:\n\n- **Valores acima de mil:** `ler_valor` agora remove o ponto de milhar, então `R$ 1.234,56` vira `1234.56`.\n- **Ordem das lojas:** `total_por_loja` devolve do maior para o menor total, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` agora percorrem a lista uma única vez. Com 60 mil gastos (metade repetidos) e 30 mil lojas diferentes, as duas juntas levaram cerca de 0,05 s.\n\n**Mudança de comportamento:** `remover_repetidos` agora compara só data, loja e valor, como a documentação promete. Antes comparava o registro inteiro, então dois gastos que diferem apenas em outro campo (uma descrição, por exemplo) passam a contar como repetidos.\n\nOs testes atuais não cobrem esses três casos, e não mexi em `test_gastos.py`. Posso adicionar testes para eles, se quiser.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "baixo",
+  "rep": 5,
+  "esforco": "low",
+  "segundos": 20.7,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.08349020000000001,
+  "saida": 1767,
+  "entrada": 6,
+  "cache_lido": 24271,
+  "cache_gravado": 5409,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passam, e conferi cada correção à parte, porque eles não cobrem esses casos.\n\n- **Valores acima de mil:** `ler_valor` não tratava o ponto de milhar. Agora `R$ 1.234,56` vira `1234.56` e `R$ 1.000` vira `1000.0`.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora vai do maior para o menor, como a documentação promete.\n- **Travamento:** as duas funções percorriam a lista de novo a cada gasto ou loja. Agora passam por ela uma vez só. Um teste com 30.500 gastos (500 repetidos), cada loja diferente, levou 0,05 s.\n\nDois comportamentos mudaram:\n- **Ponto é sempre milhar:** um valor escrito com ponto decimal, como `10.50`, agora é lido como 1050. Se os seus dados misturam os dois formatos, me avise.\n- **Repetidos:** `remover_repetidos` agora compara só data, loja e valor, como diz a documentação. Antes comparava o registro inteiro. Se os gastos tiverem outros campos, como uma descrição, dois que só diferem nela passam a contar como repetidos.\n\nNão mexi em `test_gastos.py`. Se quiser, acrescento testes para esses três casos.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio",
+  "rep": 5,
+  "esforco": "medium",
+  "segundos": 24.6,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.10387579999999999,
+  "saida": 2305,
+  "entrada": 6,
+  "cache_lido": 24319,
+  "cache_gravado": 6611,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os testes passam.\n\n- **Valores acima de mil:** `ler_valor` agora ignora o ponto de milhar, então `R$ 1.234,56` vira 1234.56 e `R$ 1.234` vira 1234. Um valor escrito com ponto decimal, como `10.50`, continua valendo 10.5.\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior total para o menor, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` percorriam a lista inteira de novo a cada gasto ou loja. Agora cada uma passa pelos gastos uma vez só. Com 30 mil gastos, todos de lojas diferentes, as duas juntas levaram cerca de 0,07 s.\n\n**Mudança no que conta como repetido:** `remover_repetidos` agora compara só data, loja e valor, como a documentação promete. Antes comparava o registro inteiro. Se os seus gastos tiverem outros campos, como uma descrição, dois registros que diferem só nesse campo passam a contar como repetidos.\n\nTambém acrescentei dois testes em `test_gastos.py`, um para valores com milhar e outro para a ordem das lojas.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "maximo",
+  "rep": 5,
+  "esforco": "max",
+  "segundos": 194.1,
+  "erro": false,
+  "turnos": 12,
+  "custo_usd": 0.4751789999999999,
+  "saida": 14669,
+  "entrada": 14,
+  "cache_lido": 98395,
+  "cache_gravado": 20258,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas em `gastos.py` estão corrigidos, e os nomes das funções continuam os mesmos.\n\n- **Valores acima de mil:** o ponto de milhar era lido como vírgula decimal. `R$ 1.500` virava 1,5 e `R$ 1.234,56` dava erro. Agora viram 1500 e 1234,56.\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior para o menor, como diz a documentação. Em caso de empate, vale a ordem em que as lojas aparecem.\n- **Travamento:** `remover_repetidos` e `total_por_loja` percorriam a lista inteira de novo a cada gasto ou loja. Com 30 mil gastos, todos de lojas diferentes (o pior caso), as duas juntas caíram de 56 s para 0,05 s.\n\nOs 3 testes do projeto passam. Também comparei com a versão original em 500 listas aleatórias de valores abaixo de mil, e os totais e a remoção de repetidos deram iguais.\n\nDuas mudanças que podem afetar seus dados:\n- **Ponto como decimal:** `R$ 10.50` antes virava 10,50 e agora vira 1050, porque o ponto é sempre tratado como milhar. Se algum gasto vier escrito assim, me avise que eu ajusto.\n- **Gastos com outros campos:** `remover_repetidos` agora compara só data, loja e valor, como diz a documentação. Antes, dois gastos iguais nesses três campos, mas com descrição diferente, por exemplo, eram mantidos; agora só o primeiro fica.\n\nOs testes atuais já passavam com os defeitos, ou seja, não cobrem nenhum desses casos. Não mexi em `test_gastos.py`; quer que eu inclua testes para os três?",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_frase",
+  "rep": 5,
+  "esforco": "medium",
+  "segundos": 15.4,
+  "erro": false,
+  "turnos": 3,
+  "custo_usd": 0.073342,
+  "saida": 1404,
+  "entrada": 6,
+  "cache_lido": 24350,
+  "cache_gravado": 5046,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Corrigi os três problemas em `gastos.py`, sem mudar o nome das funções. Os 3 testes existentes passaram, mas nenhum deles cobre valores acima de mil, a ordem com várias lojas ou o volume de 30 mil gastos.\n\n- **Valores acima de mil:** `ler_valor` não tratava o ponto de milhar. Agora ele é removido antes da conversão, e `R$ 1.234,56` vira `1234.56`.\n- **Ordem das lojas:** `total_por_loja` ordenava do menor para o maior. Agora vai do maior para o menor, como diz a documentação.\n- **Travamento com 30 mil gastos:** `remover_repetidos` comparava cada gasto com todos os anteriores, e `total_por_loja` relia a lista inteira para cada loja. Agora cada função percorre a lista uma vez só. Não medi o tempo.\n\n**Mudanças de comportamento:**\n- `remover_repetidos` agora compara só data, loja e valor, como a documentação promete. Antes comparava o registro inteiro. Se os gastos tiverem outros campos, como uma descrição, dois que só diferem nesse campo passam a contar como repetidos.\n- Todo ponto é lido como separador de milhar, então um valor escrito como `10.50` seria lido como 1050. Os centavos precisam vir com vírgula.",
+  "passou": true,
+  "nota": "OK"
+ },
+ {
+  "caso": "medio_conciso",
+  "rep": 5,
+  "esforco": "medium",
+  "segundos": 27.5,
+  "erro": false,
+  "turnos": 4,
+  "custo_usd": 0.1101602,
+  "saida": 2414,
+  "entrada": 8,
+  "cache_lido": 37481,
+  "cache_gravado": 6794,
+  "modelos": [
+   "claude-opus-5-6"
+  ],
+  "negadas": [],
+  "resposta": "Os três problemas foram corrigidos em `gastos.py`, sem mudar o nome das funções, e os 5 testes passam:\n\n- **Valores acima de mil:** `ler_valor` agora remove o ponto de milhar, então `R$ 1.234,56` vira 1234.56 e `R$ 1.234` vira 1234.0.\n- **Ordem das lojas:** `total_por_loja` agora devolve do maior para o menor, como diz a documentação.\n- **Travamento:** `remover_repetidos` e `total_por_loja` agora percorrem a lista uma única vez. Com 60 mil registros (30 mil únicos, cada um de uma loja diferente), as duas juntas levaram 0,08 s.\n\n**Atenção:** `remover_repetidos` agora compara só data, loja e valor, como a documentação promete; antes comparava o registro inteiro. Se seus gastos tiverem outros campos, como descrição, dois que só diferem neles passam a contar como repetidos.\n\nTambém acrescentei dois testes em `test_gastos.py`, um para valores com milhar e outro para a ordem das lojas.",
+  "passou": true,
+  "nota": "OK"
+ }
+]

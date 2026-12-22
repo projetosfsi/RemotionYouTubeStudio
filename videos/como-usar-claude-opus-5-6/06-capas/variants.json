@@ -1,0 +1,8 @@
+[
+  {"id": "A", "comp": "CapaFabricando", "layout": "seletor", "texto": ["TIRE DO", "MÁXIMO"], "tamanhos": [270, 320], "alerta": 1, "rotulos": ["médio"], "assunto": "Opus 5.6"},
+  {"id": "B", "comp": "CapaFabricando", "layout": "comparacao", "texto": ["6X", "MAIS"], "tamanhos": [400, 230], "alerta": 0, "rotulos": ["médio", "máximo"], "assunto": "Opus 5.6"},
+  {"id": "C", "comp": "CapaFabricando", "layout": "bateria", "texto": ["ACABOU?"], "tamanhos": [370], "logo": "logos/claude-branco.svg", "assunto": "Opus 5.6"},
+  {"id": "D", "comp": "CapaFabricando", "layout": "comilao", "texto": ["COMEU", "TUDO"], "tamanhos": [285, 285], "assunto": "Opus 5.6"},
+  {"id": "E", "comp": "CapaFabricando", "layout": "pare", "texto": ["PARE!"], "tamanhos": [580], "rotulos": ["Máximo"], "logo": "logos/claude-cor.svg", "assunto": "Opus 5.6"},
+  {"id": "F", "comp": "CapaFabricando", "layout": "bomba", "texto": ["TÁ NO", "MÁXIMO?"], "tamanhos": [228, 228], "assunto": "Opus 5.6"}
+]

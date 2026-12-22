@@ -1,3 +1,6 @@
+import { QUADROS, VideoOpus56 } from "./projetos/como-usar-claude-opus-5-6/Video";
+import { DEMO2_FRAMES, DemoEstetica2 } from "./projetos/como-usar-claude-opus-5-6/estetica2/Demo";
+import { DEMO_FRAMES, DemoEstetica } from "./projetos/como-usar-claude-opus-5-6/estetica/Demo";
 import { AbsoluteFill, Composition, Series, Still } from "remotion";
 import { Background } from "./kit";
 import { Caches, Dns, Intro, Tcp, Tls, UrlAnatomy } from "./scenesA";
@@ -44,6 +47,7 @@ import {
 import { WindowsDemo, WINDOWS_DEMO_FRAMES, BrowserDemo, BROWSER_DEMO_FRAMES } from "./templates/windows";
 import { StyleBoardEditorial, StyleBoardBrutal, StyleBoardBlueprint } from "./video-v2/StyleBoard";
 import { Thumb, thumbDefaults } from "./thumbnails/Thumb";
+import { Capa, capaDefaults } from "./templates/fabricando/Capa";
 import { VideoV2 } from "./video-v2/VideoV2";
 import { TOTAL_V2_FRAMES } from "./video-v2/theme";
 import { VideoLongoRemotionVideo } from "./video-longo/VideoLongoRemotionVideo";
@@ -232,6 +236,10 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Still id="Thumb" component={Thumb} width={1920} height={1080} defaultProps={thumbDefaults} />
+      <Still id="CapaFabricando" component={Capa} width={1920} height={1080} defaultProps={capaDefaults} />
+      <Composition id="FabricandoDemoEstetica" component={DemoEstetica} durationInFrames={DEMO_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="FabricandoDemoEstetica2" component={DemoEstetica2} durationInFrames={DEMO2_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="FabricandoOpus56" component={VideoOpus56} durationInFrames={QUADROS} fps={30} width={1920} height={1080} />
       <Composition id="V2RemotionInstall" component={VideoV2} durationInFrames={TOTAL_V2_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="V2StyleEditorial" component={StyleBoardEditorial} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="V2StyleBrutal" component={StyleBoardBrutal} durationInFrames={1} fps={30} width={1920} height={1080} />

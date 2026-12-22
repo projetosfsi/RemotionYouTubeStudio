@@ -20,3 +20,6 @@
 | `captures/*.png` | capturas de nodejs.org e remotion.dev/docs feitas com Playwright | conteúdo dos sites, usado como ilustração da demonstração | 2026-12-06 |
 | `logos/remotion.svg` | github.com/remotion-dev/brand (`logo.svg`, repositório oficial de marca do Remotion) | termos de uso do logo **não confirmados** (README do repo não traz licença); usado para identificar o assunto nas capas, por autorização do dono | 2026-12-07 |
 | `captures/video-v2-desktop.png` | quadro renderizado do próprio vídeo (gancho, Explorer no Windows simulado) | material próprio | 2026-12-07 |
+| `logos/claude.svg`, `logos/claude-cor.svg`, `logos/claude-branco.svg` | simple-icons via cdn.jsdelivr.net (cor aplicada por nós) | marca registrada da Anthropic; usada só para identificar o assunto, sem sugerir endosso | 2026-12-22 |
+| `projetos/como-usar-claude-opus-5-6/capturas/*.png` | capturas de claude.dev e code.claude.com feitas com Playwright | conteúdo dos sites, usado como citação da fonte | 2026-12-22 |
+| `projetos/como-usar-claude-opus-5-6/audio/sfx/*.wav` | gerados por `videos/como-usar-claude-opus-5-6/edicao/efeitos.py` | material próprio | 2026-12-22 |

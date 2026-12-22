@@ -22,14 +22,15 @@ fs.mkdirSync(outDir, { recursive: true });
 
 console.error("[thumbs] empacotando…");
 const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "index.ts"), publicDir: path.join(ROOT, "public") });
+const chromiumOptions = { gl: "angle" }; // necessário para capas com 3D
 const files = [];
 for (const v of variants) {
-  const { id, ...inputProps } = v;
-  const composition = await selectComposition({ serveUrl, id: "Thumb", inputProps });
+  const { id, comp = "Thumb", ...inputProps } = v; // comp: composição da capa (cada canal pode ter a sua)
+  const composition = await selectComposition({ serveUrl, id: comp, inputProps, chromiumOptions });
   const output = path.join(outDir, `${id}.jpg`);
   let q = 90;
   for (;;) {
-    await renderStill({ composition, serveUrl, output, imageFormat: "jpeg", jpegQuality: q, inputProps, overwrite: true });
+    await renderStill({ composition, serveUrl, output, imageFormat: "jpeg", jpegQuality: q, inputProps, chromiumOptions, overwrite: true });
     const kb = fs.statSync(output).size / 1024;
     if (kb < 1900 || q <= 60) { console.error(`[thumbs] ${id}: ${Math.round(kb)} KB (q${q})`); break; }
     q -= 8;
